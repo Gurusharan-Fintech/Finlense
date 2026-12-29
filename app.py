@@ -65,7 +65,7 @@ if ticker_choice:
 # Save + display result
 if ticker:
     st.success(f"📌 Selected Stock: **{ticker}**")
-    st.session_state["selected_stock"] = ticker
+    st.session_state["selected_ticker"] = ticker
 else:
     st.info("Please choose a stock to continue.")
 
