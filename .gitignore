@@ -1,6 +1,11 @@
 # secrets
 .streamlit/secrets.toml
 
+# env files (never commit real keys)
+.env
+.env.*
+!.env.example
+
 # python
 __pycache__/
 *.pyc

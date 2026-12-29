@@ -2,6 +2,15 @@
 
 Newest first. Every change gets one entry: date, prompt, what changed, files, why, how to see it.
 
+## 2026-12-30 — Credentials wired and verified (.env, Supabase, Gemini)
+- Prompt: Added Supabase and Gemini keys in `.env`, connected Supabase plugin.
+- Added `.env` and `.env.*` to `.gitignore` (with `!.env.example`), so real keys are never committed.
+- Added `.env.example` with placeholder names.
+- Added `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` to local `.env` for runtime use. `SUPABASE_API_KEY` is an account-level personal token (`sbp_...`) and stays admin-only.
+- Verified Gemini key: `gemini-flash-latest` answered (served by `gemini-3.8-flash`).
+- Verified Supabase project FinLens (`ctjwgytubdxyhptdvouf`, us-west-2, Postgres 17.12): auth healthy, REST accepts the publishable key, public schema is empty.
+- Files: `.gitignore`, `.env.example`, `log.md`. `.env` stays local and untracked.
+
 ## 2026-12-30 — Gemini key setup (secrets template and gitignore)
 - Prompt: Help retrieve the Gemini API key.
 - Added `.streamlit/secrets.toml.example` with a `GEMINI_API_KEY` placeholder.
