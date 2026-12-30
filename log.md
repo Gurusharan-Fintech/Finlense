@@ -2,6 +2,14 @@
 
 Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
 
+## 2026-12-30 19:56 CST (+0800) — Full Cloud rebuild to clear cached modules and 43-term data
+- Prompt: Fix the live app serving stale 43-term data after Phase 2.
+- Streamlit Cloud had synced new files without restarting the Python process, so old modules and `@st.cache_data` held the previous 43-term dataset.
+- Added `matplotlib` to `requirements.txt`. It is used by the optional price chart in company decks and its addition forces Streamlit Cloud to rebuild the environment and restart the app cleanly.
+- Files: `requirements.txt`, `log.md`.
+- Why: clear cached Python modules and cached term data on the live app.
+- How to see it: https://finlense12345676.streamlit.app/ -> Concepts should show All (210).
+
 ## 2026-12-30 19:53 CST (+0800) — Make Phase 2 pages independent of newly added symbols in old modules
 - Prompt: Continue resolving the live Streamlit Cloud ImportError.
 - The Cloud runtime kept cached versions of previously loaded modules (`core/terms.py`, `ui/components.py`) while reading new files fresh, so imports of newly added symbols failed.
