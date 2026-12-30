@@ -2,6 +2,14 @@
 
 Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
 
+## 2026-12-30 17:11 CST (+0800) — Trigger clean Streamlit Cloud redeploy
+- Prompt: Fix the issue with Streamlit and reboot it.
+- Live app was stuck on Streamlit Cloud's "taking longer than normal" BOOTING screen with the health endpoint timing out after the Phase 0 push. Code and requirements on origin/main were verified correct, so this was a Cloud build/container issue.
+- Pushed a new commit to main to cancel the stalled build and trigger a fresh Streamlit Cloud deploy.
+- Files: `log.md`.
+- Why: Streamlit Community Cloud redeploys on every push to the connected branch.
+- How to see it: https://finlense12345676.streamlit.app/
+
 ## 2026-12-30 16:42 CST (+0800) — Phase 0 foundation build
 - Prompt: Start the build for Phase 0, use agents under one coherent contract, use the design-taste-frontend skill, and log with proper date and timestamp.
 - New design system: Apple-like clarity plus playful neo-brutalist styling (off-white canvas, ink borders, hard offset shadows with no blur, lime and electric blue accents, chunky cards and sticker chips). Hidden default Streamlit chrome and added a compact in-app navigation bar.
