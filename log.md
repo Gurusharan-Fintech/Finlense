@@ -2,6 +2,14 @@
 
 Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
 
+## 2026-12-30 19:46 CST (+0800) — Trigger clean Streamlit Cloud rebuild after Phase 2
+- Prompt: Fix the ImportError on the live Streamlit Cloud app.
+- Live app showed `ImportError: cannot import name 'quiz_bank' from 'core.terms'` even though `origin/main` had both `core/quiz.py` and `core/terms.py` with `quiz_bank`. This was a stale Cloud container holding an older `core/terms.py`.
+- Pushed a new commit to main to trigger a clean Streamlit Cloud rebuild.
+- Files: `log.md`.
+- Why: refresh the deployed Python modules on Streamlit Cloud.
+- How to see it: https://finlense12345676.streamlit.app/ -> Concepts -> Quiz.
+
 ## 2026-12-30 19:38 CST (+0800) — Phase 2 Concepts library, quizzes and concept PPT
 - Prompt: Start building phase 2 with agents, follow the design skill, log with proper date and timestamp.
 - Expanded `data/terms.json` from 43 to 210 terms with 630 quiz questions across 9 categories. High-finance coverage is deepest: Investment Banking 30, Private Equity 30, Quant 30, then Accounting 25, Corporate Finance 25, Markets & Trading 25, Economics 15, Personal Finance 15, Fintech 15. Every term has a plain one-liner, explanation, worked example, formula where applicable, common mistake, related terms, sources, and 3 multiple-choice questions with explanations.
