@@ -12,7 +12,8 @@ import streamlit as st
 from core.ai import deck_company_copy
 from core.market import company_snapshot
 from core.metrics import build_at_a_glance, valuation_note
-from core.ppt import build_company_deck, build_concept_deck, concept_deck_outline, deck_outline
+from core.concept_ppt import build_concept_deck, concept_deck_outline
+from core.ppt import build_company_deck, deck_outline
 from core.stocks import format_stock_label, search_stocks, symbol_for_yahoo
 from core.terms import get_term, search_terms
 from ui.components import (

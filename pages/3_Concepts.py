@@ -27,7 +27,6 @@ from ui.components import (
     render_footer,
     render_hero,
     render_nav,
-    render_quiz_card,
     render_section_header,
     render_stat_card,
     render_term_card,
@@ -42,6 +41,43 @@ _MODE_KEYS = {"Per term": "term", "Per category": "category", "Mixed": "mixed"}
 
 def _text(value) -> str:
     return html.escape(str(value if value is not None else ""), quote=True)
+
+
+def _render_quiz_card(
+    question: str,
+    feedback: str = "",
+    is_correct: bool | None = None,
+    explanation: str = "",
+) -> str:
+    """Local quiz card so this page does not depend on new symbols in ui.components."""
+    feedback_html = ""
+    if is_correct is not None:
+        bg = "#C7FF3D" if is_correct else "#FFFFFF"
+        tag = "Correct" if is_correct else "Not quite"
+        tag_bg = "#111111" if is_correct else "#2B4EFF"
+        explanation_html = (
+            f'<p style="margin:0;line-height:1.5;font-size:0.94rem;">{_text(explanation)}</p>'
+            if explanation else ""
+        )
+        feedback_html = (
+            f'<div style="margin-top:1rem;background:{bg};border:2px solid #111111;'
+            'border-radius:14px;padding:0.8rem 1rem;">'
+            f'<span style="display:inline-block;background:{tag_bg};color:#FFFFFF;'
+            'border:2px solid #111111;border-radius:999px;padding:0.15rem 0.65rem;'
+            f'font-size:0.78rem;font-weight:700;margin-right:0.6rem;">{_text(tag)}</span>'
+            f'<strong style="font-size:0.98rem;">{_text(feedback)}</strong>'
+            f'<div style="margin-top:0.55rem;">{explanation_html}</div>'
+            "</div>"
+        )
+    return (
+        '<article style="background:#FFFFFF;border:3px solid #111111;border-radius:18px;'
+        'box-shadow:5px 5px 0 #111111;padding:1.1rem 1.25rem;margin:0.8rem 0 1.1rem 0;">'
+        '<p style="margin:0 0 0.45rem 0;font-size:0.78rem;font-weight:700;'
+        'color:#5A5A55;font-family:monospace;letter-spacing:0.04em;">QUICK CHECK</p>'
+        f'<h3 style="margin:0;font-size:1.3rem;font-weight:780;line-height:1.28;">{_text(question)}</h3>'
+        f"{feedback_html}"
+        "</article>"
+    )
 
 
 def _begin_quiz(mode: str, scope: str = "", limit: int = 5) -> bool:
@@ -136,7 +172,7 @@ def _render_active_quiz() -> None:
     feedback = ("Correct." if correct else "Not quite.") if answered else ""
     explanation = st.session_state.get("quiz_last_explanation", "") if answered else ""
     st.markdown(
-        render_quiz_card(
+        _render_quiz_card(
             str(question.get("question", "")),
             feedback=feedback,
             is_correct=correct,

@@ -2,6 +2,14 @@
 
 Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
 
+## 2026-12-30 19:53 CST (+0800) — Make Phase 2 pages independent of newly added symbols in old modules
+- Prompt: Continue resolving the live Streamlit Cloud ImportError.
+- The Cloud runtime kept cached versions of previously loaded modules (`core/terms.py`, `ui/components.py`) while reading new files fresh, so imports of newly added symbols failed.
+- Added `core/concept_ppt.py` as a self-contained concept deck module and switched `pages/2_PPT_Generator.py` to import concept deck functions from it. Added a local `_render_quiz_card()` in `pages/3_Concepts.py` instead of importing `render_quiz_card` from `ui.components`.
+- Files: `core/concept_ppt.py`, `pages/2_PPT_Generator.py`, `pages/3_Concepts.py`, `log.md`.
+- Why: remove cross-module dependencies on symbols added to already-loaded files.
+- How to see it: https://finlense12345676.streamlit.app/ -> Concepts -> Quiz and PPT Generator -> Concept.
+
 ## 2026-12-30 19:50 CST (+0800) — Fix live Cloud ImportError in quiz engine
 - Prompt: Resolve the ImportError on the live Streamlit Cloud app.
 - `core/quiz.py` imported `quiz_bank` by name from `core.terms`. The live Cloud environment kept raising `ImportError: cannot import name 'quiz_bank' from 'core.terms'` despite `origin/main` containing the function.
