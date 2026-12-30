@@ -1,0 +1,1468 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-30",
+  "terms": [
+    {
+      "id": "ib-ipo",
+      "term": "Initial Public Offering (IPO)",
+      "category": "Investment Banking",
+      "subcategory": "ECM",
+      "difficulty": "Easy",
+      "one_liner": "The first time a private company sells shares to the public on a stock exchange.",
+      "explanation": "In an IPO, a company works with investment banks to price and sell shares to public investors. The company gets new cash from the sale if it issues primary shares, while early owners may also sell some of their existing shares. After the IPO, the shares trade on an exchange and the company must report financials publicly.",
+      "example": "A private software company sells 20 million shares at $25 each. It raises $500 million before underwriting fees and begins trading under a ticker on the NYSE.",
+      "formula": "Gross proceeds = shares offered x offer price",
+      "common_mistake": "Assuming every IPO is money going to the company. In a secondary offering, existing shareholders sell their shares and the company receives no cash.",
+      "related": ["ib-book-building", "ib-due-diligence"],
+      "quiz": [
+        {
+          "question": "What happens in an IPO?",
+          "options": ["A private company sells shares to public investors for the first time", "A public company buys back its shares", "A bank lends money to a startup", "A company splits its stock into more shares"],
+          "answer": 0,
+          "explanation": "An IPO is the first public sale of a company's shares, usually with investment banks as underwriters."
+        },
+        {
+          "question": "If an IPO includes only secondary shares, who receives the cash from the sale?",
+          "options": ["The company's treasury", "The selling existing shareholders", "The stock exchange", "The company's lenders"],
+          "answer": 1,
+          "explanation": "Secondary shares are already-owned shares sold by existing holders, so the proceeds go to those sellers, not the company."
+        },
+        {
+          "question": "Which new obligation usually comes with going public?",
+          "options": ["Paying dividends every quarter", "Public financial reporting and disclosure", "Issuing debt to bondholders", "Having a majority government owner"],
+          "answer": 1,
+          "explanation": "Public companies must file regular reports such as 10-Ks and 10-Qs and disclose material information."
+        }
+      ],
+      "sources": ["Investopedia", "U.S. SEC investor education"]
+    },
+    {
+      "id": "ib-book-building",
+      "term": "Book Building",
+      "category": "Investment Banking",
+      "subcategory": "ECM",
+      "difficulty": "Intermediate",
+      "one_liner": "Collecting non-binding investor orders to work out the final price of an IPO or bond.",
+      "explanation": "During book building, underwriters market a deal to institutional investors and record how many shares or bonds each investor wants at different prices. This order book shows demand and helps the bank and issuer set the final offer price. It is distinct from a fixed-price offer, where the price is set before orders are taken.",
+      "example": "An underwriter asks funds for bids on 10 million shares. At $20 there is demand for 6 million shares, at $18 for 14 million shares. The deal is priced at $18 to clear the book.",
+      "formula": "",
+      "common_mistake": "Treating early indications of interest as firm commitments. In most book-built deals, orders can be revised or withdrawn before pricing.",
+      "related": ["ib-ipo", "ib-debt-syndication"],
+      "quiz": [
+        {
+          "question": "What is the main purpose of book building?",
+          "options": ["To gauge investor demand and set the offer price", "To audit the company's tax returns", "To list the company's employees", "To guarantee a profit for every buyer"],
+          "answer": 0,
+          "explanation": "Underwriters gather indications of interest at various price levels to discover a clearing price."
+        },
+        {
+          "question": "A book is described as 'oversubscribed'. What does that mean?",
+          "options": ["Investor orders exceed the securities available", "The company missed its earnings target", "The deal was cancelled", "Insiders bought all the shares"],
+          "answer": 0,
+          "explanation": "Oversubscribed means demand at the offer price is greater than the number of shares or bonds on offer."
+        },
+        {
+          "question": "Which order type is typically recorded in a book build?",
+          "options": ["Indicative, non-binding interest at price levels", "A binding pledge to hold shares for ten years", "A fixed promise to pay dividends", "A court-ordered purchase"],
+          "answer": 0,
+          "explanation": "Investors submit indicative bids that are confirmed or adjusted at final pricing."
+        }
+      ],
+      "sources": ["Investopedia", "ICMA bond market primer"]
+    },
+    {
+      "id": "ib-pitch-book",
+      "term": "Pitch Book",
+      "category": "Investment Banking",
+      "subcategory": "M&A",
+      "difficulty": "Easy",
+      "one_liner": "The slide deck a bank uses to win a mandate from a company.",
+      "explanation": "Before a company hires an investment bank for an M&A deal or capital raise, banks compete with a pitch. The pitch book shows the bank's credentials, market view, potential buyers or investors, valuation range, and proposed process. It is a sales document, not a binding offer.",
+      "example": "Three banks pitch to a medical device maker considering a sale. Each deck includes recent comparable deals and an estimated valuation range of $800 million to $1.1 billion.",
+      "formula": "",
+      "common_mistake": "Believing the valuation range in a pitch book is a formal appraisal. Banks often present a range designed to win the mandate, and actual pricing depends on buyer demand.",
+      "related": ["ib-fairness-opinion", "ib-due-diligence"],
+      "quiz": [
+        {
+          "question": "What is a pitch book used for?",
+          "options": ["Pitching a company's products to customers", "Winning a banking advisory mandate", "Filing quarterly earnings", "Recording customer complaints"],
+          "answer": 1,
+          "explanation": "Investment banks use pitch books to pitch their services and proposed deal approach to a potential client."
+        },
+        {
+          "question": "Which item commonly appears in an M&A pitch book?",
+          "options": ["Comparable transaction valuations", "The CEO's personal bank statements", "A guarantee of a specific sale price", "A list of employee salaries"],
+          "answer": 0,
+          "explanation": "Precedent transactions and trading comps support a valuation range, but no bank can guarantee a final price."
+        },
+        {
+          "question": "Is a pitch book a binding valuation opinion?",
+          "options": ["Yes, always", "No, it is a sales and marketing document", "Only if signed by an auditor", "Only for public companies"],
+          "answer": 1,
+          "explanation": "A pitch book is used to win business; a fairness opinion is a separate formal letter delivered later in a deal."
+        }
+      ],
+      "sources": ["Corporate Finance Institute", "Investopedia"]
+    },
+    {
+      "id": "ib-fairness-opinion",
+      "term": "Fairness Opinion",
+      "category": "Investment Banking",
+      "subcategory": "Advisory",
+      "difficulty": "Advanced",
+      "one_liner": "A formal letter from a bank saying a deal price is fair to a board from a financial point of view.",
+      "explanation": "In an acquisition, especially where management has conflicts of interest, a board may hire an independent adviser to evaluate whether the consideration is fair to shareholders. The opinion is based on valuation methods such as comparable companies, precedent transactions, and DCF. It addresses financial fairness, not whether the deal is strategically wise.",
+      "example": "A special committee of a target's board receives a $42 per share buyout offer and hires a bank that concludes $42 is fair relative to trading comps and DCF values of $38 to $46.",
+      "formula": "",
+      "common_mistake": "Thinking a fairness opinion recommends voting yes. It speaks only to financial fairness of the price and is not an endorsement of the whole transaction.",
+      "related": ["ib-tender-offer", "ib-pitch-book", "cf-dcf"],
+      "quiz": [
+        {
+          "question": "Who typically receives a fairness opinion?",
+          "options": ["A company's board or special committee", "Every retail shareholder directly", "The tax authority", "The supplier of the target company"],
+          "answer": 0,
+          "explanation": "The board commissions the opinion to help meet its fiduciary duties when evaluating a transaction."
+        },
+        {
+          "question": "What does a fairness opinion judge?",
+          "options": ["Whether the deal price is fair from a financial point of view", "Whether the CEO will keep a job", "Whether the merger is legal in every country", "Whether the stock will rise next year"],
+          "answer": 0,
+          "explanation": "It is a financial valuation conclusion on the consideration, not a strategic or legal guarantee."
+        },
+        {
+          "question": "Which analysis often supports a fairness opinion?",
+          "options": ["Comparable companies, precedent deals, and DCF", "A coin flip of recent headlines", "Only the offer price itself", "Employee satisfaction surveys"],
+          "answer": 0,
+          "explanation": "Banks triangulate several valuation methods to assess whether the offer sits in a reasonable range."
+        }
+      ],
+      "sources": ["U.S. SEC guidance on fairness opinions", "Corporate Finance Institute"]
+    },
+    {
+      "id": "ib-tender-offer",
+      "term": "Tender Offer",
+      "category": "Investment Banking",
+      "subcategory": "M&A",
+      "difficulty": "Intermediate",
+      "one_liner": "A public offer to buy shares directly from shareholders, usually at a premium.",
+      "explanation": "In a tender offer, an acquirer asks shareholders to tender their shares for a set price within a set window, often conditioned on receiving a minimum number of shares. It bypasses a shareholder vote on a merger agreement in many cases and is common in hostile or fast-moving takeovers. In the US, tender offers are regulated by the SEC's Williams Act.",
+      "example": "Bidder Corp offers $55 per share in cash for all shares of Target Inc, a 30% premium to the unaffected price, and requires at least 60% of shares to be tendered.",
+      "formula": "",
+      "common_mistake": "Assuming shareholders are forced to sell. They choose whether to tender; the acquirer only proceeds if the stated conditions are met.",
+      "related": ["ib-fairness-opinion", "ib-accretive-acquisition"],
+      "quiz": [
+        {
+          "question": "How does a tender offer buy shares?",
+          "options": ["By asking shareholders to submit their shares for a set price", "By buying only from the company treasury", "By order of a bankruptcy court", "Through an exchange-traded fund"],
+          "answer": 0,
+          "explanation": "Shareholders decide whether to tender their shares into the offer."
+        },
+        {
+          "question": "What is a common condition in a tender offer?",
+          "options": ["A minimum percentage of shares tendered", "The CEO must resign", "The stock must pay a dividend", "The target must have no debt"],
+          "answer": 0,
+          "explanation": "A minimum tender condition protects the bidder from acquiring a small, useless stake."
+        },
+        {
+          "question": "Tender offers are often used when a deal is:",
+          "options": ["Hostile or needs to move quickly", "A routine employee bonus", "A stock split", "A bond coupon payment"],
+          "answer": 0,
+          "explanation": "A bidder can go directly to shareholders without first negotiating a merger agreement with the board."
+        }
+      ],
+      "sources": ["U.S. SEC investor education", "Investopedia"]
+    },
+    {
+      "id": "ib-due-diligence",
+      "term": "Due Diligence",
+      "category": "Investment Banking",
+      "subcategory": "M&A",
+      "difficulty": "Intermediate",
+      "one_liner": "The structured investigation a buyer or investor does before committing to a deal.",
+      "explanation": "Due diligence checks the target's financials, legal contracts, tax position, operations, technology, and commercial assumptions. Findings can confirm the thesis, change the price, or produce protections in the deal agreement. Buyers often hire accounting, legal, and specialist advisers to review a data room.",
+      "example": "A buyer reviewing a chain of cafes discovers one lease expires in eight months at a prime location and negotiates a $4 million price reduction.",
+      "formula": "",
+      "common_mistake": "Treating diligence as a box-ticking exercise. If the numbers do not support the valuation, the buyer should walk away or reprice.",
+      "related": ["ib-ipo", "pe-leveraged-buyout"],
+      "quiz": [
+        {
+          "question": "What is the goal of due diligence?",
+          "options": ["Verify facts and risks before closing a deal", "Set the underwriting fee", "Advertise the deal to consumers", "Replace the board of directors"],
+          "answer": 0,
+          "explanation": "Diligence tests the seller's claims and uncovers risks that should affect price or contract terms."
+        },
+        {
+          "question": "Which item would typically be reviewed in financial due diligence?",
+          "options": ["Revenue recognition and debt covenants", "Employee lunch preferences", "Social media follower counts only", "The logo redesign"],
+          "answer": 0,
+          "explanation": "Financial diligence examines earnings quality, working capital, debt, and cash flow."
+        },
+        {
+          "question": "What can diligence findings lead to?",
+          "options": ["A lower price or specific deal protections", "An automatic tax exemption", "A guaranteed increase in share price", "A ban on hiring advisers"],
+          "answer": 0,
+          "explanation": "Issues found in diligence are commonly addressed through price adjustments, escrows, or indemnities."
+        }
+      ],
+      "sources": ["Investopedia", "Corporate Finance Institute"]
+    },
+    {
+      "id": "ib-debt-syndication",
+      "term": "Debt Syndication",
+      "category": "Investment Banking",
+      "subcategory": "DCM",
+      "difficulty": "Advanced",
+      "one_liner": "Splitting a large loan or bond issue among several lenders or investors.",
+      "explanation": "When a borrower needs more capital than one bank wants to lend, an arranger puts together a syndicate of banks or institutional buyers. Each participant takes a slice of the credit risk. The arranger earns fees and may underwrite the deal first before selling down the exposure.",
+      "example": "A bank arranges a $2 billion term loan: eight lenders commit $250 million each, with one bank acting as administrative agent for payments and covenant tracking.",
+      "formula": "",
+      "common_mistake": "Assuming syndication removes credit risk from the arranger. If the arranger cannot sell down its underwritten commitment, it keeps that exposure.",
+      "related": ["ib-book-building", "cf-capital-structure"],
+      "quiz": [
+        {
+          "question": "Why syndicate a large loan?",
+          "options": ["To spread credit risk across multiple lenders", "To avoid paying interest", "To make the loan illegal", "To remove all covenants"],
+          "answer": 0,
+          "explanation": "No single lender may want the full size or concentration risk, so the arranger shares it across a group."
+        },
+        {
+          "question": "What does the administrative agent do in a syndicated loan?",
+          "options": ["Coordinates payments, notices, and covenant administration", "Guarantees the borrower never defaults", "Sets the borrower's product prices", "Buys all the shares of the borrower"],
+          "answer": 0,
+          "explanation": "The agent manages the mechanics of the loan on behalf of the syndicate; it does not insure the credit."
+        },
+        {
+          "question": "What risk does an arranger face if it underwrites a deal before selling it down?",
+          "options": ["Being left holding unsold debt exposure", "Losing its banking licence automatically", "Paying double interest", "Forcing the borrower into bankruptcy"],
+          "answer": 0,
+          "explanation": "If investors do not take the paper, the underwriter retains the commitments it could not place."
+        }
+      ],
+      "sources": ["Loan Syndications and Trading Association", "Investopedia"]
+    },
+    {
+      "id": "ib-accretive-acquisition",
+      "term": "Accretive Acquisition",
+      "category": "Investment Banking",
+      "subcategory": "Valuation",
+      "difficulty": "Advanced",
+      "one_liner": "A deal that increases the buyer's earnings per share.",
+      "explanation": "An acquisition is accretive when the combined company's EPS is higher than the buyer's standalone EPS. This often happens when the buyer's P/E ratio exceeds the effective earnings yield of what it pays for, or when cost savings outweigh the dilution from new shares. The opposite is dilutive.",
+      "example": "Buyer earns $1.00 per share and trades at 20x earnings (P/E 20). It buys a target at 10x earnings using stock, so each dollar of target earnings adds more EPS than the shares issued cost.",
+      "formula": "Accretion check: pro forma EPS > standalone buyer EPS",
+      "common_mistake": "Confusing EPS accretion with value creation. A deal can boost EPS through cheap financing while still destroying value if the purchase price exceeds the target's intrinsic worth.",
+      "related": ["ib-tender-offer", "cf-dcf", "cf-capital-structure"],
+      "quiz": [
+        {
+          "question": "An acquisition is accretive when it:",
+          "options": ["Raises the buyer's earnings per share", "Raises the buyer's share count only", "Reduces combined revenue", "Always uses cash only"],
+          "answer": 0,
+          "explanation": "Accretion is defined by an increase in pro forma EPS relative to the buyer's standalone EPS."
+        },
+        {
+          "question": "Which situation makes an all-stock deal more likely to be accretive?",
+          "options": ["The buyer trades at a high P/E and buys earnings at a lower multiple", "The buyer trades at a low P/E and pays a very high multiple", "The target has negative earnings", "The buyer issues shares at a steep discount with no synergies"],
+          "answer": 0,
+          "explanation": "Paying a low earnings multiple with high-valued shares means each acquired dollar of earnings adds more EPS than the new shares dilute."
+        },
+        {
+          "question": "Does EPS accretion prove the deal creates economic value?",
+          "options": ["Yes, always", "No, overpaying can still destroy value", "Only if paid in cash", "Only for banks"],
+          "answer": 1,
+          "explanation": "EPS is an accounting metric; value depends on whether the purchase price is below the value of the acquired cash flows."
+        }
+      ],
+      "sources": ["Corporate Finance Institute", "Investopedia"]
+    },
+    {
+      "id": "pe-leveraged-buyout",
+      "term": "Leveraged Buyout (LBO)",
+      "category": "Private Equity",
+      "subcategory": "Buyouts",
+      "difficulty": "Intermediate",
+      "one_liner": "Buying a company mostly with borrowed money that the company's own cash flow repays.",
+      "explanation": "A private equity fund puts in a slice of equity and arranges debt for the rest of the purchase price. The acquired company's operating cash flow services interest and pays down principal over time. Because debt does not dilute ownership, a modest equity stake can produce a large return if the company is sold for more than the remaining debt.",
+      "example": "A fund buys a business for $500 million with $150 million of its own equity and $350 million of debt. After five years of cash generation, debt is down to $200 million and the business sells for $550 million, leaving $350 million for equity investors before fees.",
+      "formula": "Equity value at exit = exit enterprise value - remaining debt",
+      "common_mistake": "Assuming debt makes the purchase free. Too much leverage can force default if cash flow dips, and interest is a real cash cost.",
+      "related": ["pe-irr", "pe-moic", "cf-capital-structure", "pe-management-buyout"],
+      "quiz": [
+        {
+          "question": "What funds most of the purchase price in a typical LBO?",
+          "options": ["Debt secured by the acquired company and its cash flows", "Government grants", "Public stock issuance by the fund", "Credit card balances of the founders"],
+          "answer": 0,
+          "explanation": "LBOs use a meaningful amount of debt alongside the fund's equity contribution."
+        },
+        {
+          "question": "What normally pays down LBO debt?",
+          "options": ["The acquired company's operating cash flow", "New equity from retail investors every year", "Dividends from the PE fund", "Tax refunds to the seller"],
+          "answer": 0,
+          "explanation": "Leverage is designed to be deleveraged from the target's own cash generation."
+        },
+        {
+          "question": "If the target's cash flow falls sharply in an LBO, what is the main risk?",
+          "options": ["Debt default and loss of the fund's equity", "Automatic conversion into a public company", "Higher share price for the fund", "Zero interest payments forever"],
+          "answer": 0,
+          "explanation": "Fixed debt obligations must still be met, so a cash flow shortfall can trigger covenant breaches or default."
+        }
+      ],
+      "sources": ["Corporate Finance Institute", "Investopedia"]
+    },
+    {
+      "id": "pe-management-buyout",
+      "term": "Management Buyout (MBO)",
+      "category": "Private Equity",
+      "subcategory": "Buyouts",
+      "difficulty": "Intermediate",
+      "one_liner": "A buyout where the company's existing managers buy the business, often with a PE partner.",
+      "explanation": "In an MBO, the current management team acquires the company or a division, usually combining their own capital with equity from a private equity sponsor and debt financing. Managers keep operating control and gain equity upside, while the sponsor supplies capital and deal expertise.",
+      "example": "The CFO and COO of a family-owned manufacturer team with a PE fund to buy the company for $180 million; management invests $5 million and the fund provides $60 million of equity plus debt.",
+      "formula": "",
+      "common_mistake": "Assuming managers always buy the whole company alone. Most MBOs rely on an external sponsor and lenders for the bulk of the capital.",
+      "related": ["pe-leveraged-buyout", "pe-carried-interest"],
+      "quiz": [
+        {
+          "question": "Who leads the purchase in an MBO?",
+          "options": ["The company's existing management team", "A hostile acquirer without management", "A retail mutual fund", "A government regulator"],
+          "answer": 0,
+          "explanation": "Existing managers are the buyers, commonly alongside a private equity sponsor and debt lenders."
+        },
+        {
+          "question": "Why might a seller accept an MBO?",
+          "options": ["Management knows the business and can run a smooth transition", "It guarantees the highest possible price", "It avoids all financing", "It eliminates the need for a valuation"],
+          "answer": 0,
+          "explanation": "Continuity of management reduces execution risk, though price is still negotiated."
+        },
+        {
+          "question": "What conflict can arise in an MBO?",
+          "options": ["Managers on both the buyer and seller sides of the negotiation", "Managers being unable to work with lenders", "Customers losing their contracts automatically", "The company becoming tax-exempt"],
+          "answer": 0,
+          "explanation": "Because management both runs the target and buys it, independent board oversight and fairness review are important."
+        }
+      ],
+      "sources": ["Investopedia", "Corporate Finance Institute"]
+    },
+    {
+      "id": "pe-irr",
+      "term": "Internal Rate of Return (IRR)",
+      "category": "Private Equity",
+      "subcategory": "Returns",
+      "difficulty": "Advanced",
+      "one_liner": "The annualized discount rate that makes an investment's cash flows net to zero.",
+      "explanation": "IRR accounts for both the size and timing of cash in and out. In private equity, capital calls are negative cash flows and distributions are positive ones. A higher IRR means money was returned faster or in larger amounts, but IRR alone does not show how much profit was made in dollars.",
+      "example": "A fund invests $100 million and receives $200 million five years later. The IRR is about 14.9% per year (2^(1/5) - 1).",
+      "formula": "0 = sum of CF_t / (1 + IRR)^t across all periods",
+      "common_mistake": "Comparing IRR across funds without considering the capital deployed, or treating a short-term small investment's huge IRR as proof of large profits. Pair IRR with MOIC.",
+      "related": ["pe-moic", "pe-capital-call", "cf-npv"],
+      "quiz": [
+        {
+          "question": "What does IRR measure?",
+          "options": ["The annualized rate of return from the timing and size of cash flows", "The total dollars of profit only", "The company's debt-to-equity ratio", "The tax rate on capital gains"],
+          "answer": 0,
+          "explanation": "IRR is the discount rate that sets the net present value of all cash flows to zero."
+        },
+        {
+          "question": "Investment A returns 2x in 2 years; Investment B returns 3x in 8 years. Which has the higher IRR?",
+          "options": ["Investment A", "Investment B", "They have the same IRR", "Cannot tell without the share price"],
+          "answer": 0,
+          "explanation": "A's IRR is about 41% per year (sqrt(2)-1), while B's is about 14.7% per year (3^(1/8)-1)."
+        },
+        {
+          "question": "Which metric pairs best with IRR to show total profit in dollars?",
+          "options": ["MOIC (multiple on invested capital)", "P/E ratio", "Bid-ask spread", "Expense ratio"],
+          "answer": 0,
+          "explanation": "MOIC shows how many times the invested capital was returned, regardless of timing, complementing IRR."
+        }
+      ],
+      "sources": ["Corporate Finance Institute", "Investopedia"]
+    },
+    {
+      "id": "pe-moic",
+      "term": "Multiple on Invested Capital (MOIC)",
+      "category": "Private Equity",
+      "subcategory": "Returns",
+      "difficulty": "Intermediate",
+      "one_liner": "Total value returned divided by the money put in, before fees and carry.",
+      "explanation": "MOIC, also called TVPI when based on total fund value, answers 'how many times did I get back?'. A 2.0x MOIC means $2 of value for every $1 invested. It ignores time, so it is used alongside IRR to judge both how much and how fast a fund earned.",
+      "example": "A fund puts in $100 million across three deals and receives $230 million in total distributions and remaining value. Gross MOIC is 2.3x.",
+      "formula": "MOIC = total distributions + remaining value / total invested capital",
+      "common_mistake": "Confusing gross and net MOIC. Management fees and carried interest reduce the multiple actually received by limited partners.",
+      "related": ["pe-irr", "pe-carried-interest", "pe-capital-call"],
+      "quiz": [
+        {
+          "question": "A fund invests $50 million and returns $150 million in total. What is its MOIC?",
+          "options": ["1.5x", "2.0x", "3.0x", "5.0x"],
+          "answer": 2,
+          "explanation": "MOIC is 150 / 50 = 3.0x, meaning $3 of value per $1 invested."
+        },
+        {
+          "question": "What does MOIC NOT capture?",
+          "options": ["How long it took to earn the return", "Total money invested", "Total value returned", "Whether value came from distributions or remaining holdings"],
+          "answer": 0,
+          "explanation": "MOIC ignores timing; IRR is the companion metric that accounts for it."
+        },
+        {
+          "question": "What is the difference between gross and net MOIC?",
+          "options": ["Net MOIC is after fund fees and carried interest", "Gross MOIC includes only cash dividends", "Net MOIC is always higher", "They are identical by definition"],
+          "answer": 0,
+          "explanation": "Net MOIC reflects what limited partners keep after fees and carry."
+        }
+      ],
+      "sources": ["Corporate Finance Institute", "Investopedia"]
+    },
+    {
+      "id": "pe-capital-call",
+      "term": "Capital Call",
+      "category": "Private Equity",
+      "subcategory": "Fund Mechanics",
+      "difficulty": "Easy",
+      "one_liner": "A formal demand from a fund for investors to send part of their committed money.",
+      "explanation": "Private equity investors commit a amount upfront but do not hand over the cash immediately. When the fund finds a deal or needs to pay fees, it issues a capital call with a due date and purpose. This is also called a drawdown, and the uncalled portion is called dry powder.",
+      "example": "You commit $100,000 to a fund. Two years later the fund issues a 20% capital call, so you wire $20,000 and keep $80,000 of unfunded commitment.",
+      "formula": "Unfunded commitment = total commitment - capital called",
+      "common_mistake": "Thinking a commitment is a one-time payment. Limited partners must keep cash available to meet calls or risk default penalties.",
+      "related": ["pe-irr", "pe-preferred-return", "pe-moic"],
+      "quiz": [
+        {
+          "question": "What is a capital call?",
+          "options": ["A request for limited partners to fund part of their commitment", "A company's IPO filing", "A dividend paid to shareholders", "A bank rejecting a loan"],
+          "answer": 0,
+          "explanation": "Also called a drawdown, it converts a commitment into actual cash invested."
+        },
+        {
+          "question": "What is 'dry powder' in a private equity fund?",
+          "options": ["Committed capital that has not yet been called", "Cash lost in a failed deal", "The fund's office rent", "Debt owed to bondholders"],
+          "answer": 0,
+          "explanation": "Dry powder is unfunded commitment available to deploy into future investments."
+        },
+        {
+          "question": "Why can a capital call create a cash management issue for investors?",
+          "options": ["Money is needed on a set date with little warning", "Investors must sell their shares at a loss", "Calls are always larger than the commitment", "Calls can only be paid in company stock"],
+          "answer": 0,
+          "explanation": "Limited partners must have liquidity ready because calls arrive when the fund needs capital."
+        }
+      ],
+      "sources": ["Investopedia", "Corporate Finance Institute"]
+    },
+    {
+      "id": "pe-carried-interest",
+      "term": "Carried Interest",
+      "category": "Private Equity",
+      "subcategory": "Fund Mechanics",
+      "difficulty": "Intermediate",
+      "one_liner": "The fund manager's share of investment profits, usually 20% after returning capital.",
+      "explanation": "Private equity general partners earn a management fee on committed or invested capital plus carried interest, commonly 20% of profits above a preferred return. Carry aligns the manager with investors because the manager earns little from losses or mediocre returns. Some funds use a catch-up provision before the 80/20 profit split fully applies.",
+      "example": "A fund returns $300 million on $200 million of invested capital, with a $20 million preferred return hurdle. The $80 million of profit above capital and hurdle is split 80/20, giving the manager $16 million of carry.",
+      "formula": "",
+      "common_mistake": "Assuming carry is paid on the entire amount returned. It applies only to profits, and typically only after the preferred return hurdle is cleared.",
+      "related": ["pe-preferred-return", "pe-moic", "pe-irr"],
+      "quiz": [
+        {
+          "question": "Who receives carried interest?",
+          "options": ["The fund's general partner / management team", "The portfolio company's customers", "The stock exchange", "The lender in an LBO"],
+          "answer": 0,
+          "explanation": "Carry is the performance fee paid to the private equity manager."
+        },
+        {
+          "question": "A typical carried interest rate is:",
+          "options": ["2%", "20%", "50%", "100%"],
+          "answer": 1,
+          "explanation": "20% of profits above the hurdle is the conventional market standard, often paired with a 2% management fee."
+        },
+        {
+          "question": "When is carry usually paid?",
+          "options": ["Only when profits exceed the agreed hurdle and capital is returned", "Every quarter regardless of performance", "At the moment of each capital call", "Only if the fund loses money"],
+          "answer": 0,
+          "explanation": "Carry is a profit-sharing fee, commonly subject to a preferred return and clawback provisions."
+        }
+      ],
+      "sources": ["Investopedia", "Corporate Finance Institute"]
+    },
+    {
+      "id": "pe-preferred-return",
+      "term": "Preferred Return (Hurdle Rate)",
+      "category": "Private Equity",
+      "subcategory": "Fund Mechanics",
+      "difficulty": "Advanced",
+      "one_liner": "The minimum annual return limited partners must get before the manager earns carried interest.",
+      "explanation": "The preferred return, often 8% per year compounded, is a threshold that protects limited partners. Distributions are first used to return capital and pay the preferred return; only then does the general partner start sharing profits through carry. Some structures include a catch-up that lets the manager receive a larger share of distributions until its 20% carry share is reached.",
+      "example": "A fund with an 8% hurdle invests $100 million. After four years the preferred return is about $36 million compounded. Carry is not earned until investors have been paid that threshold.",
+      "formula": "Hurdle balance = invested capital x ((1 + hurdle rate)^years - 1)",
+      "common_mistake": "Believing the preferred return is a guaranteed payout. It is a hurdle for paying carry, not a promise that the fund will earn 8%.",
+      "related": ["pe-carried-interest", "pe-irr", "pe-capital-call"],
+      "quiz": [
+        {
+          "question": "What is the purpose of a preferred return?",
+          "options": ["To set a return threshold before the manager earns carry", "To guarantee limited partners an 8% annual payment", "To set the interest rate on LBO debt", "To determine the management fee"],
+          "answer": 0,
+          "explanation": "It ensures investors receive a baseline return before performance fees kick in; it is not a guarantee."
+        },
+        {
+          "question": "A fund has an 8% hurdle and distributes less than that. What happens to carry?",
+          "options": ["The manager earns no carry until the hurdle is cleared", "The manager still takes 20% of all distributions", "The hurdle is waived automatically", "Investors pay extra fees"],
+          "answer": 0,
+          "explanation": "Carry is subordinate to returning capital and paying the preferred return."
+        },
+        {
+          "question": "What is a 'catch-up' provision?",
+          "options": ["A rule letting the manager catch up to its target share of profits after the hurdle", "A bonus for early capital calls", "A way to extend the fund's life", "A reduction in the management fee"],
+          "answer": 0,
+          "explanation": "After the LP hurdle is met, a catch-up can allocate more distributions to the GP until the agreed profit split is achieved."
+        }
+      ],
+      "sources": ["Corporate Finance Institute", "Investopedia"]
+    },
+    {
+      "id": "quant-alpha",
+      "term": "Alpha",
+      "category": "Quant",
+      "subcategory": "Factors & Signals",
+      "difficulty": "Intermediate",
+      "one_liner": "Return above what a benchmark or risk-based model would predict.",
+      "explanation": "In quantitative investing, alpha is the part of a strategy's return that is not explained by market exposure or known risk factors. A strategy that merely rises when the market rises has beta, not alpha. Managers charge fees for genuine alpha, which is hard to produce consistently after costs.",
+      "example": "A stock fund returns 12% while its benchmark returns 9%. The 3 percentage point gap is a simple measure of alpha, though a factor model may show some of that gap is just exposure to small-cap stocks.",
+      "formula": "Alpha = actual return - expected return from benchmark or factor model",
+      "common_mistake": "Calling any outperformance 'alpha' without adjusting for risk or factor exposure. A leveraged bet on the same index can beat it in a bull market without any skill.",
+      "related": ["mkt-beta", "quant-backtesting", "quant-sharpe-ratio"],
+      "quiz": [
+        {
+          "question": "What is alpha in quantitative finance?",
+          "options": ["Return beyond what the benchmark or risk model predicts", "The total return of the market", "The interest rate on a bond", "The number of shares traded"],
+          "answer": 0,
+          "explanation": "Alpha isolates skill or unexplained return from return earned simply by taking market or factor risk."
+        },
+        {
+          "question": "A fund holds the same stocks as the S&P 500 with 2x leverage in a year the index rises 10%. Is the extra return alpha?",
+          "options": ["Yes, it is pure alpha", "No, it is leveraged beta", "Yes, because the fund beat the index", "No, because leverage is illegal"],
+          "answer": 1,
+          "explanation": "Leveraged exposure to the same benchmark amplifies beta, not skill-based alpha."
+        },
+        {
+          "question": "Why is persistent alpha hard to achieve after costs?",
+          "options": ["Trading costs, fees, and competition erode small edges", "There are no stock markets", "Benchmarks never move", "Alpha is only available to banks"],
+          "answer": 0,
+          "explanation": "Arbitrage and competition compress opportunities, while fees and slippage eat into gross returns."
+        }
+      ],
+      "sources": ["Investopedia", "Corporate Finance Institute"]
+    },
+    {
+      "id": "quant-sharpe-ratio",
+      "term": "Sharpe Ratio",
+      "category": "Quant",
+      "subcategory": "Risk Models",
+      "difficulty": "Intermediate",
+      "one_liner": "Excess return per unit of volatility, used to compare risk-adjusted performance.",
+      "explanation": "The Sharpe Ratio divides a strategy's average return above the risk-free rate by the standard deviation of those returns. A higher ratio means more return for each unit of ups-and-downs. It works best for strategies with roughly symmetric return distributions and assumes volatility is a reasonable proxy for risk.",
+      "example": "A strategy earns 10% a year with 15% volatility when cash pays 3%. Its Sharpe Ratio is (10% - 3%) / 15% = 0.47.",
+      "formula": "Sharpe = (portfolio return - risk-free rate) / portfolio volatility",
+      "common_mistake": "Using it to compare strategies with lumpy, option-like, or highly skewed payoffs, where standard deviation understates tail risk, or ignoring the effect of smoothing private asset valuations.",
+      "related": ["quant-alpha", "quant-var", "quant-backtesting"],
+      "quiz": [
+        {
+          "question": "What does the Sharpe Ratio measure?",
+          "options": ["Excess return per unit of volatility", "Total profit in dollars", "The share of a portfolio in cash", "The number of trades per month"],
+          "answer": 0,
+          "explanation": "It adjusts return for volatility so strategies with different risk levels can be compared."
+        },
+        {
+          "question": "Strategy A returns 12% with 20% volatility; Strategy B returns 8% with 5% volatility; cash is 3%. Which has the higher Sharpe Ratio?",
+          "options": ["Strategy A", "Strategy B", "They are equal", "Cannot be calculated"],
+          "answer": 1,
+          "explanation": "A: (12-3)/20 = 0.45. B: (8-3)/5 = 1.0. B delivers far more return per unit of volatility."
+        },
+        {
+          "question": "Which return profile makes the Sharpe Ratio potentially misleading?",
+          "options": ["Steady daily gains", "Rare large losses with mostly small gains", "Normal symmetric returns", "A portfolio held in cash"],
+          "answer": 1,
+          "explanation": "Standard deviation does not fully capture skewed tail risk, so a strategy that sells deep out-of-the-money options can look deceptively smooth."
+        }
+      ],
+      "sources": ["Investopedia", "Corporate Finance Institute"]
+    },
+    {
+      "id": "quant-backtesting",
+      "term": "Backtesting",
+      "category": "Quant",
+      "subcategory": "Backtesting",
+      "difficulty": "Easy",
+      "one_liner": "Testing a trading rule on historical data before risking real money.",
+      "explanation": "A quant writes down a precise rule, applies it to past prices and data, and measures simulated returns, drawdowns, and turnover. A believable backtest includes transaction costs, realistic execution timing, and data available at each point in time. Good historical results are necessary but not sufficient, because markets change.",
+      "example": "A rule buys a stock when its 50-day average crosses above its 200-day average. The analyst tests it on 15 years of data with 0.05% trading costs and checks performance out of sample.",
+      "formula": "",
+      "common_mistake": "Look-ahead bias and data snooping: using information that was not known at the time, or trying thousands of rules until one looks good on the same history.",
+      "related": ["quant-alpha", "quant-mean-reversion", "quant-sharpe-ratio"],
+      "quiz": [
+        {
+          "question": "What is backtesting?",
+          "options": ["Running a strategy rule on historical market data", "Borrowing shares to sell short", "Checking a company's tax filings", "Pricing a new bond issue"],
+          "answer": 0,
+          "explanation": "Backtesting simulates how a defined strategy would have behaved in the past."
+        },
+        {
+          "question": "Which practice invalidates a backtest?",
+          "options": ["Including transaction costs", "Using earnings data before the company reported it", "Holding out recent years as an out-of-sample test", "Measuring maximum drawdown"],
+          "answer": 1,
+          "explanation": "Using future information, known as look-ahead bias, makes a backtest unrealistically profitable."
+        },
+        {
+          "question": "Why does strong backtest performance not guarantee future results?",
+          "options": ["Markets evolve and many tested rules fail out of sample", "Historical prices are always fictional", "Backtests always use real money", "Trading costs do not exist"],
+          "answer": 0,
+          "explanation": "Regime changes, crowding, and data mining can break a rule that looked strong in history."
+        }
+      ],
+      "sources": ["Investopedia", "Corporate Finance Institute"]
+    },
+    {
+      "id": "quant-mean-reversion",
+      "term": "Mean Reversion",
+      "category": "Quant",
+      "subcategory": "Strategies",
+      "difficulty": "Intermediate",
+      "one_liner": "The idea that prices or ratios that stretch far from their norm tend to move back.",
+      "explanation": "Mean-reversion strategies buy assets that look cheap relative to a historical average and sell those that look expensive. They assume the deviation is temporary, caused by noise or short-term flows rather than a permanent change in value. Testing whether the mean itself is stable is critical.",
+      "example": "A pair of regional banks usually trades within 3% of the same price ratio. When the ratio widens to 12%, a mean-reversion model buys the laggard and shorts the leader, expecting the gap to close.",
+      "formula": "",
+      "common_mistake": "Averaging down into a fundamental decline. If a company's business is permanently impaired, the old 'mean' no longer exists and the price may never return.",
+      "related": ["quant-pairs-trading", "quant-backtesting", "quant-alpha"],
+      "quiz": [
+        {
+          "question": "What does a mean-reversion strategy assume?",
+          "options": ["Extreme deviations from a norm are likely to shrink", "Trends always continue forever", "Volatility is always zero", "Prices never react to news"],
+          "answer": 0,
+          "explanation": "The strategy bets that stretched valuations or ratios will move back toward a typical level."
+        },
+        {
+          "question": "When is mean reversion most dangerous?",
+          "options": ["When a fundamental change permanently shifts the fair value", "When trading costs are low", "When the asset is liquid", "When a position is small"],
+          "answer": 0,
+          "explanation": "If the underlying business changes, the historical average is no longer a valid target."
+        },
+        {
+          "question": "Which signal might a mean-reversion model use?",
+          "options": ["A price far above its 5-year average ratio", "A rising trend with no reference level", "An unscheduled dividend rumor", "A random number generator"],
+          "answer": 0,
+          "explanation": "Mean-reversion models need a defined reference level and a measure of distance from it."
+        }
+      ],
+      "sources": ["Investopedia", "Corporate Finance Institute"]
+    },
+    {
+      "id": "quant-pairs-trading",
+      "term": "Pairs Trading",
+      "category": "Quant",
+      "subcategory": "Strategies",
+      "difficulty": "Intermediate",
+      "one_liner": "A market-neutral bet that two related stocks' price gap will narrow or widen.",
+      "explanation": "A trader picks two similar companies, such as two rival soft drink makers, and buys one while shorting the other in matched dollar amounts. If both move together, the market exposure cancels out and the trade profits from the relative move. The strategy depends on the historical relationship holding up.",
+      "example": "Two rival retailers usually trade at similar EV/EBITDA multiples. When one jumps 15% on speculation, the trader shorts the winner and buys the laggard, betting the multiple gap closes.",
+      "formula": "",
+      "common_mistake": "Assuming 'related' means the relationship can never break. A merger rumor, lawsuit, or brand shock can push the pair apart permanently.",
+      "related": ["quant-mean-reversion", "mkt-short-selling", "quant-backtesting"],
+      "quiz": [
+        {
+          "question": "How is a standard pairs trade constructed?",
+          "options": ["Buy one stock and short a correlated stock in matched size", "Buy two unrelated stocks", "Short every stock in an index", "Buy only the higher-priced stock"],
+          "answer": 0,
+          "explanation": "One long and one short leg in related names isolate relative performance."
+        },
+        {
+          "question": "What type of risk does pairs trading mainly seek to reduce?",
+          "options": ["Broad market direction risk", "Borrowing fees", "All risk completely", "Currency conversion risk"],
+          "answer": 0,
+          "explanation": "Offsetting long and short exposure reduces beta to the overall market, leaving relative and execution risks."
+        },
+        {
+          "question": "What can cause a pairs trade to lose money?",
+          "options": ["The price gap keeps widening instead of closing", "Both stocks rise by the same percentage", "The market is open", "The pair has similar business models"],
+          "answer": 0,
+          "explanation": "A broken correlation or company-specific shock can make the divergence persist or grow."
+        }
+      ],
+      "sources": ["Investopedia", "Corporate Finance Institute"]
+    },
+    {
+      "id": "quant-monte-carlo",
+      "term": "Monte Carlo Simulation",
+      "category": "Quant",
+      "subcategory": "Simulation",
+      "difficulty": "Intermediate",
+      "one_liner": "Running thousands of random scenarios to see the range of possible outcomes.",
+      "explanation": "Instead of forecasting one future number, a model assigns probability distributions to inputs such as returns, interest rates, or defaults and repeatedly samples from them. The result is a distribution of outcomes that helps estimate probabilities of loss, cash shortfalls, or hitting a target. Results are only as good as the assumptions and correlations fed in.",
+      "example": "A retirement planner simulates 10,000 market paths with annual returns drawn from a historical distribution and reports that 85% of paths keep the portfolio above zero for 30 years.",
+      "formula": "",
+      "common_mistake": "Treating the simulated percentage as a guarantee, or using normal distributions that underestimate the frequency of extreme crashes.",
+      "related": ["quant-var", "quant-backtesting", "cf-npv"],
+      "quiz": [
+        {
+          "question": "What does a Monte Carlo simulation produce?",
+          "options": ["A distribution of many possible outcomes", "One exact future price", "A legal audit opinion", "A guaranteed minimum return"],
+          "answer": 0,
+          "explanation": "Repeated random sampling of inputs gives a range of outcomes and their likelihoods."
+        },
+        {
+          "question": "A simulation says 90% of paths succeed. What does that mean?",
+          "options": ["Under the model's assumptions, 10% of paths fail", "The investment is guaranteed 90% of the time", "The model is 90% accurate", "Returns will be 9% per year"],
+          "answer": 0,
+          "explanation": "The probability is conditional on the chosen distributions and correlations, not a real-world guarantee."
+        },
+        {
+          "question": "What is the most important input quality issue in Monte Carlo?",
+          "options": ["Underestimating extreme events and wrong correlations", "Using too many decimal places", "Running it on a fast computer", "Writing results in a spreadsheet"],
+          "answer": 0,
+          "explanation": "Fat-tailed losses and correlated shocks are often missed by simple models, making risk look too small."
+        }
+      ],
+      "sources": ["Investopedia", "Corporate Finance Institute"]
+    },
+    {
+      "id": "quant-var",
+      "term": "Value at Risk (VaR)",
+      "category": "Quant",
+      "subcategory": "Risk Models",
+      "difficulty": "Advanced",
+      "one_liner": "The maximum loss a portfolio is expected to suffer over a set period at a given confidence level.",
+      "explanation": "A 1-day 95% VaR of $1 million means that under the model, losses should exceed $1 million on only about 5% of trading days. VaR can be estimated from historical simulation, variance-covariance models, or Monte Carlo. It says nothing about how bad losses can be once the VaR limit is breached, so firms pair it with stress tests and expected shortfall.",
+      "example": "A trading desk computes 1-day 99% VaR of $2 million. On roughly 1 in 100 days, losses are expected to be worse than $2 million.",
+      "formula": "VaR = percentile of the loss distribution at the chosen confidence level",
+      "common_mistake": "Reading VaR as the worst possible loss. Losses beyond VaR can be much larger, especially in a crisis when correlations spike.",
+      "related": ["quant-monte-carlo", "quant-sharpe-ratio", "mkt-beta"],
+      "quiz": [
+        {
+          "question": "A 1-day 95% VaR of $500k means:",
+          "options": ["Losses should exceed $500k on about 5% of days under the model", "The largest possible loss is $500k", "The portfolio will lose exactly $500k every day", "The portfolio earns $500k on 95% of days"],
+          "answer": 0,
+          "explanation": "VaR is a percentile threshold, not a cap on losses."
+        },
+        {
+          "question": "What is a key weakness of VaR?",
+          "options": ["It does not describe the size of losses beyond the threshold", "It cannot be calculated for stocks", "It ignores time periods", "It always uses too little data"],
+          "answer": 0,
+          "explanation": "Tail losses beyond the VaR cutoff can be severe; expected shortfall and stress testing address this gap."
+        },
+        {
+          "question": "Which method can estimate VaR by replaying past market moves?",
+          "options": ["Historical simulation", "A pitch book", "Book building", "Accrual accounting"],
+          "answer": 0,
+          "explanation": "Historical simulation applies actual past price changes to the current portfolio to build a loss distribution."
+        }
+      ],
+      "sources": ["Bank for International Settlements", "Investopedia"]
+    },
+    {
+      "id": "acct-ebitda",
+      "term": "EBITDA",
+      "category": "Accounting",
+      "subcategory": "Earnings",
+      "difficulty": "Intermediate",
+      "one_liner": "Earnings before interest, taxes, depreciation, and amortization: a rough cash operating profit.",
+      "explanation": "EBITDA strips out financing choices, tax jurisdiction, and non-cash depreciation and amortization so analysts can compare operating performance across companies. It is widely used in valuation multiples like EV/EBITDA and in debt covenants, but it is not the same as cash flow because it ignores capital spending and working capital changes.",
+      "example": "A company reports $200 million of net income, $30 million interest, $40 million tax, and $50 million depreciation and amortization. EBITDA is $320 million.",
+      "formula": "EBITDA = net income + interest + taxes + depreciation + amortization",
+      "common_mistake": "Calling EBITDA 'cash flow'. A capital-heavy business may report rising EBITDA while constantly spending more on equipment than it generates.",
+      "related": ["acct-free-cash-flow", "cf-dcf", "ib-accretive-acquisition"],
+      "quiz": [
+        {
+          "question": "Which items are added back to net income to get EBITDA?",
+          "options": ["Interest, taxes, depreciation, and amortization", "Revenue and cost of goods sold", "Inventory and accounts payable", "Dividends and share repurchases"],
+          "answer": 0,
+          "explanation": "EBITDA removes financing, tax, and non-cash D&A effects to focus on operating earnings."
+        },
+        {
+          "question": "Why do analysts use EV/EBITDA instead of only P/E?",
+          "options": ["It is more neutral to debt and tax differences", "It always gives a higher valuation", "It includes capital spending automatically", "It is audited by the SEC"],
+          "answer": 0,
+          "explanation": "Enterprise value and EBITDA both look at the whole business before interest and tax, which helps compare firms with different leverage."
+        },
+        {
+          "question": "What major cost does EBITDA leave out?",
+          "options": ["Capital expenditures and working capital needs", "Employee wages", "Cost of goods sold", "Selling expenses"],
+          "answer": 0,
+          "explanation": "EBITDA excludes the cash needed to maintain or grow the asset base, which is why free cash flow matters."
+        }
+      ],
+      "sources": ["Investopedia", "Corporate Finance Institute"]
+    },
+    {
+      "id": "acct-accrual-accounting",
+      "term": "Accrual Accounting",
+      "category": "Accounting",
+      "subcategory": "Earnings",
+      "difficulty": "Intermediate",
+      "one_liner": "Recording revenue when earned and expenses when incurred, not when cash changes hands.",
+      "explanation": "Under accrual accounting, a sale is recorded when the company delivers goods or services, even if the customer pays later. Likewise, an expense is recorded when it is used, even if the bill is paid next month. Matching revenue and expenses in the same period gives a clearer picture of profitability than cash receipts alone.",
+      "example": "A consultancy finishes a $50,000 project in December and sends an invoice due in January. It records $50,000 of revenue in December and an accounts receivable of $50,000.",
+      "formula": "",
+      "common_mistake": "Assuming high reported profit means high cash in the bank. Fast revenue growth with rising receivables can strain cash flow.",
+      "related": ["acct-free-cash-flow", "acct-goodwill", "cf-dcf"],
+      "quiz": [
+        {
+          "question": "When is revenue recognized under accrual accounting?",
+          "options": ["When it is earned, typically upon delivery", "Only when the cash arrives", "When the invoice is printed", "At the end of the fiscal year regardless of work done"],
+          "answer": 0,
+          "explanation": "Accrual accounting records revenue in the period the performance obligation is satisfied."
+        },
+        {
+          "question": "A company pays next year's insurance premium in December. Under accrual accounting, when is the expense recorded?",
+          "options": ["Over the period the coverage applies", "All in the year of payment", "Only when a claim is made", "Never, because it is prepaid"],
+          "answer": 0,
+          "explanation": "Prepaid expenses are spread over the periods that benefit from the coverage."
+        },
+        {
+          "question": "Why can an accrual-profitable company still run out of cash?",
+          "options": ["Customers have not yet paid their invoices", "Profit is always a myth", "Accrual accounting forbids bank accounts", "Taxes are never paid"],
+          "answer": 0,
+          "explanation": "Profit does not equal cash; receivables, inventory, and timing differences can create cash gaps."
+        }
+      ],
+      "sources": ["U.S. GAAP / FASB concepts", "Investopedia"]
+    },
+    {
+      "id": "acct-goodwill",
+      "term": "Goodwill",
+      "category": "Accounting",
+      "subcategory": "Balance Sheet",
+      "difficulty": "Advanced",
+      "one_liner": "An intangible asset recorded when a buyer pays more than the fair value of a target's net identifiable assets.",
+      "explanation": "In an acquisition, the purchase price is allocated to identifiable assets and liabilities at fair value. Any leftover amount is recorded as goodwill, reflecting things like brand, customer relationships, and assembled workforce that are not separately recognized. Goodwill is not amortized under US GAAP but is tested for impairment at least annually; a write-down signals the acquirer overpaid.",
+      "example": "A buyer pays $400 million for a company whose identifiable net assets are worth $280 million. The balance, $120 million, is recorded as goodwill.",
+      "formula": "Goodwill = purchase price - fair value of identifiable net assets acquired",
+      "common_mistake": "Treating goodwill as a cash asset or a guaranteed store of value. It cannot be sold on its own and can be written down if the acquisition underperforms.",
+      "related": ["ib-due-diligence", "ib-accretive-acquisition", "acct-ebitda"],
+      "quiz": [
+        {
+          "question": "How is goodwill created on a balance sheet?",
+          "options": ["Paying more than the fair value of identifiable net assets in an acquisition", "Buying a new office building", "Registering a trademark internally", "Earning interest on a savings account"],
+          "answer": 0,
+          "explanation": "Goodwill is the residual of purchase price allocation in a business combination."
+        },
+        {
+          "question": "Under US GAAP, how is goodwill generally accounted for after acquisition?",
+          "options": ["Tested for impairment at least annually, not amortized", "Amortized over 40 years no matter what", "Written off immediately", "Marked up every time the stock price rises"],
+          "answer": 0,
+          "explanation": "US GAAP requires annual impairment testing (or more often if triggers arise) rather than routine amortization."
+        },
+        {
+          "question": "What does a large goodwill impairment charge usually signal?",
+          "options": ["The acquired business is worth less than previously recorded", "The company received a large cash grant", "Revenue doubled", "Debt was fully repaid"],
+          "answer": 0,
+          "explanation": "An impairment means the carrying value of the acquired business exceeds its current fair value."
+        }
+      ],
+      "sources": ["FASB ASC 805 / 350", "Investopedia"]
+    },
+    {
+      "id": "acct-free-cash-flow",
+      "term": "Free Cash Flow (FCF)",
+      "category": "Accounting",
+      "subcategory": "Cash Flow",
+      "difficulty": "Easy",
+      "one_liner": "Cash left over after paying for day-to-day operations and the equipment a business needs.",
+      "explanation": "Free cash flow is operating cash flow minus capital expenditures. It is the cash available to pay down debt, invest in growth, buy back shares, or pay dividends without raising new money. Because it uses actual cash, it is harder to manipulate than earnings and is the foundation of discounted cash flow valuation.",
+      "example": "A company generates $300 million of operating cash flow and spends $120 million on new factories and equipment. Free cash flow is $180 million.",
+      "formula": "FCF = operating cash flow - capital expenditures",
+      "common_mistake": "Confusing FCF with net income. A profitable company can have negative FCF if it is building inventory or spending heavily on equipment.",
+      "related": ["acct-ebitda", "cf-dcf", "acct-accrual-accounting"],
+      "quiz": [
+        {
+          "question": "How is free cash flow calculated?",
+          "options": ["Operating cash flow minus capital expenditures", "Revenue minus cost of goods sold", "Net income plus dividends", "Total debt minus total cash"],
+          "answer": 0,
+          "explanation": "FCF subtracts the cash spent on sustaining or expanding physical and intangible assets from operating cash flow."
+        },
+        {
+          "question": "What can a company do with positive free cash flow?",
+          "options": ["Pay down debt, invest, buy back shares, or pay dividends", "Only pay employee salaries", "Nothing, it must be held in cash forever", "Avoid filing taxes"],
+          "answer": 0,
+          "explanation": "FCF is the discretionary cash available after operating and capital needs are covered."
+        },
+        {
+          "question": "A fast-growing retailer has rising net income but negative FCF. What is a likely reason?",
+          "options": ["Heavy spending on new stores and inventory", "It has no customers", "Its accounting is always fraudulent", "It paid no cash to anyone"],
+          "answer": 0,
+          "explanation": "Growth capex and working capital build can consume more cash than operations generate."
+        }
+      ],
+      "sources": ["Investopedia", "Corporate Finance Institute"]
+    },
+    {
+      "id": "cf-wacc",
+      "term": "Weighted Average Cost of Capital (WACC)",
+      "category": "Corporate Finance",
+      "subcategory": "Capital Structure",
+      "difficulty": "Advanced",
+      "one_liner": "The blended annual return a company must pay to its debt and equity investors.",
+      "explanation": "WACC weights the after-tax cost of debt and the cost of equity by their shares in the company's target capital structure. Interest is tax-deductible in many jurisdictions, so debt's effective cost is reduced by the tax rate. Analysts use WACC as the discount rate for unlevered or asset-level cash flows; using the wrong rate can dramatically change valuation.",
+      "example": "A firm has 40% debt at 5% interest, 60% equity requiring 10%, and a 25% tax rate. WACC = 0.4 x 5% x (1 - 0.25) + 0.6 x 10% = 7.5%.",
+      "formula": "WACC = (E/V x cost of equity) + (D/V x cost of debt x (1 - tax rate))",
+      "common_mistake": "Using book values of debt and equity instead of market values, or forgetting the tax shield on debt. WACC is a marginal, forward-looking rate, not last year's average interest bill.",
+      "related": ["cf-dcf", "cf-capital-structure", "cf-npv"],
+      "quiz": [
+        {
+          "question": "Why is the cost of debt multiplied by (1 - tax rate) in WACC?",
+          "options": ["Interest payments are generally tax-deductible", "Debt has no risk", "Tax authorities pay the interest", "It converts debt into equity"],
+          "answer": 0,
+          "explanation": "The tax deduction lowers the after-tax cost of borrowing for profitable companies."
+        },
+        {
+          "question": "A company is 50% debt at 6% after tax and 50% equity at 12%. What is its WACC?",
+          "options": ["6%", "9%", "12%", "18%"],
+          "answer": 1,
+          "explanation": "WACC = 0.5 x 6% + 0.5 x 12% = 9%."
+        },
+        {
+          "question": "Which weights should WACC ideally use?",
+          "options": ["Market values of debt and equity at target proportions", "Book values from the oldest balance sheet", "The number of shares only", "Revenue shares by product"],
+          "answer": 0,
+          "explanation": "Investors require returns on current market values, so market-value target weights reflect the true opportunity cost of capital."
+        }
+      ],
+      "sources": ["Corporate Finance Institute", "Investopedia"]
+    },
+    {
+      "id": "cf-dcf",
+      "term": "Discounted Cash Flow (DCF)",
+      "category": "Corporate Finance",
+      "subcategory": "Valuation",
+      "difficulty": "Intermediate",
+      "one_liner": "Valuing a business today by discounting its expected future cash flows back to the present.",
+      "explanation": "A DCF forecasts free cash flow for a explicit period, adds a terminal value for all years after that forecast, and discounts both to today at the company's cost of capital. The theory is that a business is worth the present value of the cash it can generate for owners. Small changes in growth, margin, or discount rate can swing the result widely.",
+      "example": "Forecast free cash flows of $100 million per year for 5 years with a 10% discount rate and a modest terminal value produce an enterprise value that is compared with the company's current market value.",
+      "formula": "EV = sum of FCF_t / (1 + WACC)^t + terminal value / (1 + WACC)^n",
+      "common_mistake": "Treating the DCF output as a precise price. It is a assumption-driven estimate; use sensitivity tables and compare with comps instead of relying on one number.",
+      "related": ["cf-wacc", "acct-free-cash-flow", "cf-npv", "ib-fairness-opinion"],
+      "quiz": [
+        {
+          "question": "What discount rate is commonly used for a company's unlevered free cash flows in a DCF?",
+          "options": ["WACC", "The dividend yield", "The risk-free rate only", "The sales growth rate"],
+          "answer": 0,
+          "explanation": "WACC reflects the blended required return of debt and equity holders for asset-level cash flows."
+        },
+        {
+          "question": "What does terminal value represent in a DCF?",
+          "options": ["The value of cash flows beyond the explicit forecast period", "The value of the first year only", "The company's current share price", "The purchase price of a competitor"],
+          "answer": 0,
+          "explanation": "Most of a DCF's value often sits in the terminal value, which makes its assumptions important."
+        },
+        {
+          "question": "If the discount rate rises and cash flows stay the same, what happens to DCF value?",
+          "options": ["It falls", "It rises", "It stays exactly the same", "It becomes negative by definition"],
+          "answer": 0,
+          "explanation": "Higher discounting reduces the present value of every future cash flow."
+        }
+      ],
+      "sources": ["Corporate Finance Institute", "Investopedia"]
+    },
+    {
+      "id": "cf-capital-structure",
+      "term": "Capital Structure",
+      "category": "Corporate Finance",
+      "subcategory": "Capital Structure",
+      "difficulty": "Easy",
+      "one_liner": "The mix of debt and equity a company uses to fund its operations and growth.",
+      "explanation": "A company can raise money by borrowing from lenders or by issuing ownership shares. Debt creates fixed obligations and interest cost but does not dilute ownership and offers a tax shield. Equity has no mandatory repayment but shares upside and voting power with new owners. The right mix depends on cash flow stability, growth, and risk tolerance.",
+      "example": "A utility with steady cash flows carries substantial long-term debt, while an early-stage software startup is funded almost entirely with equity because its cash flow cannot support interest payments.",
+      "formula": "Debt-to-equity = total debt / total shareholders' equity",
+      "common_mistake": "Assuming all debt is bad or that debt is 'free money'. Cheap debt can enhance returns on stable businesses, but leverage magnifies losses when cash flow falls.",
+      "related": ["cf-wacc", "pe-leveraged-buyout", "ib-debt-syndication"],
+      "quiz": [
+        {
+          "question": "What does capital structure describe?",
+          "options": ["The mix of debt and equity financing", "The layout of a factory", "The order of board members", "The number of products sold"],
+          "answer": 0,
+          "explanation": "It is the combination of borrowed funds and owner funds on the balance sheet."
+        },
+        {
+          "question": "Which is a key difference between debt and equity?",
+          "options": ["Debt requires scheduled repayments; equity does not", "Equity must be repaid with interest", "Debt always gives voting rights", "Equity is always safer for the investor"],
+          "answer": 0,
+          "explanation": "Lenders have contractual claims for interest and principal; shareholders own residual risk and return."
+        },
+        {
+          "question": "Why might a stable utility use more debt than a startup?",
+          "options": ["Predictable cash flow can reliably cover interest payments", "Utilities are not allowed to issue shares", "Startups have too many assets", "Debt has no interest cost"],
+          "answer": 0,
+          "explanation": "Steady, contracted cash flows support higher leverage with lower default risk."
+        }
+      ],
+      "sources": ["Investopedia", "Corporate Finance Institute"]
+    },
+    {
+      "id": "cf-npv",
+      "term": "Net Present Value (NPV)",
+      "category": "Corporate Finance",
+      "subcategory": "Capital Budgeting",
+      "difficulty": "Intermediate",
+      "one_liner": "The present value of a project's cash inflows minus its cash outflows.",
+      "explanation": "NPV translates future cash flows into today's dollars using a required return, then subtracts the initial investment. A positive NPV means the project is expected to earn more than that required return and should add value; a negative NPV destroys value. For mutually exclusive projects, the one with the higher NPV is preferred.",
+      "example": "A factory costs $10 million today and is expected to generate $3 million a year for 5 years. At a 10% required return, the present value of those inflows is about $11.37 million, giving an NPV of about $1.37 million.",
+      "formula": "NPV = sum of CF_t / (1 + r)^t - initial investment",
+      "common_mistake": "Comparing projects of different sizes or lives using only percentage returns (IRR) instead of NPV in dollars, which can pick the smaller value-destroying option.",
+      "related": ["cf-dcf", "cf-wacc", "pe-irr"],
+      "quiz": [
+        {
+          "question": "What does a positive NPV indicate?",
+          "options": ["The project is expected to add value above the required return", "The project will definitely double in size", "The project has no cash outflows", "The discount rate was zero"],
+          "answer": 0,
+          "explanation": "Positive NPV means discounted inflows exceed the investment cost at the chosen hurdle rate."
+        },
+        {
+          "question": "If a project's NPV is exactly zero, what does that mean?",
+          "options": ["It is expected to earn exactly the required return", "It will lose all the invested money", "It should always be rejected", "It has no future cash flows"],
+          "answer": 0,
+          "explanation": "Zero NPV means the project meets the required return but adds no extra value."
+        },
+        {
+          "question": "For mutually exclusive projects, which rule maximizes shareholder value?",
+          "options": ["Choose the highest NPV", "Choose the shortest payback period", "Choose the highest IRR always", "Choose the smallest initial cost"],
+          "answer": 0,
+          "explanation": "NPV is measured in dollars of value added, so it handles scale, timing, and reinvestment assumptions correctly."
+        }
+      ],
+      "sources": ["Corporate Finance Institute", "Investopedia"]
+    },
+    {
+      "id": "mkt-bid-ask-spread",
+      "term": "Bid-Ask Spread",
+      "category": "Markets & Trading",
+      "subcategory": "Market Microstructure",
+      "difficulty": "Easy",
+      "one_liner": "The gap between the highest price a buyer offers and the lowest price a seller accepts.",
+      "explanation": "The bid is the price buyers are willing to pay; the ask (or offer) is the price sellers want. The difference is the spread, which compensates market makers for providing liquidity and bearing inventory risk. A tight spread usually means a liquid, heavily traded stock; a wide spread means trading is more expensive.",
+      "example": "A stock quotes a bid of $49.98 and an ask of $50.02. The spread is $0.04, so a market buy-and-sell round trip costs about 4 cents per share before fees.",
+      "formula": "Spread = ask price - bid price",
+      "common_mistake": "Looking only at the last traded price. On a thinly traded stock, the last trade may be far from the price you can actually buy or sell at right now.",
+      "related": ["mkt-limit-order", "mkt-beta"],
+      "quiz": [
+        {
+          "question": "What is the ask price?",
+          "options": ["The lowest price a seller will accept", "The highest price a buyer will pay", "The previous day's closing price", "The price a company paid for a buyback"],
+          "answer": 0,
+          "explanation": "The ask (offer) is where you buy; the bid is where you sell."
+        },
+        {
+          "question": "A stock has a bid of $20.10 and an ask of $20.20. What is the spread?",
+          "options": ["$0.10", "$0.20", "$20.15", "$10.00"],
+          "answer": 0,
+          "explanation": "Spread = 20.20 - 20.10 = $0.10 per share."
+        },
+        {
+          "question": "A wide spread usually signals:",
+          "options": ["Lower liquidity and higher trading cost", "Higher liquidity", "A guaranteed rising price", "No market makers"],
+          "answer": 0,
+          "explanation": "Less competition among buyers and sellers leads to wider spreads and more slippage."
+        }
+      ],
+      "sources": ["Investopedia", "U.S. SEC investor education"]
+    },
+    {
+      "id": "mkt-limit-order",
+      "term": "Limit Order",
+      "category": "Markets & Trading",
+      "subcategory": "Order Types",
+      "difficulty": "Easy",
+      "one_liner": "An order to buy or sell only at a specified price or better.",
+      "explanation": "A buy limit order will not execute above the limit price, and a sell limit order will not execute below it. Unlike a market order, a limit order gives price control but may not fill at all if the market never reaches your price. It is especially useful when spreads are wide or volatility is high.",
+      "example": "You place a buy limit for 100 shares at $50. The stock trades at $50.20 and your order stays unfilled; if it drops to $50 or below, it can fill at or below $50.",
+      "formula": "",
+      "common_mistake": "Assuming a limit order guarantees execution. It guarantees a price boundary, not a fill.",
+      "related": ["mkt-bid-ask-spread", "mkt-short-selling"],
+      "quiz": [
+        {
+          "question": "What does a buy limit order guarantee?",
+          "options": ["It will not execute above the limit price", "It will definitely execute", "It will execute at the opening price", "It prevents the stock from falling"],
+          "answer": 0,
+          "explanation": "A limit sets the worst acceptable price; a fill is not guaranteed."
+        },
+        {
+          "question": "You place a sell limit at $60 and the stock trades at $58. What happens?",
+          "options": ["The order does not fill", "It sells at $58", "It sells at $60 immediately", "It converts to a market order"],
+          "answer": 0,
+          "explanation": "A sell limit will not execute below $60, so it waits for the price to reach $60 or higher."
+        },
+        {
+          "question": "Which order type gives up price control for a higher chance of immediate execution?",
+          "options": ["Market order", "Limit order", "Stop-limit order", "Good-till-cancelled limit order"],
+          "answer": 0,
+          "explanation": "A market order executes at the best available price, which can differ from the last quote in fast markets."
+        }
+      ],
+      "sources": ["U.S. SEC investor education", "Investopedia"]
+    },
+    {
+      "id": "mkt-short-selling",
+      "term": "Short Selling",
+      "category": "Markets & Trading",
+      "subcategory": "Shorting",
+      "difficulty": "Intermediate",
+      "one_liner": "Borrowing shares, selling them, and later buying them back to return to the lender.",
+      "explanation": "A short seller profits if the price falls between the initial sale and the buyback. The position carries borrowing fees and potentially unlimited loss, because a rising stock has no upper price limit. Brokerages can also recall borrowed shares, forcing a buy-in at an inconvenient time.",
+      "example": "You borrow 100 shares at $40 and sell them for $4,000. If the stock falls to $30, you buy back 100 shares for $3,000, return them, and keep $1,000 minus borrow fees.",
+      "formula": "Short profit = (sale price - buyback price) x shares - borrow costs",
+      "common_mistake": "Believing loss is capped at the amount invested. If the stock rises from $40 to $120, the short seller loses $80 per share, more than the original $40 proceeds.",
+      "related": ["quant-pairs-trading", "mkt-limit-order"],
+      "quiz": [
+        {
+          "question": "How does a short seller make money?",
+          "options": ["The stock price falls between selling borrowed shares and buying them back", "The company pays a dividend to shorts", "The stock price rises steadily", "The broker guarantees a profit"],
+          "answer": 0,
+          "explanation": "Shorts sell high and buy back lower, returning the borrowed shares to the lender."
+        },
+        {
+          "question": "What is the theoretical maximum loss on an uncovered short sale?",
+          "options": ["Unlimited, because the stock price can keep rising", "Exactly the initial sale proceeds", "The borrow fee only", "Zero"],
+          "answer": 0,
+          "explanation": "A stock has no upper price limit, so a short position can lose far more than the original proceeds."
+        },
+        {
+          "question": "Why can short selling be risky even when your thesis is right?",
+          "options": ["Borrow costs and short squeezes can force an early exit", "Shorts never receive price quotes", "Short selling is always illegal", "The stock cannot be bought back"],
+          "answer": 0,
+          "explanation": "Rising prices can trigger margin calls or lender recall before the decline plays out."
+        }
+      ],
+      "sources": ["U.S. SEC investor education", "Investopedia"]
+    },
+    {
+      "id": "mkt-beta",
+      "term": "Beta",
+      "category": "Markets & Trading",
+      "subcategory": "Risk",
+      "difficulty": "Intermediate",
+      "one_liner": "How much an asset tends to move relative to the overall market.",
+      "explanation": "Beta measures systematic, market-wide risk against a benchmark such as the S&P 500. A beta of 1 means the asset tends to move in line with the market; above 1 means bigger swings, below 1 means smaller swings, and negative beta means it often moves opposite the market. Beta is based on past co-movement and can change over time.",
+      "example": "A stock with a beta of 1.3 has historically tended to move about 1.3% for each 1% move in the index. A utility with a beta of 0.6 tends to move less.",
+      "formula": "Beta = covariance(asset return, market return) / variance(market return)",
+      "common_mistake": "Treating beta as a measure of all risk. A low-beta stock can still collapse for company-specific reasons, such as fraud or a failed product.",
+      "related": ["quant-alpha", "cf-wacc", "mkt-bid-ask-spread"],
+      "quiz": [
+        {
+          "question": "A stock has a beta of 1.5 versus the S&P 500. What does that suggest?",
+          "options": ["It tends to amplify market moves", "It never falls", "It always beats the index", "It pays a fixed dividend"],
+          "answer": 0,
+          "explanation": "Beta above 1 indicates greater sensitivity to market-wide movements."
+        },
+        {
+          "question": "What kind of risk does beta capture?",
+          "options": ["Systematic market risk", "All company-specific risk", "Only currency risk", "Only inflation risk"],
+          "answer": 0,
+          "explanation": "Beta measures sensitivity to the market factor, not idiosyncratic risk that diversification can remove."
+        },
+        {
+          "question": "Does a beta of 0.2 mean a stock is safe?",
+          "options": ["No, company-specific shocks can still cause large losses", "Yes, it cannot decline", "Yes, it is guaranteed to match cash", "Yes, it has no trading costs"],
+          "answer": 0,
+          "explanation": "Low market sensitivity does not protect against business failure, accounting problems, or other unique events."
+        }
+      ],
+      "sources": ["Investopedia", "Corporate Finance Institute"]
+    },
+    {
+      "id": "econ-inflation",
+      "term": "Inflation",
+      "category": "Economics",
+      "subcategory": "Prices",
+      "difficulty": "Easy",
+      "one_liner": "The rate at which the general level of prices rises, so each unit of money buys less.",
+      "explanation": "Inflation is usually measured as the year-over-year percentage change in a price index such as the Consumer Price Index (CPI) or Personal Consumption Expenditures (PCE) index. Moderate inflation is normal in a growing economy, but high inflation erodes purchasing power and can push interest rates up, which affects stock and bond valuations.",
+      "example": "If inflation is 3% per year, a basket of goods costing $100 today would cost about $103 a year later.",
+      "formula": "Inflation rate = (index this period - index last period) / index last period",
+      "common_mistake": "Confusing a price rise in one item (like eggs) with economy-wide inflation, or assuming that all stock prices must rise when prices rise.",
+      "related": ["econ-federal-funds-rate", "pf-compound-interest", "cf-wacc"],
+      "quiz": [
+        {
+          "question": "What does inflation measure?",
+          "options": ["The general rise in prices across the economy", "A single company's profit growth", "The number of jobs created", "The size of the money supply only"],
+          "answer": 0,
+          "explanation": "Inflation tracks the broad change in prices, commonly via CPI or PCE."
+        },
+        {
+          "question": "If inflation runs at 4% for a year, what happens to the purchasing power of $100?",
+          "options": ["It falls, since goods cost more on average", "It rises by 4%", "It stays exactly the same", "It doubles"],
+          "answer": 0,
+          "explanation": "Higher average prices mean the same $100 buys less than before."
+        },
+        {
+          "question": "Why do investors watch inflation when valuing companies?",
+          "options": ["It influences interest rates, costs, and future cash flow values", "It changes ticker symbols", "It sets dividend dates", "It removes all market volatility"],
+          "answer": 0,
+          "explanation": "Inflation affects discount rates, input costs, pricing power, and real returns."
+        }
+      ],
+      "sources": ["U.S. Bureau of Labor Statistics", "Investopedia"]
+    },
+    {
+      "id": "econ-federal-funds-rate",
+      "term": "Federal Funds Rate",
+      "category": "Economics",
+      "subcategory": "Monetary Policy",
+      "difficulty": "Intermediate",
+      "one_liner": "The overnight rate banks charge each other for reserve balances, targeted by the US Federal Reserve.",
+      "explanation": "The Federal Open Market Committee sets a target range for this overnight interbank rate to steer monetary policy. Higher targets make borrowing across the economy more expensive, cooling demand and inflation; lower targets make credit cheaper and support activity. It influences bond yields, mortgage rates, and equity discount rates, though it is not the same as the interest rate on your credit card.",
+      "example": "When the Fed raises its target range by 0.25 percentage points, banks' wholesale funding costs rise, and lenders typically adjust consumer and business loan rates over the following weeks.",
+      "formula": "",
+      "common_mistake": "Assuming the Fed directly sets all consumer interest rates or that rate cuts always lift stocks immediately. Market prices react to expectations, not just the decision itself.",
+      "related": ["econ-inflation", "econ-recession", "cf-wacc"],
+      "quiz": [
+        {
+          "question": "Who sets the target range for the federal funds rate?",
+          "options": ["The Federal Open Market Committee of the Federal Reserve", "The New York Stock Exchange", "A committee of commercial banks", "The Department of Commerce"],
+          "answer": 0,
+          "explanation": "The FOMC sets the target range at its scheduled meetings."
+        },
+        {
+          "question": "What is the usual intended effect of raising the federal funds rate?",
+          "options": ["Cool borrowing and demand to ease inflation", "Force banks to stop lending entirely", "Immediately eliminate the national debt", "Guarantee higher stock prices"],
+          "answer": 0,
+          "explanation": "Higher policy rates tighten financial conditions and slow demand, which reduces inflation pressure over time."
+        },
+        {
+          "question": "Is the federal funds rate the same as a 30-year mortgage rate?",
+          "options": ["No, it is an overnight bank-to-bank rate that influences, but does not equal, long-term rates", "Yes, they are identical", "Yes, by law", "No, it applies only to credit cards"],
+          "answer": 0,
+          "explanation": "Long-term rates reflect expectations of future policy, inflation, and term premia, not just today's overnight rate."
+        }
+      ],
+      "sources": ["Federal Reserve", "Investopedia"]
+    },
+    {
+      "id": "econ-recession",
+      "term": "Recession",
+      "category": "Economics",
+      "subcategory": "Business Cycle",
+      "difficulty": "Easy",
+      "one_liner": "A broad, sustained decline in economic activity across the whole economy.",
+      "explanation": "A recession involves falling output, income, employment, and sales across many sectors, not just one industry. In the US, the National Bureau of Economic Research (NBER) dates recessions using a broad set of monthly indicators rather than a fixed rule. Two quarters of negative real GDP growth is a common rule of thumb but not the official US definition.",
+      "example": "During a recession, household spending slows, companies cut back on hiring and capital spending, and corporate earnings often decline across cyclical sectors like autos and travel.",
+      "formula": "",
+      "common_mistake": "Declaring a recession after one bad month or one industry's layoffs. A recession is economy-wide and lasts more than a brief dip.",
+      "related": ["econ-inflation", "econ-federal-funds-rate", "mkt-beta"],
+      "quiz": [
+        {
+          "question": "How does the NBER define a US recession?",
+          "options": ["A significant decline in activity spread across the economy lasting more than a few months", "Any single month of falling retail sales", "A stock index dropping 10%", "Two consecutive months of higher inflation"],
+          "answer": 0,
+          "explanation": "NBER looks at depth, diffusion, and duration across many indicators such as employment, income, and output."
+        },
+        {
+          "question": "Which sector often suffers most during a recession?",
+          "options": ["Cyclical businesses tied to discretionary spending", "Businesses with contracted, non-discretionary revenue", "Cash savings accounts", "Government bonds held to maturity"],
+          "answer": 0,
+          "explanation": "When incomes and confidence fall, consumers cut back first on discretionary purchases."
+        },
+        {
+          "question": "Is a 10% stock market decline enough to declare a recession?",
+          "options": ["No, a market correction is not the same as an economic recession", "Yes, always", "Yes, if it lasts one week", "Only if tech stocks fall"],
+          "answer": 0,
+          "explanation": "Markets can fall without a recession, and recessions can begin after markets have already turned."
+        }
+      ],
+      "sources": ["National Bureau of Economic Research", "Investopedia"]
+    },
+    {
+      "id": "pf-compound-interest",
+      "term": "Compound Interest",
+      "category": "Personal Finance",
+      "subcategory": "Investing",
+      "difficulty": "Easy",
+      "one_liner": "Earning returns on both your original money and the returns it already generated.",
+      "explanation": "With simple interest, you earn a fixed percentage only on the starting amount. With compounding, each period's interest is added to the balance, so the next period's interest is calculated on a bigger base. Over long horizons this creates exponential growth; the same mechanism works against you on high-interest debt.",
+      "example": "$1,000 invested at 8% compounded annually grows to $1,080 after year one and $1,166.40 after year two, because the second year's 8% applies to $1,080.",
+      "formula": "A = P x (1 + r / n)^(n x t)",
+      "common_mistake": "Underestimating how much time matters. Starting earlier often beats investing more later, and compounding on credit card debt can snowball just as fast.",
+      "related": ["pf-expense-ratio", "econ-inflation", "cf-npv"],
+      "quiz": [
+        {
+          "question": "What makes compound interest different from simple interest?",
+          "options": ["Interest is earned on previous interest as well as principal", "The interest rate changes every day", "No interest is paid in the first year", "Only banks can offer it"],
+          "answer": 0,
+          "explanation": "Compounding adds prior interest to the balance, creating returns on returns."
+        },
+        {
+          "question": "$1,000 earns 10% compounded once a year. What is the balance after two years?",
+          "options": ["$1,100", "$1,200", "$1,210", "$2,000"],
+          "answer": 2,
+          "explanation": "Year 1: $1,100. Year 2: $1,100 x 1.10 = $1,210. Simple interest would give only $1,200."
+        },
+        {
+          "question": "How does compounding affect unpaid credit card balances?",
+          "options": ["Interest can build on prior interest, making debt grow faster", "The balance is capped at the original amount", "Interest stops after three months", "It automatically converts debt into equity"],
+          "answer": 0,
+          "explanation": "Compounding works against borrowers just as it works for savers."
+        }
+      ],
+      "sources": ["Investopedia", "U.S. Consumer Financial Protection Bureau"]
+    },
+    {
+      "id": "pf-emergency-fund",
+      "term": "Emergency Fund",
+      "category": "Personal Finance",
+      "subcategory": "Budgeting",
+      "difficulty": "Easy",
+      "one_liner": "Cash set aside for surprise expenses so you do not have to borrow or sell investments.",
+      "explanation": "An emergency fund covers urgent needs such as a medical bill, car repair, or unexpected job loss. It is usually kept in a safe, liquid place like a high-yield savings account rather than stocks, because the money may be needed at short notice. Common guidance is three to six months of essential expenses, adjusted for income stability.",
+      "example": "If essential monthly costs are $2,000, a three-month emergency fund is $6,000 held in a savings account you can withdraw the same day.",
+      "formula": "",
+      "common_mistake": "Putting the emergency fund in volatile stocks or crypto. A market drop at the exact moment you need cash turns a temporary setback into a forced loss.",
+      "related": ["pf-compound-interest", "econ-inflation"],
+      "quiz": [
+        {
+          "question": "Where is an emergency fund typically kept?",
+          "options": ["A liquid, low-risk savings account", "A single volatile stock", "Long-term bonds that cannot be sold", "A retirement account with early withdrawal penalties"],
+          "answer": 0,
+          "explanation": "The money must be safe and accessible on short notice."
+        },
+        {
+          "question": "What is the main job of an emergency fund?",
+          "options": ["Avoid high-cost borrowing or forced asset sales when surprises hit", "Maximize long-term investment returns", "Pay off a mortgage early", "Speculate on short-term price moves"],
+          "answer": 0,
+          "explanation": "Liquidity and capital preservation matter more than return for this bucket of money."
+        },
+        {
+          "question": "Why is a common target expressed in months of essential expenses rather than total income?",
+          "options": ["Essential expenses reflect what you actually must cover if income stops", "Income is never reported monthly", "Banks require it", "It is the same as your tax bracket"],
+          "answer": 0,
+          "explanation": "Shelter, food, utilities, and debt minimums are the costs that must be met during a shock."
+        }
+      ],
+      "sources": ["U.S. Consumer Financial Protection Bureau", "Investopedia"]
+    },
+    {
+      "id": "pf-expense-ratio",
+      "term": "Expense Ratio",
+      "category": "Personal Finance",
+      "subcategory": "Investing",
+      "difficulty": "Easy",
+      "one_liner": "The annual percentage of a fund's assets taken to run the fund, deducted from your return.",
+      "explanation": "Mutual funds and ETFs charge an ongoing operating fee expressed as a percentage of assets, such as 0.03% or 0.75%. It covers management, administration, and other fund costs and is reflected in the fund's net asset value every day. Because it compounds over decades, a small difference in fees can make a large difference to long-term wealth.",
+      "example": "Two index funds both earn 7% gross per year. One charges 0.05% and the other 0.75%. Over 30 years, the cheaper fund leaves noticeably more money for the investor.",
+      "formula": "Annual fee in dollars = fund balance x expense ratio",
+      "common_mistake": "Comparing funds only on past returns and ignoring fees, or assuming a low expense ratio means the fund tracks the right index with low tracking error.",
+      "related": ["pf-compound-interest", "fin-robo-advisor"],
+      "quiz": [
+        {
+          "question": "What is a fund's expense ratio?",
+          "options": ["The yearly operating fee as a percentage of fund assets", "The sales tax on a stock trade", "The dividend payout rate", "The ratio of stocks to bonds in a portfolio"],
+          "answer": 0,
+          "explanation": "It is the ongoing percentage of assets deducted to pay for running the fund."
+        },
+        {
+          "question": "A fund has a 0.50% expense ratio and you hold $20,000. Roughly how much is deducted in a year?",
+          "options": ["$10", "$50", "$100", "$500"],
+          "answer": 2,
+          "explanation": "0.50% of $20,000 = 0.005 x 20,000 = $100 per year."
+        },
+        {
+          "question": "Why do small fee differences matter over long periods?",
+          "options": ["Fees compound against returns year after year", "Fees are charged only once", "Fees are refunded at retirement", "Fees do not affect index funds"],
+          "answer": 0,
+          "explanation": "A lower annual fee leaves a larger balance to compound in every subsequent year."
+        }
+      ],
+      "sources": ["U.S. SEC investor education", "Investopedia"]
+    },
+    {
+      "id": "fin-open-banking",
+      "term": "Open Banking",
+      "category": "Fintech",
+      "subcategory": "Banking APIs",
+      "difficulty": "Intermediate",
+      "one_liner": "Letting certified third-party apps access your bank data or initiate payments with your consent.",
+      "explanation": "Instead of sharing a bank password, open banking uses regulated application programming interfaces (APIs) so an approved app can read account information or start a payment after the customer authorizes it. It powers budgeting apps, account aggregation, and cheaper bank-to-bank payments. Access is scoped, time-limited, and revocable in mature frameworks such as PSD2 in Europe.",
+      "example": "You connect a budgeting app to your checking account through your bank's consent screen; the app reads transactions via an API without ever seeing your password.",
+      "formula": "",
+      "common_mistake": "Thinking any app asking for your online banking password is 'open banking'. Legitimate open banking uses a bank-approved consent flow, never password sharing.",
+      "related": ["fin-ach-transfer", "fin-robo-advisor"],
+      "quiz": [
+        {
+          "question": "How does legitimate open banking connect an app to your bank?",
+          "options": ["Through regulated APIs with explicit customer consent", "By giving the app your bank password", "By scraping your email inbox", "By sending your card number in a text message"],
+          "answer": 0,
+          "explanation": "Open banking relies on permissioned API access, not credential sharing."
+        },
+        {
+          "question": "Which is a common use of open banking?",
+          "options": ["Budgeting and account aggregation apps", "Printing paper statements", "Setting a bank branch's opening hours", "Replacing all bank deposits with equity"],
+          "answer": 0,
+          "explanation": "Read-only data access and payment initiation enable personal finance tools and bank-to-bank checkout."
+        },
+        {
+          "question": "Why is consent scope important in open banking?",
+          "options": ["It limits what data an app can access and for how long", "It guarantees the app will never fail", "It sets the bank's interest rate", "It removes all transaction fees"],
+          "answer": 0,
+          "explanation": "Authorization should specify the exact permissions and duration, and users can typically revoke access."
+        }
+      ],
+      "sources": ["European Commission PSD2 guidance", "Investopedia"]
+    },
+    {
+      "id": "fin-ach-transfer",
+      "term": "ACH Transfer",
+      "category": "Fintech",
+      "subcategory": "Payments",
+      "difficulty": "Easy",
+      "one_liner": "An electronic bank-to-bank payment moved over the Automated Clearing House network.",
+      "explanation": "ACH is a batch-oriented US payment rail used for direct deposit, bill payments, payroll, and many bank transfers. It is often low-cost or free but is not instant: standard ACH credits and debits typically settle in one to three business days. Unlike a wire or card payment, standard ACH does not offer the same immediate finality, and some debits can be reversed within allowed timeframes.",
+      "example": "Your employer pays your salary by ACH direct deposit, and your rent autopay pulls from your checking account via an ACH debit each month.",
+      "formula": "",
+      "common_mistake": "Treating an ACH transfer like a wire or instant card payment. ACH settlement takes business days, so timing matters for deadlines.",
+      "related": ["fin-open-banking", "pf-emergency-fund"],
+      "quiz": [
+        {
+          "question": "What is an ACH transfer?",
+          "options": ["An electronic bank-to-bank payment over the Automated Clearing House network", "A paper check mailed by post", "A cryptocurrency trade", "A stock split"],
+          "answer": 0,
+          "explanation": "ACH is the US clearing network behind direct deposit, autopay, and many online bank transfers."
+        },
+        {
+          "question": "How quickly do standard ACH transfers usually settle?",
+          "options": ["Within one to three business days", "Always in under one second", "Only after 30 days", "Instantly on weekends with no exceptions"],
+          "answer": 0,
+          "explanation": "ACH processes in batches on business days, so it is slower than real-time payment rails."
+        },
+        {
+          "question": "Which of these commonly uses ACH?",
+          "options": ["Payroll direct deposit", "Buying coffee with a tapped card", "Trading options on an exchange", "Depositing cash at a teller"],
+          "answer": 0,
+          "explanation": "Employers use ACH credits to send payroll directly into employee bank accounts."
+        }
+      ],
+      "sources": ["Nacha ACH network basics", "U.S. Consumer Financial Protection Bureau"]
+    },
+    {
+      "id": "fin-robo-advisor",
+      "term": "Robo-Advisor",
+      "category": "Fintech",
+      "subcategory": "Wealth Tech",
+      "difficulty": "Easy",
+      "one_liner": "An automated platform that builds and rebalances a portfolio of funds based on your answers.",
+      "explanation": "A robo-advisor asks about goals, time horizon, and risk tolerance, then invests in a diversified mix of low-cost ETFs or mutual funds. It can automatically rebalance back to target weights, harvest tax losses in taxable accounts, and reinvest dividends. It generally costs less than a traditional adviser but offers limited human judgment for complex situations.",
+      "example": "An investor with a 20-year horizon and moderate risk tolerance answers a short questionnaire; the platform allocates 70% to stock index funds and 30% to bond funds and rebalances when weights drift.",
+      "formula": "",
+      "common_mistake": "Assuming automation removes market risk. A robo-advisor manages allocation and behavior, but portfolios still fall when markets fall.",
+      "related": ["pf-expense-ratio", "pf-compound-interest", "fin-open-banking"],
+      "quiz": [
+        {
+          "question": "What does a robo-advisor mainly do?",
+          "options": ["Builds and rebalances a fund portfolio automatically", "Guarantees a fixed annual return", "Picks individual stocks from insider tips", "Issues credit cards"],
+          "answer": 0,
+          "explanation": "Robo-advisors use rules-based portfolio construction, usually with diversified index funds."
+        },
+        {
+          "question": "What input typically shapes a robo-advisor's portfolio?",
+          "options": ["Time horizon and risk tolerance", "Favorite brand of phone", "The day of the week you sign up", "The color of the app icon"],
+          "answer": 0,
+          "explanation": "Goals, horizon, and ability to take risk determine the stock/bond mix."
+        },
+        {
+          "question": "What risk remains even with a robo-advisor?",
+          "options": ["Market risk, since portfolio values still fluctuate", "Zero, because algorithms are perfect", "Only password risk", "Only tax risk"],
+          "answer": 0,
+          "explanation": "Automation handles process, not market returns; diversified portfolios still experience losses."
+        }
+      ],
+      "sources": ["Investopedia", "U.S. SEC investor education"]
+    }
+  ]
+}

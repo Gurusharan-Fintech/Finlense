@@ -15,3 +15,6 @@ venv/
 # os
 .DS_Store
 Thumbs.db
+
+# local design inspection artifacts
+.taste-skill/

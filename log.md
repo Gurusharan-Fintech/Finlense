@@ -1,6 +1,20 @@
 # Change log
 
-Newest first. Every change gets one entry: date, prompt, what changed, files, why, how to see it.
+Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
+
+## 2026-12-30 16:42 CST (+0800) — Phase 0 foundation build
+- Prompt: Start the build for Phase 0, use agents under one coherent contract, use the design-taste-frontend skill, and log with proper date and timestamp.
+- New design system: Apple-like clarity plus playful neo-brutalist styling (off-white canvas, ink borders, hard offset shadows with no blur, lime and electric blue accents, chunky cards and sticker chips). Hidden default Streamlit chrome and added a compact in-app navigation bar.
+- Home rebuilt with two working doors: company search over 503 real S&P 500 constituents plus an optional 7,370-symbol all-US index, and concept search over 43 seed terms in 9 categories with Easy/Intermediate/Advanced difficulty. Popular companies and concepts show on first load. Clicking a company opens the Professional Dashboard with the ticker carried over; clicking a concept opens its detail page.
+- Added "This fortnight" niche shelf with 8 niche templates and a 14-day refresh countdown, term of the day, and a YouTube unlisted video metadata scaffold with empty registry.
+- Concepts page: category chips with counts, subcategory and difficulty filters, search, term detail (plain explanation, example, formula, common mistake, related terms, sources, quiz question count). Interactive quiz, video, and PPT buttons are clearly marked as coming in later phases.
+- Analogies and PPT Generator pages replaced with themed placeholders that state their objectives and current selection.
+- Professional Dashboard kept all working logic (1y yfinance data, OHLC + 200-day MA, volume, rule-based/Ollama summary, Excel and PDF export) and added themed stat cards with plain labels and so-what lines plus a themed empty state.
+- Added data loaders in `core/`, seed data in `data/`, and refresh scripts in `scripts/`. Added `python-dotenv` to `requirements.txt` with a fallback parser in `core/config.py`. Added `.streamlit/config.toml` and `.taste-skill/` to `.gitignore`.
+- Wrote README v2 and committed `BUILD_PLAN.md` so the referenced plan lives in the repo.
+- Files: `app.py`, `ui/theme.py`, `ui/components.py`, `core/*`, `data/*`, `scripts/*`, `pages/*` (deleted `Styles.css`, `pages/1_Storytelling.py`, `pages/3_Analogies.py`), `.streamlit/config.toml`, `requirements.txt`, `.gitignore`, `README.md`, `BUILD_PLAN.md`, `log.md`.
+- Why: replace the skeleton UI with a coherent foundation that both doors can build on.
+- How to see it: https://finlense12345676.streamlit.app/ or `streamlit run app.py` locally. Home, Concepts, Analogies, PPT Generator, and Professional Dashboard are all reachable.
 
 ## 2026-12-30 — Credentials wired and verified (.env, Supabase, Gemini)
 - Prompt: Added Supabase and Gemini keys in `.env`, connected Supabase plugin.

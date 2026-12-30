@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-30",
+  "cadence_days": 14,
+  "niches": [
+    {
+      "id": "roblox-brainrot",
+      "name": "Roblox Brainrot",
+      "description": "Blocky avatar scenes and fast, absurd captions that explain a company or term like a chaotic in-game cutscene.",
+      "why_trending": "Short, low-effort 3D worlds with rapid text cuts keep gaining reach across TikTok and Reels, especially for absurd, funny explainers.",
+      "visual_style": "Bright blocky 3D avatars in a simple Roblox-style lobby, abrupt camera cuts, big outlined text popping in on the beat, exaggerated emotes.",
+      "hook_patterns": [
+        "POV: your portfolio just joined a lobby with one rule",
+        "Bro really built a whole business on this",
+        "The NPC explains {term} in 30 seconds"
+      ],
+      "caption_rules": "3 to 6 words per beat, all capped, one key number per screen, no paragraphs, punchline on the last beat.",
+      "music_cue": "Bouncy meme trap beat with loud drops on caption changes; duck music under voice.",
+      "added_at": "2026-12-30",
+      "active": true
+    },
+    {
+      "id": "car-edits",
+      "name": "Car Edits",
+      "description": "Cinematic speed-ramped car footage where each rev, drift, or dashboard shot stands in for a business move or market force.",
+      "why_trending": "Clean colour-graded car edits with synced audio cuts remain a reliable short-form format for status, momentum, and transformation stories.",
+      "visual_style": "Vertical 9:16 car close-ups, speed ramps, lens flares, quick match cuts on the beat, clean title cards with mono numbers.",
+      "hook_patterns": [
+        "This company is in sixth gear",
+        "Watch the margins accelerate",
+        "What a debt load looks like at 120 mph"
+      ],
+      "caption_rules": "Short lower-third labels, one comparison per cut, numbers in mono, no more than 8 words on screen.",
+      "music_cue": "Phonk or bass-heavy instrumental with a clear beat drop aligned to the main reveal.",
+      "added_at": "2026-12-30",
+      "active": true
+    },
+    {
+      "id": "perfume-ads",
+      "name": "Perfume Ads",
+      "description": "Luxury fragrance commercial parody that treats a stock, valuation, or financial habit like a scent with a luxury slogan.",
+      "why_trending": "Over-the-top luxury ad parodies are easy to remix and let creators turn dry facts into instantly recognizable jokes.",
+      "visual_style": "Slow-motion product shots, glossy bottle-like hero object, soft focus, dramatic lighting, minimal serif-style tagline and a crisp logo sting.",
+      "hook_patterns": [
+        "Introducing: Compound Interest, Eau de Patience",
+        "Smells like 20x earnings",
+        "For the founder who only wears debt"
+      ],
+      "caption_rules": "One luxe slogan per beat, max 7 words, restrained typography, final beat delivers the plain-English meaning.",
+      "music_cue": "Slow orchestral swell or minimalist luxury piano, with a sharp bass hit on the product reveal.",
+      "added_at": "2026-12-30",
+      "active": true
+    },
+    {
+      "id": "meme-formats",
+      "name": "Niche Meme Formats",
+      "description": "Recognizable community meme templates repurposed so the punchline is the actual financial mechanic.",
+      "why_trending": "Niche format cycles move faster than ever, and a well-timed template does the explaining work before the viewer even reads the caption.",
+      "visual_style": "Static or lightly animated meme template with top/bottom text, a single zoom-in on the punchline, clean high-contrast type.",
+      "hook_patterns": [
+        "Me reading the balance sheet vs me after one line",
+        "Nobody: / Also nobody: the CFO",
+        "The chart before earnings / The chart after"
+      ],
+      "caption_rules": "Follow the template's joke structure, keep setup under 8 words, reserve the accurate term name for the final card.",
+      "music_cue": "Viral audio clip tied to the current template, or a single comedic sting on the reveal.",
+      "added_at": "2026-12-30",
+      "active": true
+    },
+    {
+      "id": "pov-confessions",
+      "name": "POV Confessions",
+      "description": "First-person over-the-shoulder clip where a character narrates a financial mistake or win like a candid story.",
+      "why_trending": "Low-production POV storytelling holds attention because viewers project themselves into the situation and stay for the outcome.",
+      "visual_style": "Handheld vertical POV, natural light, quick cuts between text messages, bank app screens, and a deadpan reaction shot.",
+      "hook_patterns": [
+        "POV: you finally understand what EBITDA is",
+        "The day I learned what a capital call felt like",
+        "I thought my dividend was free money"
+      ],
+      "caption_rules": "Conversational first-person lines, 5 to 9 words per beat, one concrete number, end with the takeaway.",
+      "music_cue": "Quiet lo-fi bed under narration, slight riser before the punchline.",
+      "added_at": "2026-12-30",
+      "active": true
+    },
+    {
+      "id": "ranking-tiers",
+      "name": "Ranking Tiers",
+      "description": "Tier-list or ranking card format that sorts companies, risks, or terms from worst to best with a clear rule.",
+      "why_trending": "Ranking videos invite comments and disagreement, which boosts completion and shares on short-form feeds.",
+      "visual_style": "Clean grid of tier cards sliding into place, bold S/A/B/C labels, tight crop, highlighted winner card at the end.",
+      "hook_patterns": [
+        "Ranking 5 ways a company can run out of cash",
+        "From worst to best: three types of debt",
+        "Which valuation multiple actually tells you something"
+      ],
+      "caption_rules": "Short label plus one plain reason per card, max 10 words, state the ranking rule in the first 2 seconds.",
+      "music_cue": "Upbeat percussive loop with a tick or whoosh each time a card locks into a tier.",
+      "added_at": "2026-12-30",
+      "active": true
+    },
+    {
+      "id": "grwm",
+      "name": "GRWM",
+      "description": "Get-ready-with-me routine where each step of the morning maps to one step of a financial concept or company process.",
+      "why_trending": "GRWM is a durable daily habit format, and the parallel-structure joke makes abstract steps feel concrete and memorable.",
+      "visual_style": "Vertical mirror or desk shot, steady camera, quick cuts between routine actions and small on-screen analogy labels.",
+      "hook_patterns": [
+        "GRWM for an IPO roadshow",
+        "Getting ready for my first capital call",
+        "Morning routine of a healthy balance sheet"
+      ],
+      "caption_rules": "One routine action plus one mapped finance line per beat, under 10 words, keep the analogy explicit.",
+      "music_cue": "Light, chatty pop instrumental at steady tempo, no big drops.",
+      "added_at": "2026-12-30",
+      "active": true
+    },
+    {
+      "id": "skit",
+      "name": "Skit",
+      "description": "Two-character sketch, often with a recurring persona, that acts out the hidden incentives behind a deal or metric.",
+      "why_trending": "Recurring characters build recognition across clips, and dialogue makes conflicts like buyer versus seller instantly legible.",
+      "visual_style": "Two-frame split screen or single-camera two-hander, simple props, text captions for each character, snap zoom on the twist.",
+      "hook_patterns": [
+        "The banker and the CFO argue about one line item",
+        "Two friends try to explain carry",
+        "When the pitch book meets reality"
+      ],
+      "caption_rules": "Short dialogue lines, one speaker per beat, label who is who, final card states the real definition.",
+      "music_cue": "Subtle sitcom-style rhythm or tense stinger on the twist; keep dialogue intelligible.",
+      "added_at": "2026-12-30",
+      "active": true
+    }
+  ]
+}

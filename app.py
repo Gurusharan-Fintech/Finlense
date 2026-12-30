@@ -1,150 +1,212 @@
+"""FinLens AI Home: two doors for companies and concepts."""
+
+import html
+
 import streamlit as st
 
-# -------------------- APP CONFIG --------------------
-st.set_page_config(page_title="FinLens AI", page_icon="📈", layout="wide")
-
-# -------------------- TITLE --------------------
-st.markdown(
-    "<h1 class='center-title'>📊 FinLens AI - Your Gen Z Finance Lens</h1>",
-    unsafe_allow_html=True,
+from core.niches import active_niches, days_since_refresh, days_until_refresh, refresh_cadence_days
+from core.stocks import format_stock_label, search_stocks, stock_count, symbol_for_yahoo
+from core.terms import get_term, search_terms, term_of_the_day
+from core.videos import featured_videos
+from ui.components import (
+    nav_pages,
+    render_chip,
+    render_door_card,
+    render_empty_state,
+    render_footer,
+    render_hero,
+    render_nav,
+    render_section_header,
+    render_stat_card,
+    render_term_card,
+    render_video_card,
 )
-st.markdown(
-    "<p class='center-title'><b>Making Wall Street a Walk Down Your Street 🚀</b></p>",
-    unsafe_allow_html=True,
+from ui.theme import inject_theme
+
+st.set_page_config(
+    page_title="FinLens AI",
+    page_icon="📈",
+    layout="wide",
+    initial_sidebar_state="collapsed",
 )
+inject_theme()
 
-# -------------------- STOCK LIST --------------------
-nifty50 = {
-    "Reliance Industries": "RELIANCE.NS",
-    "TCS": "TCS.NS",
-    "Infosys": "INFY.NS",
-    "HDFC Bank": "HDFCBANK.NS",
-    "ICICI Bank": "ICICIBANK.NS",
-    "Bharti Airtel": "BHARTIARTL.NS",
-}
 
-sensex30 = {
-    "State Bank of India": "SBIN.BO",
-    "Tata Steel": "TATASTEEL.BO",
-    "Asian Paints": "ASIANPAINT.BO",
-    "Bajaj Finance": "BAJFINANCE.BO",
-    "HUL": "HINDUNILVR.BO",
-}
-
-nasdaq = {
-    "Apple": "AAPL",
-    "Microsoft": "MSFT",
-    "Google": "GOOGL",
-    "Amazon": "AMZN",
-    "Tesla": "TSLA",
-    "NVIDIA": "NVDA",
-}
-
-stock_options = {**nifty50, **sensex30, **nasdaq}
-
-# -------------------- UNIFIED SEARCH BOX --------------------
-# -------------------- UNIFIED SEARCH BOX --------------------
-st.subheader("🔎 Start by choosing a stock")
-ticker_choice = st.selectbox(
-    "Enter Stock Ticker (search or select):",
-    options=[""] + list(stock_options.keys()) + list(stock_options.values()),
-    index=0,
-    placeholder="Type or select a stock (e.g., AAPL, RELIANCE.NS)...",
+_POPULAR_SYMBOLS = ("AAPL", "MSFT", "NVDA", "AMZN", "TSLA", "GOOGL", "META", "BRK.B")
+_POPULAR_TERM_IDS = (
+    "acct-ebitda",
+    "cf-dcf",
+    "mkt-beta",
+    "acct-free-cash-flow",
+    "pe-leveraged-buyout",
+    "quant-sharpe-ratio",
 )
 
-# Map correctly whether user picked company name or ticker
-ticker = None
-if ticker_choice:
-    if ticker_choice in stock_options:  
-        # User picked a company name
-        ticker = stock_options[ticker_choice]
-    elif ticker_choice in stock_options.values():  
-        # User picked a ticker directly
-        ticker = ticker_choice
 
-# Save + display result
-if ticker:
-    st.success(f"📌 Selected Stock: **{ticker}**")
-    st.session_state["selected_ticker"] = ticker
-else:
-    st.info("Please choose a stock to continue.")
+def _company_matches(query: str, include_all: bool) -> list[dict]:
+    if query:
+        return search_stocks(query, include_all=include_all, limit=8)
+    matches = []
+    for symbol in _POPULAR_SYMBOLS:
+        hits = search_stocks(symbol, include_all=False, limit=1)
+        if hits:
+            matches.append(hits[0])
+    return matches
 
-# -------------------- CSS STYLING --------------------
-st.markdown(
-    """
-    <style>
-    /* ---------- Title Center ---------- */
-    .center-title {
-        text-align: center !important;
-        width: 100%;
-        display: block;
-        margin: auto;
-    }
 
-    /* ---------- Buttons ---------- */
-    div.stButton > button {
-        width: 500px;         
-        height: 70px;
-        font-size: 20px;
-        font-weight: 600;
-        text-align: center;
-        border-radius: 15px;
-        margin: 15px;
-    }
+def _concept_matches(query: str) -> list[dict]:
+    if query:
+        return search_terms(query=query, limit=8)
+    return [term for term in (get_term(term_id) for term_id in _POPULAR_TERM_IDS) if term]
 
-    /* Center the 4 buttons in a grid */
-    .button-container {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 20px;
-    }
 
-    /* ---------- Dropdown ---------- */
-    div[data-baseweb="select"] {
-        height: 45px !important;
-        font-size: 18px !important;
-    }
-    div[data-baseweb="select"] > div {
-        height: 45px !important;
-        font-size: 18px !important;
-    }
+def _render_company_door() -> None:
+    render_door_card(
+        "Door one",
+        "Companies",
+        "Search any S&P 500 or US-listed company and get the story behind the ticker.",
+        "S&P 500 + all US stocks",
+        accent="lime",
+    )
+    st.text_input(
+        "Search a company",
+        key="company_query",
+        placeholder="Apple, AAPL, NVIDIA...",
+    )
+    include_all = st.checkbox(
+        "Include all US stocks",
+        key="include_all_us",
+        value=False,
+    )
+    query = st.session_state.get("company_query", "").strip()
+    count = stock_count(include_all=include_all)
+    st.caption(f"Popular companies" if not query else f"Indexed {count} companies.")
 
-    /* ---------- Fix fog after download ---------- */
-    [data-testid="stNotification"] {
-        opacity: 1 !important;
-        backdrop-filter: none !important;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True
-)
+    matches = _company_matches(query, include_all)
+    if not matches:
+        st.caption("No companies matched that search.")
+        return
 
-# -------------------- BUTTON LAYOUT --------------------
-col1, col2 = st.columns(2)
-
-with col1:
-    if st.button("🎮 Storytelling"):
-        if ticker:
-            st.switch_page("pages/1_Storytelling.py")
-        else:
-            st.error("Pick a stock first!")
-
-    if st.button("📑 PPT Generator"):
-        if ticker:
-            st.switch_page("pages/2_PPT_Generator.py")
-        else:
-            st.error("Pick a stock first!")
-
-with col2:
-    if st.button("🧩 Analogies"):
-        if ticker:
-            st.switch_page("pages/3_Analogies.py")
-        else:
-            st.error("Pick a stock first!")
-
-    if st.button("📊 Professional Data & Trends"):
-        if ticker:
+    for stock in matches:
+        symbol = stock.get("symbol", "")
+        if st.button(format_stock_label(stock), key=f"home_stock_{symbol}"):
+            st.session_state["selected_ticker"] = symbol_for_yahoo(symbol)
+            st.session_state["selected_company_name"] = stock.get("name", symbol)
             st.switch_page("pages/4_Professional_Dashboard.py")
+
+
+def _render_concept_door() -> None:
+    all_terms = search_terms()
+    render_door_card(
+        "Door two",
+        "Concepts",
+        "Look up any financial term in plain English, with a real example and a quick check.",
+        f"{len(all_terms)} concepts indexed",
+        accent="blue",
+    )
+    st.text_input(
+        "Search a concept",
+        key="concept_query",
+        placeholder="P/E ratio, EBITDA, beta...",
+    )
+    query = st.session_state.get("concept_query", "").strip()
+    st.caption("Popular concepts" if not query else f"Indexed {len(all_terms)} concepts.")
+
+    matches = _concept_matches(query)
+    if not matches:
+        st.caption("No concepts matched that search.")
+        return
+
+    for term in matches:
+        if st.button(term.get("term", ""), key=f"home_term_{term.get('id', '')}"):
+            st.session_state["selected_term_id"] = term.get("id", "")
+            st.switch_page("pages/3_Concepts.py")
+        one_liner = html.escape(str(term.get("one_liner", "")))
+        st.markdown(f'<p class="fl-quiet">{one_liner}</p>', unsafe_allow_html=True)
+
+
+def _render_trending_shelf() -> None:
+    render_section_header("This fortnight", "The current video niche and what is new.")
+    niches = active_niches()
+    niche = niches[0] if niches else None
+    until = days_until_refresh()
+    since = days_since_refresh()
+    cadence = refresh_cadence_days()
+
+    left, right = st.columns([3, 2])
+    with left:
+        if niche:
+            st.markdown(
+                '<div class="fl-card fl-card-shadow">'
+                + render_chip(str(niche.get("name", "Current niche")), "lime")
+                + f'<h3 class="fl-card-title">{html.escape(str(niche.get("name", "")))}</h3>'
+                + f'<p class="fl-card-body">{html.escape(str(niche.get("description", "")))}</p>'
+                + f'<p class="fl-quiet">{html.escape(str(niche.get("why_trending", "")))}</p>'
+                + "</div>",
+                unsafe_allow_html=True,
+            )
         else:
-            st.error("Pick a stock first!")
+            render_empty_state(
+                "No active niche yet",
+                "The fortnightly niche list will appear here once it is loaded.",
+                phase="Phase 3",
+            )
+    with right:
+        st.markdown(
+            render_stat_card(
+                "Next niche refresh",
+                f"In {until} days",
+                f"Last refreshed {since} days ago on a {cadence}-day cycle.",
+            ),
+            unsafe_allow_html=True,
+        )
+
+    videos = featured_videos(3)
+    if videos:
+        st.markdown(
+            '<div class="fl-grid-3">'
+            + "".join(render_video_card(video) for video in videos)
+            + "</div>",
+            unsafe_allow_html=True,
+        )
+    else:
+        render_empty_state(
+            "No videos yet",
+            "Short analogy videos arrive in Phase 3. Start with a company or a concept above.",
+            phase="Phase 3",
+        )
+
+
+def _render_term_of_the_day() -> None:
+    render_section_header("Term of the day", "One idea to take away today.")
+    term = term_of_the_day()
+    if not term:
+        render_empty_state(
+            "No terms loaded yet",
+            "The concepts library will show a daily term here once content is available.",
+        )
+        return
+    st.markdown(render_term_card(term), unsafe_allow_html=True)
+    if st.button(f"Open {term.get('term', 'term')}", key="home_term_of_day"):
+        st.session_state["selected_term_id"] = term.get("id", "")
+        st.switch_page("pages/3_Concepts.py")
+
+
+def render_home() -> None:
+    render_nav()
+    render_hero("FinLens AI", "Translates Wall Street into a walk down your street.")
+
+    company_col, concept_col = st.columns(2)
+    with company_col:
+        _render_company_door()
+    with concept_col:
+        _render_concept_door()
+
+    _render_trending_shelf()
+    _render_term_of_the_day()
+    render_footer()
+
+
+if __name__ == "__main__":
+    pg = st.navigation(list(nav_pages().values()))
+    pg.run()
