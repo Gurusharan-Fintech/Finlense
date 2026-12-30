@@ -2,6 +2,19 @@
 
 Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
 
+## 2026-12-30 21:09 CST (+0800) — Phase 3 Analogies video hub, 12 seed videos, niche refresh
+- Prompt: Start building phase 3 with agents, follow the design skill, log with proper date and timestamp.
+- Added `core/video_script.py`: builds 30-45s short-video scripts grounded in real Yahoo Finance company facts or the terms library and shaped by the niche's hook patterns. Tries Gemini for copy, falls back to a deterministic rule-based generator when the API is unavailable.
+- Added `core/video_render.py`: renders vertical 9:16 MP4s with Pillow motion graphics, neo-brutalist caption stickers, niche-specific visuals, edge-tts neural voiceover, and ffmpeg muxing. Beat durations come from measured audio.
+- Added `scripts/generate_videos.py` and generated 12 seed MP4s into `static/videos/` (6 companies, 6 concepts across 4 niches: Roblox Brainrot, Car Edits, Perfume Ads, Niche Meme Formats). All 12 validated with ffprobe: 720x1280, 24fps, 28.44-37.20s, 0.45-1.36MB each, 9.39MB total, with audio.
+- Rebuilt `pages/1_Analogies.py` as the video hub: niche picker with fortnight badge, company/concept target picker, inline MP4 playback or YouTube unlisted iframe, beat-by-beat "How the analogy maps" breakdown, niche-filtered video shelf, and pending niche proposals. Fixed a Streamlit widget-state bug on shelf clicks and corrected section numbering after visual review.
+- Updated `app.py` trending shelf to play real featured videos on Home.
+- Added `scripts/refresh_niches.py` and `data/niche_proposals.json`: 14-day niche refresh proposes 2-3 new niches for approval; nothing activates without `--approve`. Three initial proposals are pending.
+- Added `edge-tts` and `pillow` to `requirements.txt` and updated README v2 for Phases 0-3.
+- Files: `core/video_script.py`, `core/video_render.py`, `scripts/generate_videos.py`, `scripts/refresh_niches.py`, `data/videos.json`, `data/niche_proposals.json`, `static/videos/*.mp4`, `pages/1_Analogies.py`, `app.py`, `requirements.txt`, `README.md`, `log.md`.
+- Why: make the combined Storytelling + Analogies door a real video experience with a controlled trend refresh cycle.
+- How to see it: https://finlense12345676.streamlit.app/ -> Analogies, or Home -> This fortnight.
+
 ## 2026-12-30 19:56 CST (+0800) — Full Cloud rebuild to clear cached modules and 43-term data
 - Prompt: Fix the live app serving stale 43-term data after Phase 2.
 - Streamlit Cloud had synced new files without restarting the Python process, so old modules and `@st.cache_data` held the previous 43-term dataset.

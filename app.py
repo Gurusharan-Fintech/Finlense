@@ -161,14 +161,42 @@ def _render_trending_shelf() -> None:
             unsafe_allow_html=True,
         )
 
+    import re
+    from pathlib import Path
+
     videos = featured_videos(3)
     if videos:
-        st.markdown(
-            '<div class="fl-grid-3">'
-            + "".join(render_video_card(video) for video in videos)
-            + "</div>",
-            unsafe_allow_html=True,
-        )
+        root = Path(__file__).resolve().parent
+        cols = st.columns(min(3, len(videos)))
+        for col, video in zip(cols, videos):
+            with col:
+                youtube_id = re.sub(r"[^A-Za-z0-9_-]", "", str(video.get("youtube_id", "")))
+                local_raw = str(video.get("local_file") or "").strip()
+                local_path = None
+                if local_raw and not youtube_id:
+                    candidate = Path(local_raw)
+                    if not candidate.is_absolute():
+                        candidate = root / candidate
+                    if candidate.is_file():
+                        local_path = candidate
+                if youtube_id:
+                    st.markdown(render_video_card(video), unsafe_allow_html=True)
+                elif local_path is not None:
+                    title = html.escape(
+                        str(video.get("title") or video.get("target_label") or "New analogy video")
+                    )
+                    target = html.escape(str(video.get("target_label") or ""))
+                    chips = render_chip(target, "lime") if target else ""
+                    st.markdown(
+                        '<div class="fl-video-card"><div class="fl-video-meta">'
+                        f'<p class="fl-video-title">{title}</p>'
+                        f"{chips}"
+                        "</div></div>",
+                        unsafe_allow_html=True,
+                    )
+                    st.video(str(local_path))
+                else:
+                    st.markdown(render_video_card(video), unsafe_allow_html=True)
     else:
         render_empty_state(
             "No videos yet",

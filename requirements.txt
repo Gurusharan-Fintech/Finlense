@@ -9,3 +9,5 @@ python-dotenv
 python-pptx
 requests
 matplotlib
+edge-tts
+pillow

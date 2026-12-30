@@ -7,13 +7,13 @@ FinLens AI is a financial literacy app built around two doors:
 - **Companies** — search a US-listed company and read its price history, volume, and a short plain-English summary in the Professional Dashboard.
 - **Concepts** — browse financial terms by category and difficulty, with plain explanations, worked examples, formulas, and common mistakes.
 
-The longer plan adds short AI analogy videos in trending niches. Those are not built yet.
+Each door also has short analogy videos in trending niches, so you can watch a company or a financial concept explained through a meme, car edit, perfume ad, or other format.
 
 ![Python](https://img.shields.io/badge/python-3.11-blue)
 ![Streamlit](https://img.shields.io/badge/streamlit-app-success)
 [![Streamlit App](https://img.shields.io/badge/Streamlit-Live%20Demo-brightgreen?logo=streamlit)](https://finlense12345676.streamlit.app/)
 
-## What works now (Phases 0-2)
+## What works now (Phases 0-3)
 
 - **New design system** across all pages: off-white canvas, ink borders, hard offset shadows, lime and blue accents. Defined in `ui/theme.py` and `ui/components.py`.
 - **Home with two doors**: live company search and live concept search, plus the term of the day and the current niche shelf.
@@ -23,14 +23,14 @@ The longer plan adds short AI analogy videos in trending niches. Those are not b
 - **Concept PPT Generator** (`pages/2_PPT_Generator.py`, `core/ppt.py`): 6-slide .pptx deck for any term (Title, Definition, How it works, Worked example, Formula and pitfalls, Quick check) with a quiz question on the last slide.
 - **Professional Dashboard v2** (`pages/4_Professional_Dashboard.py`): company header with price, daily change and market cap, two plain lines on what the company does, period selector (1M/6M/1Y/5Y) with area or candlestick chart, eight at-a-glance cards with plain labels and so-what lines, three things to know, valuation note, and Excel and PDF export. Gemini summaries are used when available, with a rule-based fallback.
 - **Company PPT Generator** (`pages/2_PPT_Generator.py`, `core/ppt.py`): builds an 8-slide .pptx deck for any selected company (Title, What it does, Snapshot, Price performance, Financials, Valuation, Risks, Takeaway) using the same Yahoo Finance facts as the dashboard. Works with or without an AI key.
-- **YouTube unlisted video metadata scaffold** (`data/videos.json`, `core/videos.py`, `ui/components.py`): stores YouTube video IDs, target, niche, title, script, and date, and embeds a video when an ID is present. The registry is empty, so video shelves show placeholders.
+- **Analogies video hub** (`pages/1_Analogies.py`): pick a company or concept and a trending niche, watch the matching 30-45 second vertical video, and read a beat-by-beat breakdown of how the analogy maps back to the finance. Includes 12 playable seed videos and a niche-filtered shelf.
+- **Video pipeline** (`core/video_script.py`, `core/video_render.py`, `scripts/generate_videos.py`): builds fact-grounded short-form scripts from Yahoo Finance or the terms library, generates neural voiceover with edge-tts, and renders 9:16 motion-graphics MP4s with Pillow and ffmpeg. Gemini is used for script copy when available, with a deterministic fallback.
+- **Niche refresh workflow** (`scripts/refresh_niches.py`, `data/niche_proposals.json`): on a 14-day cycle, proposes 2-3 new short-video niches for approval. Nothing goes live until `--approve` is run. YouTube unlisted video IDs can be added to `data/videos.json` later; local MP4s play immediately.
 
 ## Planned for later phases
 
 None of the following is live yet:
 
-- Short AI analogy videos in trending niches, with a video hub and niche picker (Phase 3).
-- Automated 14-day niche refresh job that proposes new niches for approval (Phase 3).
 - Supabase accounts and saved progress (later).
 - Indian stocks (later).
 
@@ -41,7 +41,7 @@ None of the following is live yet:
 1. **Phase 0 — Foundation (done):** design system, navigation, Home with two doors, data loaders, README.
 2. **Phase 1 — Companies (done):** dashboard v2, S&P 500 and all-US search, company PPT.
 3. **Phase 2 — Concepts (done):** 210-term dataset, term pages, interactive quizzes, concept PPT.
-4. **Phase 3 — Analogies:** video pipeline, seed videos, video hub, niche refresh job.
+4. **Phase 3 — Analogies (done):** video pipeline, 12 seed videos, video hub, niche refresh approval workflow.
 5. **Phase 4 — Polish:** home shelves, mobile layout, loading and error states, screenshots.
 
 ## Run locally
@@ -67,7 +67,7 @@ Set optional keys in `.env` for local runs. On Streamlit Cloud, put the same key
 ```
 app.py                         Home, navigation, two-door search
 pages/
-  1_Analogies.py               Video hub placeholder (Phase 3)
+  1_Analogies.py               Video hub, niche picker, beat breakdown
   2_PPT_Generator.py           Company PPT generator
   3_Concepts.py                Terms browse, search, term detail
   4_Professional_Dashboard.py  Company dashboard v2 and exports
@@ -77,7 +77,10 @@ core/
   metrics.py                   Plain-language metric labels and so-what lines
   ai.py                        Gemini wrapper with cached summaries and deck copy
   quiz.py                      Quiz sampling, scoring and summary
-  ppt.py                       8-slide company deck and 6-slide concept deck builders
+  video_script.py              Fact-grounded short-video script builder
+  video_render.py              TTS and 9:16 motion-graphics MP4 renderer
+  ppt.py                       8-slide company deck builder
+  concept_ppt.py               6-slide concept deck builder
   stocks.py                    S&P 500 and all-US ticker search
   terms.py                     Terms load, filter, term of the day
   niches.py                    Niches load and refresh countdown
@@ -90,10 +93,15 @@ data/
   us_tickers.csv               All US-listed tickers
   terms.json                   Seed terms and quiz question data
   niches.json                  Active niches and refresh cadence
-  videos.json                  YouTube unlisted video metadata
+  niche_proposals.json         Pending niche proposals awaiting approval
+  videos.json                  Video registry (local MP4 and YouTube IDs)
+static/
+  videos/                      Pre-rendered 9:16 analogy MP4s
 scripts/
   refresh_sp500.py             Rebuild S&P 500 list
   refresh_us_tickers.py        Rebuild US ticker list
+  generate_videos.py           Batch render analogy videos
+  refresh_niches.py            Propose or approve niches every 14 days
 log.md                         Change log
 .streamlit/
   config.toml                  Streamlit theme and server settings
@@ -103,13 +111,12 @@ log.md                         Change log
 ## Content refresh
 
 - **Stock lists (monthly):** run `python scripts/refresh_sp500.py` and `python scripts/refresh_us_tickers.py` to rebuild `data/sp500.csv` and `data/us_tickers.csv`.
-- **Niches (every 14 days):** `data/niches.json` tracks `updated_at` and `cadence_days: 14`. The refresh job proposes 2-3 new niches from current trends; they go live after manual approval, then the featured shelf is regenerated.
-- **Videos:** generated in batch and uploaded to YouTube as unlisted, then registered in `data/videos.json`. Streamlit Cloud does not render video on demand.
+- **Niches (every 14 days):** run `python scripts/refresh_niches.py` to write 2-3 proposals to `data/niche_proposals.json`. Nothing goes live until you run `python scripts/refresh_niches.py --approve`, which updates `data/niches.json` and its `updated_at` date.
+- **Videos:** run `python scripts/generate_videos.py` to render MP4s into `static/videos/` and register them in `data/videos.json`. Upload to YouTube as unlisted and add the `youtube_id` when you want embeds instead of local playback. Streamlit Cloud does not render video on demand.
 
 ## Roadmap
 
-- Completed: 210-term library, interactive quizzes, company and concept decks (Phases 0-2).
-- Analogy videos and the video hub (Phase 3).
+- Completed: 210-term library, interactive quizzes, company and concept decks, 12 analogy videos and the video hub (Phases 0-3).
 - Supabase accounts, saved quiz progress, and niche approvals.
 - Indian stocks, with a ticker mapping layer kept ready.
 

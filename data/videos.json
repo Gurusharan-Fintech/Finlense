@@ -1,4 +1,690 @@
 {
-  "version": 1,
-  "videos": []
+  "version": 2,
+  "updated_at": "2026-12-30",
+  "videos": [
+    {
+      "id": "aapl-roblox-brainrot",
+      "target_type": "company",
+      "target_id": "AAPL",
+      "target_label": "Apple Inc.",
+      "niche_id": "roblox-brainrot",
+      "youtube_id": "",
+      "local_file": "static/videos/aapl-roblox-brainrot.mp4",
+      "title": "Apple Inc. in 24 seconds, Roblox style",
+      "script": {
+        "video_id": "aapl-roblox-brainrot",
+        "target_type": "company",
+        "target_id": "AAPL",
+        "target_label": "Apple Inc.",
+        "niche_id": "roblox-brainrot",
+        "title": "Apple Inc. in 24 seconds, Roblox style",
+        "hook": "Bro really built Apple into 5.0T",
+        "beats": [
+          {
+            "caption": "AAPL base: Phones, Macs, and wearables",
+            "visual_cue": "Blocky avatar lobby with target logo block popping in",
+            "finance_point": "Apple Inc. works in technology. Makes the iPhone, Mac, iPad, and wearables. Sells services and accessories to the same customers.",
+            "duration": 3.57
+          },
+          {
+            "caption": "Scoreboard: 5.0 trillion dollars market cap",
+            "visual_cue": "Stat board zooms in with one big number",
+            "finance_point": "Market cap is share price multiplied by all shares outstanding, about 5.0 trillion dollars here. It is the market's price tag for the whole company, not cash sitting in a bank account. The stock was down 0.1 percent in the latest session.",
+            "duration": 4.17
+          },
+          {
+            "caption": "Sales grew 11.7 percent last year",
+            "visual_cue": "Avatar levels up as the growth bar fills",
+            "finance_point": "Year-over-year revenue was up 11.7 percent. Revenue is top-line sales before costs, so growth by itself does not show how much profit survives.",
+            "duration": 3.38
+          },
+          {
+            "caption": "Every sales dollar keeps 28 cents",
+            "visual_cue": "Coin counter ticks to show profit kept",
+            "finance_point": "A profit margin of 27.6 percent means the company keeps about 28 cents of every sales dollar after product costs, operating expenses, interest, and taxes.",
+            "duration": 3.09
+          },
+          {
+            "caption": "Price tag: 38 dollars per profit dollar",
+            "visual_cue": "Boss card with the valuation multiple slides down",
+            "finance_point": "A trailing P/E of 38.2 means investors pay about 38 dollars for each 1 dollar of annual profit. A high multiple can reflect expected growth, while a low one can reflect doubt or a cyclical peak.",
+            "duration": 3.43
+          }
+        ],
+        "punchline": "Lobby rule: growth, margin, and price all matter",
+        "cta": "Follow FinLens AI to learn finance in your language.",
+        "duration_est": 30.36,
+        "source": "rule"
+      },
+      "created_at": "2026-12-30",
+      "duration": 30.46
+    },
+    {
+      "id": "msft-car-edits",
+      "target_type": "company",
+      "target_id": "MSFT",
+      "target_label": "Microsoft Corporation",
+      "niche_id": "car-edits",
+      "youtube_id": "",
+      "local_file": "static/videos/msft-car-edits.mp4",
+      "title": "Microsoft Corporation in 27 seconds, Car style",
+      "script": {
+        "video_id": "msft-car-edits",
+        "target_type": "company",
+        "target_id": "MSFT",
+        "target_label": "Microsoft Corporation",
+        "niche_id": "car-edits",
+        "title": "Microsoft Corporation in 27 seconds, Car style",
+        "hook": "What 24 times earnings looks like at 120 mph",
+        "beats": [
+          {
+            "caption": "Under the hood: Windows, Azure, and Office",
+            "visual_cue": "Low dashboard shot, speed ramp into the target badge",
+            "finance_point": "Microsoft Corporation works in technology. Sells Windows, Office, Azure cloud, and business software. Also makes Xbox gaming and AI tools for companies.",
+            "duration": 3.6
+          },
+          {
+            "caption": "Dashboard reads 3.4 trillion dollars market cap",
+            "visual_cue": "Tachometer sweeps as the price tag locks in",
+            "finance_point": "Market cap is share price multiplied by all shares outstanding, about 3.4 trillion dollars here. It is the market's price tag for the whole company, not cash sitting in a bank account. The stock was down 0.4 percent in the latest session.",
+            "duration": 3.96
+          },
+          {
+            "caption": "Revenue grew 18.8 percent a year",
+            "visual_cue": "Speed lines accelerate with the revenue curve",
+            "finance_point": "Year-over-year revenue was up 18.8 percent. Revenue is top-line sales before costs, so growth by itself does not show how much profit survives.",
+            "duration": 3.19
+          },
+          {
+            "caption": "Margin holds 41 cents of every dollar",
+            "visual_cue": "Close-up of the margin gauge holding steady",
+            "finance_point": "A profit margin of 41.2 percent means the company keeps about 41 cents of every sales dollar after product costs, operating expenses, interest, and taxes.",
+            "duration": 3.12
+          },
+          {
+            "caption": "Ticket price: 24 times earnings",
+            "visual_cue": "Match cut to the valuation ticket on the windshield",
+            "finance_point": "A trailing P/E of 24.1 means investors pay about 24 dollars for each 1 dollar of annual profit. A high multiple can reflect expected growth, while a low one can reflect doubt or a cyclical peak.",
+            "duration": 3.19
+          }
+        ],
+        "punchline": "Sixth gear looks fast until you check the price tag",
+        "cta": "Follow FinLens AI to learn finance in your language.",
+        "duration_est": 30.72,
+        "source": "rule"
+      },
+      "created_at": "2026-12-30",
+      "duration": 30.82
+    },
+    {
+      "id": "nvda-perfume-ads",
+      "target_type": "company",
+      "target_id": "NVDA",
+      "target_label": "NVIDIA Corporation",
+      "niche_id": "perfume-ads",
+      "youtube_id": "",
+      "local_file": "static/videos/nvda-perfume-ads.mp4",
+      "title": "NVIDIA Corporation in 26 seconds, Perfume style",
+      "script": {
+        "video_id": "nvda-perfume-ads",
+        "target_type": "company",
+        "target_id": "NVDA",
+        "target_label": "NVIDIA Corporation",
+        "niche_id": "perfume-ads",
+        "title": "NVIDIA Corporation in 26 seconds, Perfume style",
+        "hook": "For the founder who only wears acceleration",
+        "beats": [
+          {
+            "caption": "Signature scent: AI chips and data center gear",
+            "visual_cue": "Glossy bottle silhouette in slow motion with product name",
+            "finance_point": "NVIDIA Corporation works in technology. Builds AI chips and networking gear for data centers. Also makes graphics processors for gaming and design.",
+            "duration": 3.76
+          },
+          {
+            "caption": "A 3.4 trillion dollar bottle on the shelf",
+            "visual_cue": "Soft light sweep across the market cap label",
+            "finance_point": "Market cap is share price multiplied by all shares outstanding, about 3.4 trillion dollars here. It is the market's price tag for the whole company, not cash sitting in a bank account. The stock was down 1.2 percent in the latest session.",
+            "duration": 3.43
+          },
+          {
+            "caption": "Sales grew 103.2 percent year on year",
+            "visual_cue": "Bubbles rise as the growth note appears",
+            "finance_point": "Year-over-year revenue was up 103.2 percent. Revenue is top-line sales before costs, so growth by itself does not show how much profit survives.",
+            "duration": 3.72
+          },
+          {
+            "caption": "62 cents of every dollar, retained",
+            "visual_cue": "Golden rim light on the margin inscription",
+            "finance_point": "A profit margin of 62.5 percent means the company keeps about 62 cents of every sales dollar after product costs, operating expenses, interest, and taxes.",
+            "duration": 3.21
+          },
+          {
+            "caption": "Priced at 15 times earnings",
+            "visual_cue": "Sharp bass hit on the price per profit line",
+            "finance_point": "A trailing P/E of 15.0 means investors pay about 15 dollars for each 1 dollar of annual profit. A high multiple can reflect expected growth, while a low one can reflect doubt or a cyclical peak.",
+            "duration": 2.61
+          }
+        ],
+        "punchline": "Eau de Acceleration: read the margin before the bottle",
+        "cta": "Follow FinLens AI to learn finance in your language.",
+        "duration_est": 28.968,
+        "source": "rule"
+      },
+      "created_at": "2026-12-30",
+      "duration": 29.07
+    },
+    {
+      "id": "tsla-meme-formats",
+      "target_type": "company",
+      "target_id": "TSLA",
+      "target_label": "Tesla, Inc.",
+      "niche_id": "meme-formats",
+      "youtube_id": "",
+      "local_file": "static/videos/tsla-meme-formats.mp4",
+      "title": "Tesla, Inc. in 24 seconds, Niche style",
+      "script": {
+        "video_id": "tsla-meme-formats",
+        "target_type": "company",
+        "target_id": "TSLA",
+        "target_label": "Tesla, Inc.",
+        "niche_id": "meme-formats",
+        "title": "Tesla, Inc. in 24 seconds, Niche style",
+        "hook": "Nobody: also nobody: the Tesla CFO",
+        "beats": [
+          {
+            "caption": "Me: Electric cars and energy storage",
+            "visual_cue": "Top text setup card with clean high-contrast type",
+            "finance_point": "Tesla, Inc. works in consumer cyclical. Designs and sells electric vehicles and energy storage. Also sells regulatory credits and charging and software services.",
+            "duration": 3.24
+          },
+          {
+            "caption": "Also me: 1.5 trillion dollars market cap",
+            "visual_cue": "Split panel reveals the market cap on the bottom",
+            "finance_point": "Market cap is share price multiplied by all shares outstanding, about 1.5 trillion dollars here. It is the market's price tag for the whole company, not cash sitting in a bank account. The stock was down 0.4 percent in the latest session.",
+            "duration": 3.93
+          },
+          {
+            "caption": "Chart: sales fell 0.2 percent",
+            "visual_cue": "Chart cut from flat to steep on the growth number",
+            "finance_point": "Year-over-year revenue was down 0.2 percent. Revenue is top-line sales before costs, so growth by itself does not show how much profit survives.",
+            "duration": 3.24
+          },
+          {
+            "caption": "Margin: 3 cents kept per dollar",
+            "visual_cue": "Reaction panel with the margin percentage",
+            "finance_point": "A profit margin of 3.1 percent means the company keeps about 3 cents of every sales dollar after product costs, operating expenses, interest, and taxes.",
+            "duration": 2.83
+          },
+          {
+            "caption": "Then the P/E prints 427 times earnings",
+            "visual_cue": "Snap zoom into the final punchline card",
+            "finance_point": "A trailing P/E of 426.9 means investors pay about 427 dollars for each 1 dollar of annual profit. A high multiple can reflect expected growth, while a low one can reflect doubt or a cyclical peak.",
+            "duration": 3.91
+          }
+        ],
+        "punchline": "The chart after: 427 dollars per profit dollar",
+        "cta": "Follow FinLens AI to learn finance in your language.",
+        "duration_est": 30.48,
+        "source": "rule"
+      },
+      "created_at": "2026-12-30",
+      "duration": 30.58
+    },
+    {
+      "id": "amzn-car-edits",
+      "target_type": "company",
+      "target_id": "AMZN",
+      "target_label": "Amazon.com, Inc.",
+      "niche_id": "car-edits",
+      "youtube_id": "",
+      "local_file": "static/videos/amzn-car-edits.mp4",
+      "title": "Amazon.com, Inc. in 26 seconds, Car style",
+      "script": {
+        "video_id": "amzn-car-edits",
+        "target_type": "company",
+        "target_id": "AMZN",
+        "target_label": "Amazon.com, Inc.",
+        "niche_id": "car-edits",
+        "title": "Amazon.com, Inc. in 26 seconds, Car style",
+        "hook": "Watch the margins accelerate on Amazoncom",
+        "beats": [
+          {
+            "caption": "Under the hood: Online retail and AWS cloud",
+            "visual_cue": "Low dashboard shot, speed ramp into the target badge",
+            "finance_point": "Amazon.com, Inc. works in consumer cyclical. Runs online and physical retail with ads and subscriptions. Owns Amazon Web Services, a large cloud computing business.",
+            "duration": 3.98
+          },
+          {
+            "caption": "Dashboard reads 3.0 trillion dollars market cap",
+            "visual_cue": "Tachometer sweeps as the price tag locks in",
+            "finance_point": "Market cap is share price multiplied by all shares outstanding, about 3.0 trillion dollars here. It is the market's price tag for the whole company, not cash sitting in a bank account. The stock was down 0.0 percent in the latest session.",
+            "duration": 4.05
+          },
+          {
+            "caption": "Revenue grew 12.1 percent a year",
+            "visual_cue": "Speed lines accelerate with the revenue curve",
+            "finance_point": "Year-over-year revenue was up 12.1 percent. Revenue is top-line sales before costs, so growth by itself does not show how much profit survives.",
+            "duration": 3.12
+          },
+          {
+            "caption": "Margin holds 17 cents of every dollar",
+            "visual_cue": "Close-up of the margin gauge holding steady",
+            "finance_point": "A profit margin of 16.9 percent means the company keeps about 17 cents of every sales dollar after product costs, operating expenses, interest, and taxes.",
+            "duration": 3.04
+          },
+          {
+            "caption": "Ticket price: 22 times earnings",
+            "visual_cue": "Match cut to the valuation ticket on the windshield",
+            "finance_point": "A trailing P/E of 22.1 means investors pay about 22 dollars for each 1 dollar of annual profit. A high multiple can reflect expected growth, while a low one can reflect doubt or a cyclical peak.",
+            "duration": 3.16
+          }
+        ],
+        "punchline": "Sixth gear looks fast until you check the price tag",
+        "cta": "Follow FinLens AI to learn finance in your language.",
+        "duration_est": 29.712,
+        "source": "rule"
+      },
+      "created_at": "2026-12-30",
+      "duration": 29.81
+    },
+    {
+      "id": "googl-perfume-ads",
+      "target_type": "company",
+      "target_id": "GOOGL",
+      "target_label": "Alphabet Inc.",
+      "niche_id": "perfume-ads",
+      "youtube_id": "",
+      "local_file": "static/videos/googl-perfume-ads.mp4",
+      "title": "Alphabet Inc. in 26 seconds, Perfume style",
+      "script": {
+        "video_id": "googl-perfume-ads",
+        "target_type": "company",
+        "target_id": "GOOGL",
+        "target_label": "Alphabet Inc.",
+        "niche_id": "perfume-ads",
+        "title": "Alphabet Inc. in 26 seconds, Perfume style",
+        "hook": "For the founder who only wears attention",
+        "beats": [
+          {
+            "caption": "Signature scent: Search, YouTube, and Google Cloud",
+            "visual_cue": "Glossy bottle silhouette in slow motion with product name",
+            "finance_point": "Alphabet Inc. works in communication services. Runs Google Search, YouTube, Android, and ads. Also sells Google Cloud and develops other technology bets.",
+            "duration": 4.03
+          },
+          {
+            "caption": "A 3.5 trillion dollar bottle on the shelf",
+            "visual_cue": "Soft light sweep across the market cap label",
+            "finance_point": "Market cap is share price multiplied by all shares outstanding, about 3.5 trillion dollars here. It is the market's price tag for the whole company, not cash sitting in a bank account. The stock was down 1.6 percent in the latest session.",
+            "duration": 3.48
+          },
+          {
+            "caption": "Sales grew 24.7 percent year on year",
+            "visual_cue": "Bubbles rise as the growth note appears",
+            "finance_point": "Year-over-year revenue was up 24.7 percent. Revenue is top-line sales before costs, so growth by itself does not show how much profit survives.",
+            "duration": 3.64
+          },
+          {
+            "caption": "50 cents of every dollar, retained",
+            "visual_cue": "Golden rim light on the margin inscription",
+            "finance_point": "A profit margin of 50.0 percent means the company keeps about 50 cents of every sales dollar after product costs, operating expenses, interest, and taxes.",
+            "duration": 2.9
+          },
+          {
+            "caption": "Priced at 15 times earnings",
+            "visual_cue": "Sharp bass hit on the price per profit line",
+            "finance_point": "A trailing P/E of 14.9 means investors pay about 15 dollars for each 1 dollar of annual profit. A high multiple can reflect expected growth, while a low one can reflect doubt or a cyclical peak.",
+            "duration": 2.61
+          }
+        ],
+        "punchline": "Eau de Attention: read the margin before the bottle",
+        "cta": "Follow FinLens AI to learn finance in your language.",
+        "duration_est": 28.344,
+        "source": "rule"
+      },
+      "created_at": "2026-12-30",
+      "duration": 28.44
+    },
+    {
+      "id": "acct-ebitda-roblox-brainrot",
+      "target_type": "concept",
+      "target_id": "acct-ebitda",
+      "target_label": "EBITDA",
+      "niche_id": "roblox-brainrot",
+      "youtube_id": "",
+      "local_file": "static/videos/acct-ebitda-roblox-brainrot.mp4",
+      "title": "EBITDA in 30 seconds, Roblox style",
+      "script": {
+        "video_id": "acct-ebitda-roblox-brainrot",
+        "target_type": "concept",
+        "target_id": "acct-ebitda",
+        "target_label": "EBITDA",
+        "niche_id": "roblox-brainrot",
+        "title": "EBITDA in 30 seconds, Roblox style",
+        "hook": "Bro really thinks EBITDA means free money",
+        "beats": [
+          {
+            "caption": "NPC definition: EBITDA is rough cash operating profit",
+            "visual_cue": "Blocky avatar lobby with target logo block popping in",
+            "finance_point": "Earnings before interest, taxes, depreciation, and amortization: a rough cash operating profit. EBITDA strips out financing choices, tax jurisdiction, and non-cash depreciation and amortization so analysts can compare operating performance across companies.",
+            "duration": 4.51
+          },
+          {
+            "caption": "Unlock step: Strip out interest, tax, and depreciation",
+            "visual_cue": "Stat board zooms in with one big number",
+            "finance_point": "EBITDA strips out financing choices, tax jurisdiction, and non-cash depreciation and amortization so analysts can compare operating performance across companies. It is widely used in valuation multiples like EV/EBITDA and in debt covenants, but it is not the same as cash flow because it ignores capital spending and working capital.",
+            "duration": 4.51
+          },
+          {
+            "caption": "Lobby stats: 200 million net income, 320 million EBITDA",
+            "visual_cue": "Avatar levels up as the growth bar fills",
+            "finance_point": "A company reports $200 million of net income, $30 million interest, $40 million tax, and $50 million depreciation and amortization. EBITDA is $320 million.",
+            "duration": 5.52
+          },
+          {
+            "caption": "Skill tree: Add back interest, taxes, and depreciation",
+            "visual_cue": "Coin counter ticks to show profit kept",
+            "finance_point": "EBITDA = net income + interest + taxes + depreciation + amortization. It is widely used in valuation multiples like EV/EBITDA and in debt covenants, but it is not the same as cash flow because it ignores capital spending and working capital changes.",
+            "duration": 4.48
+          },
+          {
+            "caption": "Skill issue: EBITDA is not the same as cash flow",
+            "visual_cue": "Boss card with the valuation multiple slides down",
+            "finance_point": "Calling EBITDA 'cash flow'. A capital-heavy business may report rising EBITDA while constantly spending more on equipment than it generates.",
+            "duration": 3.64
+          }
+        ],
+        "punchline": "Now EBITDA is unlocked, no respawn needed",
+        "cta": "Follow FinLens AI to learn finance in your language.",
+        "duration_est": 34.464,
+        "source": "rule"
+      },
+      "created_at": "2026-12-30",
+      "duration": 34.56
+    },
+    {
+      "id": "cf-dcf-meme-formats",
+      "target_type": "concept",
+      "target_id": "cf-dcf",
+      "target_label": "Discounted Cash Flow (DCF)",
+      "niche_id": "meme-formats",
+      "youtube_id": "",
+      "local_file": "static/videos/cf-dcf-meme-formats.mp4",
+      "title": "Discounted Cash Flow (DCF) in 35 seconds, Niche style",
+      "script": {
+        "video_id": "cf-dcf-meme-formats",
+        "target_type": "concept",
+        "target_id": "cf-dcf",
+        "target_label": "Discounted Cash Flow (DCF)",
+        "niche_id": "meme-formats",
+        "title": "Discounted Cash Flow (DCF) in 35 seconds, Niche style",
+        "hook": "Discounted Cash before vs after the explanation",
+        "beats": [
+          {
+            "caption": "Me learning Discounted Cash: DCF prices a business by its future cash",
+            "visual_cue": "Top text setup card with clean high-contrast type",
+            "finance_point": "Valuing a business today by discounting its expected future cash flows back to the present. A DCF forecasts free cash flow for an explicit period, adds a terminal value for all years after that forecast, and discounts both to today at the company's cost of capital.",
+            "duration": 5.28
+          },
+          {
+            "caption": "Then the mechanic: Forecast cash, then discount it to today",
+            "visual_cue": "Split panel reveals the market cap on the bottom",
+            "finance_point": "A DCF forecasts free cash flow for an explicit period, adds a terminal value for all years after that forecast, and discounts both to today at the company's cost of capital. The theory is that a business is worth the present value of the cash it can generate for owners.",
+            "duration": 4.24
+          },
+          {
+            "caption": "With real numbers: 100 million a year at a 10 percent discount",
+            "visual_cue": "Chart cut from flat to steep on the growth number",
+            "finance_point": "Forecast free cash flows of $100 million per year for 5 years with a 10% discount rate and a modest terminal value produce an enterprise value that is compared with the company's current market value.",
+            "duration": 4.6
+          },
+          {
+            "caption": "The formula: Future cash divided by one plus WACC",
+            "visual_cue": "Reaction panel with the margin percentage",
+            "finance_point": "EV = sum of FCFt / (1 + WACC)^t + terminal value / (1 + WACC)^n. Small changes in growth, margin, or discount rate can swing the result widely.",
+            "duration": 4.72
+          },
+          {
+            "caption": "Plot twist: A DCF output is an estimate, not a price",
+            "visual_cue": "Snap zoom into the final punchline card",
+            "finance_point": "Treating the DCF output as a precise price. It is an assumption-driven estimate; use sensitivity tables and compare with comps instead of relying on one number.",
+            "duration": 4.46
+          }
+        ],
+        "punchline": "The template is funny, Discounted Cash is the lesson",
+        "cta": "Follow FinLens AI to learn finance in your language.",
+        "duration_est": 36.12,
+        "source": "rule"
+      },
+      "created_at": "2026-12-30",
+      "duration": 36.22
+    },
+    {
+      "id": "mkt-beta-car-edits",
+      "target_type": "concept",
+      "target_id": "mkt-beta",
+      "target_label": "Beta",
+      "niche_id": "car-edits",
+      "youtube_id": "",
+      "local_file": "static/videos/mkt-beta-car-edits.mp4",
+      "title": "Beta in 30 seconds, Car style",
+      "script": {
+        "video_id": "mkt-beta-car-edits",
+        "target_type": "concept",
+        "target_id": "mkt-beta",
+        "target_label": "Beta",
+        "niche_id": "car-edits",
+        "title": "Beta in 30 seconds, Car style",
+        "hook": "What Beta looks like at 120 mph",
+        "beats": [
+          {
+            "caption": "Pit lane: Beta measures your swings against the market",
+            "visual_cue": "Low dashboard shot, speed ramp into the target badge",
+            "finance_point": "How much an asset tends to move relative to the overall market. Beta measures systematic, market-wide risk against a benchmark such as the S&P 500.",
+            "duration": 4.03
+          },
+          {
+            "caption": "Under the hood: Beta of one moves with the index",
+            "visual_cue": "Tachometer sweeps as the price tag locks in",
+            "finance_point": "Beta measures systematic, market-wide risk against a benchmark such as the S&P 500. A beta of 1 means the asset tends to move in line with the market; above 1 means bigger swings, below 1 means smaller swings, and negative beta means it often moves opposite the market.",
+            "duration": 3.5
+          },
+          {
+            "caption": "Telemetry: Beta 1.3 means 1.3 percent per 1 percent",
+            "visual_cue": "Speed lines accelerate with the revenue curve",
+            "finance_point": "A stock with a beta of 1.3 has historically tended to move about 1.3% for each 1% move in the index. A utility with a beta of 0.6 tends to move less.",
+            "duration": 5.06
+          },
+          {
+            "caption": "Shift pattern: Covariance divided by market variance",
+            "visual_cue": "Close-up of the margin gauge holding steady",
+            "finance_point": "Beta = covariance(asset return, market return) / variance(market return). Beta is based on past co-movement and can change over time.",
+            "duration": 3.96
+          },
+          {
+            "caption": "Red flag: Low beta does not mean low total risk",
+            "visual_cue": "Match cut to the valuation ticket on the windshield",
+            "finance_point": "Treating beta as a measure of all risk. A low-beta stock can still collapse for company-specific reasons, such as fraud or a failed product.",
+            "duration": 3.74
+          }
+        ],
+        "punchline": "Know the mechanic before you redline Beta",
+        "cta": "Follow FinLens AI to learn finance in your language.",
+        "duration_est": 32.256,
+        "source": "rule"
+      },
+      "created_at": "2026-12-30",
+      "duration": 32.36
+    },
+    {
+      "id": "ib-ipo-perfume-ads",
+      "target_type": "concept",
+      "target_id": "ib-ipo",
+      "target_label": "Initial Public Offering (IPO)",
+      "niche_id": "perfume-ads",
+      "youtube_id": "",
+      "local_file": "static/videos/ib-ipo-perfume-ads.mp4",
+      "title": "Initial Public Offering (IPO) in 30 seconds, Perfume style",
+      "script": {
+        "video_id": "ib-ipo-perfume-ads",
+        "target_type": "concept",
+        "target_id": "ib-ipo",
+        "target_label": "Initial Public Offering (IPO)",
+        "niche_id": "perfume-ads",
+        "title": "Initial Public Offering (IPO) in 30 seconds, Perfume style",
+        "hook": "Smells like Initial Public",
+        "beats": [
+          {
+            "caption": "Plain note: An IPO is a company's first public share sale",
+            "visual_cue": "Glossy bottle silhouette in slow motion with product name",
+            "finance_point": "The first time a private company sells shares to the public on a stock exchange. In an IPO, a company works with investment banks to price and sell shares to public investors.",
+            "duration": 4.1
+          },
+          {
+            "caption": "Notes: Banks price the shares, then trading begins",
+            "visual_cue": "Soft light sweep across the market cap label",
+            "finance_point": "In an IPO, a company works with investment banks to price and sell shares to public investors. The company gets new cash if it issues primary shares, while early owners may also sell some existing shares.",
+            "duration": 3.81
+          },
+          {
+            "caption": "Concentration: 20 million shares at 25 dollars, 500 million raised",
+            "visual_cue": "Bubbles rise as the growth note appears",
+            "finance_point": "A private software company sells 20 million shares at $25 each. It raises $500 million before underwriting fees and starts trading on the NYSE.",
+            "duration": 5.73
+          },
+          {
+            "caption": "Blend: Gross proceeds equal shares times offer price",
+            "visual_cue": "Golden rim light on the margin inscription",
+            "finance_point": "Gross proceeds = shares offered x offer price. After the IPO the shares trade on an exchange and the company must publish regular financial reports.",
+            "duration": 4.03
+          },
+          {
+            "caption": "Wear warning: Not every IPO dollar goes to the company",
+            "visual_cue": "Sharp bass hit on the price per profit line",
+            "finance_point": "Assuming all IPO proceeds go to the company. In a secondary offering, existing shareholders sell their own shares and receive the cash.",
+            "duration": 3.93
+          }
+        ],
+        "punchline": "Eau de Debut: the plain meaning lasts longest",
+        "cta": "Follow FinLens AI to learn finance in your language.",
+        "duration_est": 32.952,
+        "source": "rule"
+      },
+      "created_at": "2026-12-30",
+      "duration": 33.05
+    },
+    {
+      "id": "pe-leveraged-buyout-roblox-brainrot",
+      "target_type": "concept",
+      "target_id": "pe-leveraged-buyout",
+      "target_label": "Leveraged Buyout (LBO)",
+      "niche_id": "roblox-brainrot",
+      "youtube_id": "",
+      "local_file": "static/videos/pe-leveraged-buyout-roblox-brainrot.mp4",
+      "title": "Leveraged Buyout (LBO) in 34 seconds, Roblox style",
+      "script": {
+        "video_id": "pe-leveraged-buyout-roblox-brainrot",
+        "target_type": "concept",
+        "target_id": "pe-leveraged-buyout",
+        "target_label": "Leveraged Buyout (LBO)",
+        "niche_id": "roblox-brainrot",
+        "title": "Leveraged Buyout (LBO) in 34 seconds, Roblox style",
+        "hook": "The NPC explains Leveraged Buyout in one short clip",
+        "beats": [
+          {
+            "caption": "NPC definition: An LBO buys a firm mostly with borrowed money",
+            "visual_cue": "Blocky avatar lobby with target logo block popping in",
+            "finance_point": "Buying a company mostly with borrowed money that the company's own cash flow repays. A private equity sponsor puts in a slice of equity and borrows the rest, secured by the target's assets and cash flows.",
+            "duration": 4.77
+          },
+          {
+            "caption": "Unlock step: The company's own cash pays down the debt",
+            "visual_cue": "Stat board zooms in with one big number",
+            "finance_point": "A private equity sponsor puts in a slice of equity and borrows the rest, secured by the target's assets and cash flows. Over the holding period the company uses operating cash to pay interest and reduce debt.",
+            "duration": 3.93
+          },
+          {
+            "caption": "Lobby stats: 150 million equity, 350 million debt, 500 million deal",
+            "visual_cue": "Avatar levels up as the growth bar fills",
+            "finance_point": "A sponsor buys a business for $500 million using $150 million of its own equity and $350 million of debt. Five years later debt is down to $180 million and the business sells for $550 million, leaving about $370 million before fees for the equity holders.",
+            "duration": 6.76
+          },
+          {
+            "caption": "Skill tree: Equity equals purchase price minus debt raised",
+            "visual_cue": "Coin counter ticks to show profit kept",
+            "finance_point": "Equity invested = purchase price + fees - debt raised. If the business grows and debt falls, the equity stake can be worth much more at exit, but leverage also magnifies losses if cash flow drops.",
+            "duration": 4.17
+          },
+          {
+            "caption": "Skill issue: Debt is secured by the target, not the fund",
+            "visual_cue": "Boss card with the valuation multiple slides down",
+            "finance_point": "Assuming the acquired company is legally responsible for debt the sponsor borrowed for the purchase. Lenders usually lend to the target or an acquisition vehicle and rely on its cash flow and collateral, not the fund's other assets.",
+            "duration": 4.0
+          }
+        ],
+        "punchline": "Now Leveraged Buyout is unlocked, no respawn needed",
+        "cta": "Follow FinLens AI to learn finance in your language.",
+        "duration_est": 37.104,
+        "source": "rule"
+      },
+      "created_at": "2026-12-30",
+      "duration": 37.2
+    },
+    {
+      "id": "quant-sharpe-ratio-meme-formats",
+      "target_type": "concept",
+      "target_id": "quant-sharpe-ratio",
+      "target_label": "Sharpe Ratio",
+      "niche_id": "meme-formats",
+      "youtube_id": "",
+      "local_file": "static/videos/quant-sharpe-ratio-meme-formats.mp4",
+      "title": "Sharpe Ratio in 32 seconds, Niche style",
+      "script": {
+        "video_id": "quant-sharpe-ratio-meme-formats",
+        "target_type": "concept",
+        "target_id": "quant-sharpe-ratio",
+        "target_label": "Sharpe Ratio",
+        "niche_id": "meme-formats",
+        "title": "Sharpe Ratio in 32 seconds, Niche style",
+        "hook": "Sharpe Ratio before vs after the explanation",
+        "beats": [
+          {
+            "caption": "Me learning Sharpe Ratio: Sharpe is return per unit of volatility",
+            "visual_cue": "Top text setup card with clean high-contrast type",
+            "finance_point": "Excess return per unit of total volatility, used to compare risk-adjusted performance. The Sharpe ratio subtracts the risk-free rate from a portfolio's average return and divides by the standard deviation of those returns.",
+            "duration": 4.63
+          },
+          {
+            "caption": "Then the mechanic: Subtract the risk-free rate, divide by swings",
+            "visual_cue": "Split panel reveals the market cap on the bottom",
+            "finance_point": "The Sharpe ratio subtracts the risk-free rate from a portfolio's average return and divides by the standard deviation of those returns. A higher ratio means more return for each unit of overall volatility.",
+            "duration": 4.46
+          },
+          {
+            "caption": "With real numbers: 10 percent return, 3 percent risk-free, Sharpe 0.5",
+            "visual_cue": "Chart cut from flat to steep on the growth number",
+            "finance_point": "A strategy earns 10% a year with 14% volatility while the risk-free rate is 3%. Sharpe = (10% - 3%) / 14% = 0.5.",
+            "duration": 5.88
+          },
+          {
+            "caption": "The formula: Excess return divided by standard deviation",
+            "visual_cue": "Reaction panel with the margin percentage",
+            "finance_point": "Sharpe = (Rp - Rf) / sigmap. It uses total volatility, so it penalizes both up and down swings, and requires returns and the risk-free rate measured over the same period.",
+            "duration": 4.22
+          },
+          {
+            "caption": "Plot twist: Match return periods before comparing Sharpes",
+            "visual_cue": "Snap zoom into the final punchline card",
+            "finance_point": "Comparing a Sharpe from daily returns with one from monthly returns without annualizing, or trusting a high Sharpe from a short window with fat-tailed or illiquid returns.",
+            "duration": 4.24
+          }
+        ],
+        "punchline": "The template is funny, Sharpe Ratio is the lesson",
+        "cta": "Follow FinLens AI to learn finance in your language.",
+        "duration_est": 35.928,
+        "source": "rule"
+      },
+      "created_at": "2026-12-30",
+      "duration": 36.03
+    }
+  ]
 }

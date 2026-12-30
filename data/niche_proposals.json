@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "status": "pending",
+  "proposed_at": "2026-12-30",
+  "proposals": [
+    {
+      "id": "subway-surfers-storytime",
+      "name": "Subway Surfers Storytime",
+      "description": "Endless-runner chase footage with a deadpan voiceover that treats a company's cash flow, debt, or moat like a game of dodging obstacles.",
+      "why_trending": "Mobile game runner clips paired with storytime narration are a repeatable short-form format because the constant motion holds attention while the voiceover carries a story.",
+      "visual_style": "Vertical 9:16 runner gameplay framing, lane swaps and near-misses timed to caption cuts, bold outlined sticker text, small coin counter that doubles as a numeric cue.",
+      "hook_patterns": [
+        "POV: you are running from your own debt schedule",
+        "This company dodged three obstacles and still tripped on one",
+        "The endless runner of compound interest"
+      ],
+      "caption_rules": "3 to 6 words per beat, one obstacle equals one financial risk, numbers in a small corner counter, plain-English payoff on the last beat.",
+      "music_cue": "Upbeat chiptune or game-loop bed, ducked under narration, with a short hit on each lane swap.",
+      "added_at": "2026-12-30",
+      "active": false,
+      "reason": "Runner gameplay plus storytime is still circulating across Reels and Shorts, and the obstacle-to-risk mapping makes cash burn and moats easy to picture."
+    },
+    {
+      "id": "luxury-car-showroom",
+      "name": "Luxury Car Showroom",
+      "description": "Showroom walkthrough that presents a stock or metric like a flagship vehicle, with trim levels standing in for valuation tiers and features standing in for fundamentals.",
+      "why_trending": "Showroom and spec-sheet edits keep performing because viewers like comparing trims, price tags, and status symbols in a quick, visual format.",
+      "visual_style": "Slow vertical camera glide across a showroom floor, clean spec-card overlays, mono price and multiple labels, hard cut to the feature highlight.",
+      "hook_patterns": [
+        "The base model of this business costs 18x earnings",
+        "Trim levels of the same stock: value, growth, and hype",
+        "What is under the hood of a 30% profit margin"
+      ],
+      "caption_rules": "One spec per beat, max 8 words, show the number in mono, close with the plain-English meaning of the spec.",
+      "music_cue": "Low, polished showroom ambience with a crisp bass hit when the spec card locks in.",
+      "added_at": "2026-12-30",
+      "active": false,
+      "reason": "Spec-sheet comparisons are a durable short-video hook and give a natural structure for contrasting valuation multiples and margins."
+    },
+    {
+      "id": "group-chat-drama",
+      "name": "Group Chat Drama",
+      "description": "Group chat screenshot story where invented friends argue over a ticker, a term, or a deal, and the last message lands the accurate finance definition.",
+      "why_trending": "Group chat formats are cheap to remix and drive comments because viewers recognize the personalities and want to pick a side.",
+      "visual_style": "Vertical phone screen with stacked message bubbles, typing dots before each reveal, tap-to-zoom on the final correction, high-contrast ink and lime accents.",
+      "hook_patterns": [
+        "The group chat when someone says EBITDA is cash",
+        "Nobody asked, but here is the CFO in the chat",
+        "One message that splits the whole portfolio"
+      ],
+      "caption_rules": "Short chat lines, one speaker per beat, keep the misconception obvious, reserve the correct term and definition for the final message.",
+      "music_cue": "Soft notification pings under a light beat, single comedic sting on the correction message.",
+      "added_at": "2026-12-30",
+      "active": false,
+      "reason": "Text-thread drama is a low-cost, high-retention format that fits common-mistake explanations especially well."
+    }
+  ]
+}
