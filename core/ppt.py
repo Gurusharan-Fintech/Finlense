@@ -8,6 +8,7 @@ deterministic rule-based copy when AI copy or market data is missing.
 from __future__ import annotations
 
 import math
+import re
 from datetime import date
 from io import BytesIO
 from typing import Any
@@ -636,6 +637,244 @@ def build_company_deck(
     _slide_valuation(prs, ticker, snapshot, metrics, copy)
     _slide_risks(prs, ticker, snapshot, metrics, copy)
     _slide_takeaway(prs, ticker, snapshot, metrics, copy)
+
+    out = BytesIO()
+    prs.save(out)
+    out.seek(0)
+    return out
+
+
+# -------------------- concept deck (6 slides) --------------------
+CONCEPT_SLIDE_TITLES = (
+    "Title",
+    "Definition",
+    "How it works",
+    "Worked example",
+    "Formula and pitfalls",
+    "Quick check",
+)
+
+
+def concept_deck_outline() -> list[str]:
+    """Return the 6 slide titles for the concept deck preview."""
+    return list(CONCEPT_SLIDE_TITLES)
+
+
+def _concept_base_slide(prs, number, category, title, accent=LIME):
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide.background.fill.solid()
+    slide.background.fill.fore_color.rgb = CANVAS
+    _rect(slide, 0, 0, SLIDE_W, 0.22, accent, line=INK, line_pt=1.5)
+    _text(
+        slide, MARGIN, 0.42, 9.4, 0.28,
+        f"FinLens AI  /  CONCEPTS  /  {_clip(category or 'Finance', 44).upper()}",
+        11, True, MUTED, font=MONO,
+    )
+    _text(slide, MARGIN, 0.78, 10.8, 0.72, title, 33, True, INK)
+    _rect(slide, SLIDE_W - 1.35, 0.44, 0.7, 0.42, LIME, line=INK, line_pt=2, rounded=True)
+    _text(slide, SLIDE_W - 1.35, 0.50, 0.7, 0.30, f"{number:02d}", 13, True, INK, PP_ALIGN.CENTER, MONO)
+    _rect(slide, 0, SLIDE_H - 0.38, SLIDE_W, 0.38, INK, line=None, line_pt=0)
+    _text(
+        slide, MARGIN, SLIDE_H - 0.32, 9.2, 0.26,
+        "Educational only. Not investment advice. FinLens AI.",
+        9, False, CANVAS,
+    )
+    _text(slide, SLIDE_W - 2.3, SLIDE_H - 0.32, 1.65, 0.26, f"CONCEPT / {number:02d}", 9, True, CANVAS, PP_ALIGN.RIGHT, MONO)
+    return slide
+
+
+def _sentences(text: str, limit: int = 4) -> list[str]:
+    text = _clip(text, 700)
+    if not text:
+        return []
+    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", text) if p.strip()]
+    return parts[:limit]
+
+
+def _concept_title_slide(prs, term: dict):
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide.background.fill.solid()
+    slide.background.fill.fore_color.rgb = CANVAS
+    _rect(slide, 0, 0, SLIDE_W, 0.26, LIME, line=INK, line_pt=2)
+    _rect(slide, 0, 0.26, 0.34, SLIDE_H - 0.64, INK, line=None, line_pt=0)
+    _rect(slide, MARGIN + 0.2, 1.02, 2.45, 0.44, INK, line=INK, line_pt=2, rounded=True)
+    _text(slide, MARGIN + 0.2, 1.10, 2.45, 0.30, "CONCEPT DECK", 11, True, PAPER, PP_ALIGN.CENTER, MONO)
+
+    name = _str(term.get("term")) or "Financial concept"
+    _text(slide, MARGIN + 0.2, 1.72, 11.4, 1.45, _clip(name, 68), 44, True, INK)
+    caption = "  /  ".join(
+        part for part in (
+            _str(term.get("category")),
+            _str(term.get("subcategory")),
+            _str(term.get("difficulty")),
+        ) if part
+    )
+    if caption:
+        _text(slide, MARGIN + 0.2, 3.18, 11.0, 0.42, _clip(caption, 120), 14, True, BLUE)
+    one_liner = _str(term.get("one_liner"))
+    _rect(slide, MARGIN + 0.2, 4.05, 10.8, 1.45, PAPER, line=INK, line_pt=2, rounded=True)
+    _rect(slide, MARGIN + 0.2, 4.05, 0.16, 1.45, LIME, line=None, line_pt=0)
+    _text(slide, MARGIN + 0.52, 4.30, 10.2, 0.95,
+          _clip(one_liner or "A plain-English guide to this financial term.", 240), 17, False, INK)
+    _rect(slide, 0, SLIDE_H - 0.38, SLIDE_W, 0.38, INK, line=None, line_pt=0)
+    _text(slide, MARGIN, SLIDE_H - 0.32, 9.0, 0.26, "FinLens AI. Translates Wall Street into a walk down your street.", 9, False, CANVAS)
+    _text(slide, SLIDE_W - 2.6, SLIDE_H - 0.32, 1.95, 0.26, date.today().isoformat(), 9, True, CANVAS, PP_ALIGN.RIGHT, MONO)
+    return slide
+
+
+def _concept_definition_slide(prs, term: dict):
+    category = _str(term.get("category"))
+    slide = _concept_base_slide(prs, 2, category, "Definition", accent=BLUE)
+    one_liner = _str(term.get("one_liner"))
+    explanation = _str(term.get("explanation"))
+
+    _rect(slide, MARGIN, 1.72, CONTENT_W, 1.55, LIME, line=INK, line_pt=2, rounded=True)
+    _text(slide, MARGIN + 0.28, 1.92, CONTENT_W - 0.56, 0.28, "The short version", 12, True, INK)
+    _text(slide, MARGIN + 0.28, 2.30, CONTENT_W - 0.56, 0.75,
+          _clip(one_liner or "No one-line definition is listed for this term yet.", 230), 21, True, INK)
+
+    _rect(slide, MARGIN, 3.55, CONTENT_W, 2.95, PAPER, line=INK, line_pt=2, rounded=True)
+    _rect(slide, MARGIN, 3.55, CONTENT_W, 0.15, INK, line=None, line_pt=0)
+    _text(slide, MARGIN + 0.28, 3.84, CONTENT_W - 0.56, 0.30, "In plain English", 13, True, MUTED)
+    _bullet_list(
+        slide, MARGIN + 0.28, 4.28, CONTENT_W - 0.56, 2.0,
+        _sentences(explanation) or ["A fuller explanation is not listed for this term yet."],
+        size=16, gap=0.18,
+    )
+    return slide
+
+
+def _concept_how_slide(prs, term: dict):
+    category = _str(term.get("category"))
+    slide = _concept_base_slide(prs, 3, category, "How it works")
+    steps = _sentences(_str(term.get("explanation")), limit=4)
+    if not steps:
+        steps = ["Step-by-step notes are not listed for this term yet."]
+
+    _rect(slide, MARGIN, 1.72, 7.95, 4.82, PAPER, line=INK, line_pt=2, rounded=True)
+    _rect(slide, MARGIN, 1.72, 7.95, 0.15, LIME, line=None, line_pt=0)
+    _text(slide, MARGIN + 0.26, 1.98, 7.4, 0.30, "Step by step", 13, True, MUTED)
+    y = 2.45
+    for idx, step in enumerate(steps, start=1):
+        _rect(slide, MARGIN + 0.26, y + 0.02, 0.46, 0.42, INK if idx % 2 else BLUE, line=INK, line_pt=1.5, rounded=True)
+        _text(slide, MARGIN + 0.26, y + 0.08, 0.46, 0.28, f"{idx:02d}", 12, True, PAPER, PP_ALIGN.CENTER, MONO)
+        _text(slide, MARGIN + 0.88, y - 0.02, 6.75, 0.92, _clip(step, 200), 14, False, INK)
+        y += 1.0
+
+    right_x = 8.88
+    right_w = SLIDE_W - MARGIN - right_x
+    _rect(slide, right_x, 1.72, right_w, 2.35, LIME, line=INK, line_pt=2, rounded=True)
+    _rect(slide, right_x, 1.72, right_w, 0.15, INK, line=None, line_pt=0)
+    _text(slide, right_x + 0.20, 2.00, right_w - 0.40, 0.28, "CORE IDEA", 11, True, MUTED)
+    _text(slide, right_x + 0.20, 2.38, right_w - 0.40, 1.05,
+          _clip(_str(term.get("one_liner")), 130) or "No one-line definition is listed.", 15, True, INK)
+    _text(slide, right_x + 0.20, 3.55, right_w - 0.40, 0.35, "One sentence to remember.", 10, False, MUTED)
+
+    related = term.get("related") if isinstance(term.get("related"), list) else []
+    related_text = ", ".join(_str(r) for r in related[:4]) if related else "No related terms listed."
+    _card(slide, right_x, 4.25, right_w, 2.29, "Connected concepts",
+          _clip(related_text, 60) or "N/A",
+          "Explore these next in the Concepts library.", accent=PAPER, value_size=13)
+    return slide
+
+
+def _concept_example_slide(prs, term: dict):
+    category = _str(term.get("category"))
+    slide = _concept_base_slide(prs, 4, category, "Worked example", accent=BLUE)
+    example = _str(term.get("example"))
+    lines = _sentences(example, limit=4) or ["No worked example is listed for this term yet."]
+
+    _rect(slide, MARGIN, 1.72, CONTENT_W, 4.25, PAPER, line=INK, line_pt=2, rounded=True)
+    _rect(slide, MARGIN, 1.72, CONTENT_W, 0.55, INK, line=None, line_pt=0)
+    _text(slide, MARGIN + 0.26, 1.84, CONTENT_W - 0.52, 0.30, "SEE IT WITH NUMBERS", 11, True, PAPER, font=MONO)
+    _bullet_list(slide, MARGIN + 0.30, 2.58, CONTENT_W - 0.60, 3.05, lines, size=17, gap=0.22)
+
+    _rect(slide, MARGIN, 6.15, CONTENT_W, 0.58, LIME, line=INK, line_pt=2, rounded=True)
+    _text(slide, MARGIN + 0.24, 6.28, CONTENT_W - 0.48, 0.32,
+          "Illustrative example. Figures are for learning, not a recommendation.", 12, True, INK)
+    return slide
+
+
+def _concept_formula_slide(prs, term: dict):
+    category = _str(term.get("category"))
+    slide = _concept_base_slide(prs, 5, category, "Formula and pitfalls")
+    formula = _str(term.get("formula"))
+    mistake = _str(term.get("common_mistake"))
+
+    _rect(slide, MARGIN, 1.72, 6.05, 4.75, PAPER, line=INK, line_pt=2, rounded=True)
+    _rect(slide, MARGIN, 1.72, 6.05, 0.55, INK, line=None, line_pt=0)
+    _text(slide, MARGIN + 0.24, 1.84, 5.6, 0.30, "THE FORMULA", 11, True, PAPER, font=MONO)
+    _text(slide, MARGIN + 0.26, 2.62, 5.55, 2.55,
+          _clip(formula, 220) or "No single formula applies to this concept.",
+          19 if formula else 16, True, INK, font=MONO)
+    _text(slide, MARGIN + 0.26, 5.55, 5.55, 0.65,
+          "Formulas are tools, not truth on their own.", 11, False, MUTED)
+
+    right_x = 6.98
+    right_w = SLIDE_W - MARGIN - right_x
+    _rect(slide, right_x, 1.72, right_w, 4.75, LIME, line=INK, line_pt=2, rounded=True)
+    _rect(slide, right_x, 1.72, right_w, 0.55, BLUE, line=INK, line_pt=1.5)
+    _text(slide, right_x + 0.24, 1.84, right_w - 0.48, 0.30, "COMMON MISTAKE", 11, True, PAPER, font=MONO)
+    _bullet_list(
+        slide, right_x + 0.26, 2.58, right_w - 0.52, 3.4,
+        _sentences(mistake, limit=3) or ["No common mistake is listed for this term yet."],
+        size=16, gap=0.20,
+    )
+    return slide
+
+
+def _concept_quiz_slide(prs, term: dict):
+    category = _str(term.get("category"))
+    slide = _concept_base_slide(prs, 6, category, "Quick check", accent=BLUE)
+    quiz = term.get("quiz") if isinstance(term.get("quiz"), list) else []
+    first = quiz[0] if quiz and isinstance(quiz[0], dict) else {}
+    question = _str(first.get("question"))
+    options = first.get("options") if isinstance(first.get("options"), list) else []
+    answer = first.get("answer")
+    if not isinstance(answer, int) or isinstance(answer, bool) or not (0 <= answer < 4):
+        answer = None
+
+    _text(slide, MARGIN, 1.62, CONTENT_W, 0.28,
+          "ANSWER REVEALED  /  TRY IT FIRST IN THE CONCEPTS QUIZ", 10.5, True, MUTED, font=MONO)
+    _rect(slide, MARGIN, 2.00, CONTENT_W, 0.98, PAPER, line=INK, line_pt=2, rounded=True)
+    _text(slide, MARGIN + 0.26, 2.20, CONTENT_W - 0.52, 0.65,
+          _clip(question or "No quiz question is available for this term yet.", 200), 17, True, INK)
+
+    option_y = 3.18
+    for idx in range(4):
+        label = _clip(_str(options[idx] if idx < len(options) else ""), 115) or f"Option {idx + 1}"
+        is_answer = answer == idx
+        _rect(
+            slide, MARGIN, option_y, CONTENT_W, 0.58,
+            LIME if is_answer else PAPER, line=INK, line_pt=2, rounded=True,
+        )
+        _rect(slide, MARGIN, option_y, 0.58, 0.58, INK if is_answer else BLUE, line=INK, line_pt=1.5)
+        _text(slide, MARGIN, option_y + 0.14, 0.58, 0.28, chr(65 + idx), 13, True, PAPER, PP_ALIGN.CENTER, MONO)
+        _text(slide, MARGIN + 0.78, option_y + 0.14, CONTENT_W - 1.6, 0.34, label, 13, is_answer, INK)
+        if is_answer:
+            _text(slide, SLIDE_W - MARGIN - 1.15, option_y + 0.14, 1.0, 0.30, "ANSWER", 10, True, INK, PP_ALIGN.RIGHT, MONO)
+        option_y += 0.68
+
+    _rect(slide, MARGIN, 6.00, CONTENT_W, 0.72, PAPER, line=INK, line_pt=2, rounded=True)
+    explanation = _str(first.get("explanation"))
+    _text(slide, MARGIN + 0.24, 6.12, CONTENT_W - 0.48, 0.48,
+          _clip(explanation or "Open the Concepts quiz to practise this term.", 230), 12, False, INK)
+    return slide
+
+
+def build_concept_deck(term: dict) -> BytesIO:
+    """Build the 6-slide FinLens concept deck and return a BytesIO seeked to 0."""
+    term = term if isinstance(term, dict) else {}
+    prs = Presentation()
+    prs.slide_width = Inches(SLIDE_W)
+    prs.slide_height = Inches(SLIDE_H)
+
+    _concept_title_slide(prs, term)
+    _concept_definition_slide(prs, term)
+    _concept_how_slide(prs, term)
+    _concept_example_slide(prs, term)
+    _concept_formula_slide(prs, term)
+    _concept_quiz_slide(prs, term)
 
     out = BytesIO()
     prs.save(out)

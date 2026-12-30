@@ -2,6 +2,17 @@
 
 Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
 
+## 2026-12-30 19:38 CST (+0800) — Phase 2 Concepts library, quizzes and concept PPT
+- Prompt: Start building phase 2 with agents, follow the design skill, log with proper date and timestamp.
+- Expanded `data/terms.json` from 43 to 210 terms with 630 quiz questions across 9 categories. High-finance coverage is deepest: Investment Banking 30, Private Equity 30, Quant 30, then Accounting 25, Corporate Finance 25, Markets & Trading 25, Economics 15, Personal Finance 15, Fintech 15. Every term has a plain one-liner, explanation, worked example, formula where applicable, common mistake, related terms, sources, and 3 multiple-choice questions with explanations.
+- Added `core/quiz.py` with per-term, per-category and mixed quiz sampling, scoring, and a plain-language score summary. Added `quiz_bank()` to `core/terms.py` and `render_quiz_card()` to `ui/components.py`.
+- Updated `pages/3_Concepts.py` with a Library/Quiz switch and full quiz flow: mode and scope selection, one question at a time, instant feedback with explanation, next, final score, retry. Term detail now has one-click "Take quiz for this term" and "Get PPT" actions.
+- Extended `core/ppt.py` with a 6-slide concept deck (Title, Definition, How it works, Worked example, Formula and pitfalls, Quick check) in the FinLens theme. Activated Concept mode in `pages/2_PPT_Generator.py` with term picker, outline preview, cached generation, and .pptx download.
+- Updated README v2 for Phases 0-2.
+- Files: `data/terms.json`, `data/terms_ib_pe_quant.json`, `data/terms_core.json`, `data/terms_other.json`, `core/quiz.py`, `core/terms.py`, `core/ppt.py`, `ui/components.py`, `pages/3_Concepts.py`, `pages/2_PPT_Generator.py`, `README.md`, `log.md`.
+- Why: make the Concepts door a real learning tool with practice and downloadable slides.
+- How to see it: https://finlense12345676.streamlit.app/ -> Concepts -> switch to Quiz or open a term, then Get PPT.
+
 ## 2026-12-30 18:28 CST (+0800) — Phase 1 Dashboard v2 and Company PPT Generator
 - Prompt: The app is back up, start the next phase.
 - Added `core/market.py` with cached yfinance price history, company info, financials, and a combined company snapshot. Handles MultiIndex columns, missing fields, and invalid tickers without crashing.

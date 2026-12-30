@@ -1,4 +1,4 @@
-"""PPT Generator: build and download an 8-slide company deck."""
+"""PPT Generator: build and download a company deck or a concept deck."""
 
 from __future__ import annotations
 
@@ -12,8 +12,9 @@ import streamlit as st
 from core.ai import deck_company_copy
 from core.market import company_snapshot
 from core.metrics import build_at_a_glance, valuation_note
-from core.ppt import build_company_deck, deck_outline
+from core.ppt import build_company_deck, build_concept_deck, concept_deck_outline, deck_outline
 from core.stocks import format_stock_label, search_stocks, symbol_for_yahoo
+from core.terms import get_term, search_terms
 from ui.components import (
     render_chip,
     render_empty_state,
@@ -98,10 +99,10 @@ def _build_deck_bytes(ticker: str) -> tuple[bytes, bool]:
     return deck.getvalue(), bool(copy)
 
 
-def _render_outline() -> None:
-    render_section_header("Deck outline", "Eight slides built from the same facts as the dashboard.")
+def _render_outline(titles=None, subtitle="Eight slides built from the same facts as the dashboard.") -> None:
+    render_section_header("Deck outline", subtitle)
     rows = []
-    for idx, title in enumerate(deck_outline(), start=1):
+    for idx, title in enumerate(titles if titles is not None else deck_outline(), start=1):
         rows.append(
             '<div class="fl-stat" style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.55rem;">'
             + render_chip(f"{idx:02d}", "lime" if idx % 2 else "ink")
@@ -149,20 +150,40 @@ def _render_picker() -> str:
     return ""
 
 
-def main() -> None:
-    render_nav()
-    render_hero(
-        "PPT Generator",
-        "A clean company deck in eight slides, ready to download as a .pptx file.",
+def _render_concept_picker() -> dict | None:
+    selected = _safe(st.session_state.get("selected_term_id"))
+    if selected:
+        term = get_term(selected)
+        if term is None:
+            st.session_state["selected_term_id"] = ""
+            st.rerun()
+            return None
+        label = f"{term.get('term', selected)} ({term.get('category', '')})"
+        st.markdown("<div>" + render_chip(label, "lime") + "</div>", unsafe_allow_html=True)
+        if st.button("Pick a different concept", key="ppt_change_concept"):
+            st.session_state["selected_term_id"] = ""
+            st.rerun()
+        return term
+
+    query = st.text_input(
+        "Search a concept",
+        key="ppt_concept_query",
+        placeholder="DCF, EBITDA, beta...",
     )
+    text = query.strip()
+    matches = search_terms(query=text, limit=10)
+    if matches:
+        for term in matches:
+            label = f"{term.get('term', '')} - {term.get('category', '')}"
+            if st.button(label, key=f"ppt_term_{term.get('id', '')}"):
+                st.session_state["selected_term_id"] = term.get("id", "")
+                st.rerun()
+    elif text:
+        st.caption("No concepts matched that search.")
+    return None
 
-    mode_cols = st.columns(2)
-    with mode_cols[0]:
-        st.button("Company", type="primary", key="ppt_mode_company", use_container_width=True)
-    with mode_cols[1]:
-        st.button("Concept - Coming in Phase 2", disabled=True, key="ppt_mode_concept", use_container_width=True)
-    st.caption("Company decks are live. Concept decks arrive in Phase 2.")
 
+def _render_company_mode() -> None:
     render_section_header("Pick a company", "Use your current selection or search the stock index.")
     ticker = _render_picker()
     _render_outline()
@@ -173,7 +194,6 @@ def main() -> None:
             "Search above or pick a company on Home, then generate the deck.",
             phase="Companies",
         )
-        render_footer()
         return
 
     if st.button("Generate PPT", key="ppt_generate", type="primary"):
@@ -205,6 +225,88 @@ def main() -> None:
             st.caption("Slide copy is rule-based from Yahoo Finance figures. No AI summary was used.")
     else:
         st.caption("Click Generate PPT to build the file.")
+
+
+def _render_concept_mode() -> None:
+    render_section_header("Pick a concept", "Use your selection from Concepts or search the library.")
+    term = _render_concept_picker()
+    _render_outline(
+        titles=concept_deck_outline(),
+        subtitle="Six slides built from the term's plain-English definition, example, and quiz.",
+    )
+
+    if term is None:
+        render_empty_state(
+            "Choose a concept to start",
+            "Search above or pick a term on the Concepts page, then generate the deck.",
+            phase="Concepts",
+        )
+        return
+
+    term_id = str(term.get("id", ""))
+    if st.button("Generate concept PPT", key="ppt_generate_concept", type="primary"):
+        with st.spinner(f"Building the {term.get('term', term_id)} deck..."):
+            try:
+                deck_bytes = build_concept_deck(term).getvalue()
+                cache = st.session_state.get("ppt_concept_decks")
+                if not isinstance(cache, dict):
+                    cache = {}
+                cache[term_id] = deck_bytes
+                st.session_state["ppt_concept_decks"] = cache
+            except Exception:
+                st.error("Could not build the concept deck. Try another term.")
+
+    cache = st.session_state.get("ppt_concept_decks")
+    deck_bytes = cache.get(term_id) if isinstance(cache, dict) else None
+    if deck_bytes:
+        st.download_button(
+            "Download .pptx",
+            data=deck_bytes,
+            file_name=f"{term_id}_FinLens_concept.pptx",
+            mime=_PPT_MIME,
+            key=f"ppt_concept_download_{term_id}",
+        )
+        st.caption("Six slides: definition, how it works, example, formula, pitfalls, and a quick check.")
+    else:
+        st.caption("Click Generate concept PPT to build the file.")
+
+
+def main() -> None:
+    render_nav()
+    render_hero(
+        "PPT Generator",
+        "Clean company or concept decks, ready to download as a .pptx file.",
+    )
+
+    default_mode = "Concept" if st.session_state.get("selected_term_id") else "Company"
+    mode = st.session_state.get("ppt_mode", default_mode)
+    mode_cols = st.columns(2)
+    with mode_cols[0]:
+        if st.button(
+            "Company",
+            type="primary" if mode == "Company" else "secondary",
+            key="ppt_mode_company",
+            use_container_width=True,
+        ):
+            st.session_state["ppt_mode"] = "Company"
+            st.rerun()
+    with mode_cols[1]:
+        if st.button(
+            "Concept",
+            type="primary" if mode == "Concept" else "secondary",
+            key="ppt_mode_concept",
+            use_container_width=True,
+        ):
+            st.session_state["ppt_mode"] = "Concept"
+            st.rerun()
+    st.caption(
+        "Company decks cover eight slides. Concept decks cover six slides."
+    )
+
+    if mode == "Concept":
+        _render_concept_mode()
+    else:
+        _render_company_mode()
 
     render_footer()
 

@@ -123,3 +123,35 @@ def category_counts() -> dict[str, int]:
         if cat in counts:
             counts[cat] += 1
     return counts
+
+
+def quiz_bank(category: str | None = None, difficulty: str | None = None) -> list[dict]:
+    """Flatten all quiz questions, annotated with term metadata."""
+    out: list[dict] = []
+    for term in load_terms():
+        if category and term.get("category") != category:
+            continue
+        if difficulty and term.get("difficulty") != difficulty:
+            continue
+        quiz = term.get("quiz")
+        if not isinstance(quiz, list):
+            continue
+        for item in quiz:
+            if not isinstance(item, dict):
+                continue
+            options = item.get("options")
+            answer = item.get("answer")
+            question = item.get("question")
+            if not isinstance(question, str) or not question.strip():
+                continue
+            if not isinstance(options, list) or len(options) != 4:
+                continue
+            if not isinstance(answer, int) or isinstance(answer, bool) or not (0 <= answer < 4):
+                continue
+            row = dict(item)
+            row["term_id"] = term.get("id", "")
+            row["term"] = term.get("term", "")
+            row["category"] = term.get("category", "")
+            row["difficulty"] = term.get("difficulty", "")
+            out.append(row)
+    return out

@@ -143,6 +143,44 @@ def render_term_card(term: dict) -> str:
     )
 
 
+def render_quiz_card(
+    question: str,
+    feedback: str = "",
+    is_correct: bool | None = None,
+    explanation: str = "",
+) -> str:
+    """Return a chunky FinLens card for a quiz question and its feedback."""
+    feedback_html = ""
+    if is_correct is not None:
+        bg = "#C7FF3D" if is_correct else "#FFFFFF"
+        tag = "Correct" if is_correct else "Not quite"
+        tag_bg = "#111111" if is_correct else "#2B4EFF"
+        tag_color = "#FFFFFF"
+        explanation_html = (
+            f'<p style="margin:0;line-height:1.5;font-size:0.94rem;">{_esc(explanation)}</p>'
+            if explanation else ""
+        )
+        feedback_html = (
+            f'<div style="margin-top:1rem;background:{bg};border:2px solid #111111;'
+            'border-radius:14px;padding:0.8rem 1rem;">'
+            f'<span style="display:inline-block;background:{tag_bg};color:{tag_color};'
+            'border:2px solid #111111;border-radius:999px;padding:0.15rem 0.65rem;'
+            f'font-size:0.78rem;font-weight:700;margin-right:0.6rem;">{_esc(tag)}</span>'
+            f'<strong style="font-size:0.98rem;">{_esc(feedback)}</strong>'
+            f'<div style="margin-top:0.55rem;">{explanation_html}</div>'
+            "</div>"
+        )
+    return (
+        '<article style="background:#FFFFFF;border:3px solid #111111;border-radius:18px;'
+        'box-shadow:5px 5px 0 #111111;padding:1.1rem 1.25rem;margin:0.8rem 0 1.1rem 0;">'
+        '<p style="margin:0 0 0.45rem 0;font-size:0.78rem;font-weight:700;'
+        'color:#5A5A55;font-family:monospace;letter-spacing:0.04em;">QUICK CHECK</p>'
+        f'<h3 style="margin:0;font-size:1.3rem;font-weight:780;line-height:1.28;">{_esc(question)}</h3>'
+        f"{feedback_html}"
+        "</article>"
+    )
+
+
 def render_stat_card(label: str, value: str, hint: str = "") -> str:
     hint_html = f'<p class="fl-stat-hint">{_esc(hint)}</p>' if hint else ""
     return (

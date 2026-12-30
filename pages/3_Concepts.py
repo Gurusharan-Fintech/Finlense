@@ -1,15 +1,24 @@
-"""Concepts library: browse, search, and read financial terms in plain English."""
+"""Concepts library: browse, search, read terms, and practise with quizzes."""
+
+from __future__ import annotations
 
 import html
 
 import streamlit as st
 
+from core.quiz import (
+    available_question_count,
+    quiz_summary,
+    score_answer,
+    start_quiz,
+)
 from core.terms import (
     CATEGORIES,
     DIFFICULTIES,
     SUBCATEGORIES,
     category_counts,
     get_term,
+    load_terms,
     search_terms,
 )
 from ui.components import (
@@ -18,6 +27,7 @@ from ui.components import (
     render_footer,
     render_hero,
     render_nav,
+    render_quiz_card,
     render_section_header,
     render_stat_card,
     render_term_card,
@@ -26,9 +36,207 @@ from ui.theme import inject_theme
 
 inject_theme()
 
+_QUIZ_MODES = ("Per term", "Per category", "Mixed")
+_MODE_KEYS = {"Per term": "term", "Per category": "category", "Mixed": "mixed"}
+
 
 def _text(value) -> str:
     return html.escape(str(value if value is not None else ""), quote=True)
+
+
+def _begin_quiz(mode: str, scope: str = "", limit: int = 5) -> bool:
+    """Start a quiz and store its state under st.session_state['quiz_*']."""
+    questions = start_quiz(mode, scope, limit)
+    if not questions:
+        return False
+    st.session_state["quiz_questions"] = questions
+    st.session_state["quiz_mode"] = mode
+    st.session_state["quiz_scope"] = scope
+    st.session_state["quiz_limit"] = int(limit)
+    st.session_state["quiz_index"] = 0
+    st.session_state["quiz_answered"] = False
+    st.session_state["quiz_selected"] = None
+    st.session_state["quiz_results"] = []
+    st.session_state["quiz_last_correct"] = None
+    st.session_state["quiz_last_explanation"] = ""
+    st.session_state["quiz_active"] = True
+    st.session_state["quiz_finished"] = False
+    return True
+
+
+def _render_quiz_setup() -> None:
+    render_hero("Quiz", "Test what you know, one question at a time.")
+    st.markdown(
+        '<div class="fl-note">'
+        "Pick a term, a category, or mix everything together. "
+        "Every answer shows a short explanation before you move on."
+        "</div>",
+        unsafe_allow_html=True,
+    )
+
+    terms = load_terms()
+    term_labels = {
+        str(t.get("id", "")): f"{t.get('term', '')} ({t.get('category', '')})"
+        for t in terms
+        if t.get("id")
+    }
+    term_ids = sorted(term_labels, key=lambda tid: term_labels[tid].lower())
+
+    quiz_mode = st.selectbox("Quiz mode", list(_QUIZ_MODES), key="quiz_mode_select")
+    mode_key = _MODE_KEYS.get(quiz_mode, "term")
+
+    scope = ""
+    if mode_key == "term":
+        if not term_ids:
+            render_empty_state("No terms yet", "The concepts library is empty right now.")
+            return
+        scope = st.selectbox(
+            "Choose a term",
+            term_ids,
+            format_func=lambda tid: term_labels.get(tid, tid),
+            key="quiz_term_scope",
+        )
+    elif mode_key == "category":
+        scope = st.selectbox("Choose a category", list(CATEGORIES), key="quiz_category_scope")
+
+    if mode_key == "term":
+        st.caption("A per-term quiz uses all 3 questions for that term.")
+    else:
+        st.selectbox("Number of questions", [3, 5, 10], index=1, key="quiz_limit_select")
+    limit = 3 if mode_key == "term" else int(st.session_state.get("quiz_limit_select", 5))
+
+    count = available_question_count(mode_key, scope)
+    render_section_header("Ready when you are", f"{count} questions available for this choice.")
+    if st.button("Start quiz", key="quiz_start", type="primary"):
+        if _begin_quiz(mode_key, scope, limit):
+            st.rerun()
+        else:
+            st.error("No quiz questions are available for that choice.")
+
+
+def _render_active_quiz() -> None:
+    questions = st.session_state.get("quiz_questions") or []
+    idx = int(st.session_state.get("quiz_index", 0))
+    if not questions or idx >= len(questions):
+        st.session_state["quiz_active"] = False
+        st.session_state["quiz_finished"] = True
+        st.rerun()
+        return
+
+    question = questions[idx]
+    answered = bool(st.session_state.get("quiz_answered", False))
+    chips = (
+        render_chip(str(question.get("term", "")), "lime")
+        + render_chip(str(question.get("category", "")), "paper")
+        + render_chip(f"Question {idx + 1} of {len(questions)}", "blue")
+    )
+    st.markdown(f"<div>{chips}</div>", unsafe_allow_html=True)
+
+    correct = st.session_state.get("quiz_last_correct") if answered else None
+    feedback = ("Correct." if correct else "Not quite.") if answered else ""
+    explanation = st.session_state.get("quiz_last_explanation", "") if answered else ""
+    st.markdown(
+        render_quiz_card(
+            str(question.get("question", "")),
+            feedback=feedback,
+            is_correct=correct,
+            explanation=explanation,
+        ),
+        unsafe_allow_html=True,
+    )
+
+    for opt_idx, option in enumerate(question.get("options") or []):
+        label = f"{chr(65 + opt_idx)}. {option}"
+        if st.button(
+            label,
+            key=f"quiz_option_{idx}_{opt_idx}",
+            disabled=answered,
+            use_container_width=True,
+        ):
+            is_correct, why = score_answer(question, opt_idx)
+            results = list(st.session_state.get("quiz_results") or [])
+            results.append({
+                "correct": is_correct,
+                "selected": opt_idx,
+                "answer": question.get("answer"),
+                "term_id": question.get("term_id", ""),
+                "question": question.get("question", ""),
+            })
+            st.session_state["quiz_results"] = results
+            st.session_state["quiz_selected"] = opt_idx
+            st.session_state["quiz_answered"] = True
+            st.session_state["quiz_last_correct"] = is_correct
+            st.session_state["quiz_last_explanation"] = why
+            st.rerun()
+
+    if answered:
+        if st.button("Next", key="quiz_next", type="primary"):
+            if idx + 1 < len(questions):
+                st.session_state["quiz_index"] = idx + 1
+                st.session_state["quiz_answered"] = False
+                st.session_state["quiz_selected"] = None
+                st.session_state["quiz_last_correct"] = None
+                st.session_state["quiz_last_explanation"] = ""
+                st.rerun()
+            else:
+                st.session_state["quiz_active"] = False
+                st.session_state["quiz_finished"] = True
+                st.rerun()
+
+    if st.button("Exit quiz", key="quiz_exit"):
+        st.session_state["quiz_active"] = False
+        st.session_state["quiz_finished"] = False
+        st.session_state["quiz_results"] = []
+        st.rerun()
+
+
+def _render_quiz_summary() -> None:
+    summary = quiz_summary(st.session_state.get("quiz_results") or [])
+    render_hero("Quiz complete", "See how you did, then try again whenever you like.")
+    st.markdown(
+        render_stat_card(
+            "Your score",
+            f"{summary['correct']} of {summary['total']}",
+            f"{summary['pct']}% correct",
+        ),
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        f'<div class="fl-note">{_text(summary["message"])}</div>',
+        unsafe_allow_html=True,
+    )
+
+    results = [r for r in (st.session_state.get("quiz_results") or []) if isinstance(r, dict)]
+    if results:
+        render_section_header("Question review")
+        for idx, row in enumerate(results, start=1):
+            mark = "Correct" if row.get("correct") else "Not quite"
+            tone = "lime" if row.get("correct") else "blue"
+            st.markdown(
+                "<div>"
+                + render_chip(f"{idx:02d}  {mark}", tone)
+                + f'<span style="font-weight:640;">{_text(row.get("question", ""))}</span>'
+                + "</div>",
+                unsafe_allow_html=True,
+            )
+
+    render_section_header("Keep going")
+    action_cols = st.columns(2)
+    with action_cols[0]:
+        if st.button("Retry", key="quiz_retry", type="primary"):
+            seed = int(st.session_state.get("quiz_seed") or 0) + 1
+            st.session_state["quiz_seed"] = seed
+            _begin_quiz(
+                str(st.session_state.get("quiz_mode") or "mixed"),
+                str(st.session_state.get("quiz_scope") or ""),
+                int(st.session_state.get("quiz_limit") or 5),
+            )
+            st.rerun()
+    with action_cols[1]:
+        if st.button("Back to quiz setup", key="quiz_setup_back"):
+            st.session_state["quiz_finished"] = False
+            st.session_state["quiz_results"] = []
+            st.rerun()
 
 
 def _render_term_detail(term: dict) -> None:
@@ -71,14 +279,20 @@ def _render_term_detail(term: dict) -> None:
     with quiz_cols[0]:
         st.button("Watch analogy video (coming later)", disabled=True, key="soon_video")
     with quiz_cols[1]:
-        st.button("Get PPT (coming later)", disabled=True, key="soon_ppt")
+        if st.button("Get PPT", key="term_get_ppt"):
+            st.session_state["selected_term_id"] = str(term.get("id", ""))
+            st.session_state["ppt_mode"] = "Concept"
+            st.switch_page("pages/2_PPT_Generator.py")
     with quiz_cols[2]:
-        st.button("Take quiz (coming later)", disabled=True, key="soon_quiz")
+        if st.button("Take quiz for this term", key="term_take_quiz"):
+            st.session_state["quiz_pending_term_id"] = str(term.get("id", ""))
+            st.session_state["selected_term_id"] = ""
+            st.rerun()
     st.markdown(
         render_stat_card(
             "Practice questions",
             str(len(quiz)),
-            "Short checks for this term arrive with the quiz in Phase 2.",
+            "Short checks for this term are live in Quiz mode.",
         ),
         unsafe_allow_html=True,
     )
@@ -179,7 +393,27 @@ def _render_browse() -> None:
 
 
 def main() -> None:
+    pending_term = st.session_state.get("quiz_pending_term_id", "")
+    if pending_term:
+        del st.session_state["quiz_pending_term_id"]
+        st.session_state["concepts_mode"] = "Quiz"
+        st.session_state["quiz_mode_select"] = "Per term"
+        st.session_state["quiz_term_scope"] = str(pending_term)
+        _begin_quiz("term", str(pending_term), 3)
+
     render_nav()
+    st.radio("Mode", ["Library", "Quiz"], horizontal=True, key="concepts_mode")
+    mode = st.session_state.get("concepts_mode", "Library")
+
+    if mode == "Quiz":
+        if st.session_state.get("quiz_active"):
+            _render_active_quiz()
+        elif st.session_state.get("quiz_finished"):
+            _render_quiz_summary()
+        else:
+            _render_quiz_setup()
+        render_footer()
+        return
 
     selected_id = st.session_state.get("selected_term_id", "")
     if selected_id:
