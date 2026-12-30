@@ -6,3 +6,5 @@ plotly
 reportlab
 openpyxl
 python-dotenv
+python-pptx
+requests

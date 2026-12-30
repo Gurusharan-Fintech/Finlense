@@ -19,15 +19,16 @@ The longer plan adds short analogy videos and slide decks for both doors. Those 
 - **Home with two doors**: live company search and live concept search, plus the term of the day and the current niche shelf.
 - **Company search** over the S&P 500 (`data/sp500.csv`), with an optional toggle for all US-listed tickers (`data/us_tickers.csv`). Search matches symbol and name, and Yahoo ticker formatting is handled (`BRK.B` becomes `BRK-B`).
 - **Financial concepts library** (`data/terms.json`, `pages/3_Concepts.py`): 9 categories, subcategories, Easy/Intermediate/Advanced difficulty, searchable terms with one-liners, explanations, examples, formulas, common mistakes, related terms, and 3 quiz questions per term. Quiz questions are stored as data; the interactive quiz mode is not built yet.
-- **Professional Dashboard** (`pages/4_Professional_Dashboard.py`): 1-year OHLC chart with 200-day moving average, volume chart, rule-based or Ollama summary, and Excel and PDF export.
-- **YouTube unlisted video metadata scaffold** (`data/videos.json`, `core/videos.py`, `ui/components.py`): stores YouTube video IDs, target, niche, title, script, and date, and embeds a video when an ID is present. The registry is empty in Phase 0, so video shelves show placeholders.
+- **Professional Dashboard v2** (`pages/4_Professional_Dashboard.py`): company header with price, daily change and market cap, two plain lines on what the company does, period selector (1M/6M/1Y/5Y) with area or candlestick chart, eight at-a-glance cards with plain labels and so-what lines, three things to know, valuation note, and Excel and PDF export. Gemini summaries are used when available, with a rule-based fallback.
+- **Company PPT Generator** (`pages/2_PPT_Generator.py`, `core/ppt.py`): builds an 8-slide .pptx deck for any selected company (Title, What it does, Snapshot, Price performance, Financials, Valuation, Risks, Takeaway) using the same Yahoo Finance facts as the dashboard. Works with or without an AI key.
+- **YouTube unlisted video metadata scaffold** (`data/videos.json`, `core/videos.py`, `ui/components.py`): stores YouTube video IDs, target, niche, title, script, and date, and embeds a video when an ID is present. The registry is empty, so video shelves show placeholders.
 
 ## Planned for later phases
 
 None of the following is live yet:
 
 - Short AI analogy videos in trending niches, with a video hub and niche picker (Phase 3).
-- PPT generator for companies and concepts (Phases 1 and 2).
+- Concept PPT decks (Phase 2). Company PPT decks are live.
 - Interactive quizzes: per term, per category, and mixed (Phase 2).
 - Automated 14-day niche refresh job that proposes new niches for approval (Phase 3).
 - Supabase accounts and saved progress (later).
@@ -37,8 +38,8 @@ None of the following is live yet:
 
 `BUILD_PLAN.md` in the repo root holds the full product direction, data schemas, and build rules. The phase order is:
 
-1. **Phase 0 — Foundation:** design system, navigation, Home with two doors, data loaders, README.
-2. **Phase 1 — Companies:** dashboard v2, S&P 500 and all-US search, company PPT.
+1. **Phase 0 — Foundation (done):** design system, navigation, Home with two doors, data loaders, README.
+2. **Phase 1 — Companies (done):** dashboard v2, S&P 500 and all-US search, company PPT.
 3. **Phase 2 — Concepts:** full terms dataset, term pages, quizzes, concept PPT.
 4. **Phase 3 — Analogies:** video pipeline, seed videos, video hub, niche refresh job.
 5. **Phase 4 — Polish:** home shelves, mobile layout, loading and error states, screenshots.
@@ -67,11 +68,15 @@ Set optional keys in `.env` for local runs. On Streamlit Cloud, put the same key
 app.py                         Home, navigation, two-door search
 pages/
   1_Analogies.py               Video hub placeholder (Phase 3)
-  2_PPT_Generator.py           Deck generator placeholder (Phases 1-2)
+  2_PPT_Generator.py           Company PPT generator
   3_Concepts.py                Terms browse, search, term detail
-  4_Professional_Dashboard.py  Company dashboard and exports
+  4_Professional_Dashboard.py  Company dashboard v2 and exports
 core/
   config.py                    Secrets loading
+  market.py                    Cached yfinance prices, company info, financials
+  metrics.py                   Plain-language metric labels and so-what lines
+  ai.py                        Gemini wrapper with cached summaries and deck copy
+  ppt.py                       8-slide company deck builder
   stocks.py                    S&P 500 and all-US ticker search
   terms.py                     Terms load, filter, term of the day
   niches.py                    Niches load and refresh countdown
@@ -102,8 +107,7 @@ log.md                         Change log
 
 ## Roadmap
 
-- Dashboard v2 with plain-language metrics and so-what lines (Phase 1).
-- Company and concept slide decks (Phases 1-2).
+- Concept slide decks (Phase 2). Company slide decks are live.
 - Larger terms dataset and working quizzes (Phase 2).
 - Analogy videos and the video hub (Phase 3).
 - Supabase accounts, saved quiz progress, and niche approvals.

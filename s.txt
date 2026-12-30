@@ -1,0 +1,25 @@
+- link "Skip to main content" [ref=e1]
+- region "Sidebar" [ref=e2]
+  - navigation "App pages" [ref=e4]
+    - link "Home" [ref=e18] hint="data-testid:stSidebarNavLink"
+    - link "Analogies" [ref=e19] hint="data-testid:stSidebarNavLink"
+    - link "PPT Generator" [ref=e20] hint="data-testid:stSidebarNavLink"
+    - link "Concepts" [ref=e21] hint="data-testid:stSidebarNavLink"
+    - link "Professional Dashboard" [ref=e22]
+- main ":root {\n  --fl-canvas: #F6F4ED;\n  --fl-ink: #111111;\n  --fl-paper: #FFFFFF;\n  --fl-lime: #C7FF3D;" [ref=e3] focusable [tabindex]
+  - link "Home" [ref=e95] hint="data-testid:stPageLink-NavLink"
+  - link "Analogies" [ref=e96] hint="data-testid:stPageLink-NavLink"
+  - link "PPT Generator" [ref=e97] hint="data-testid:stPageLink-NavLink"
+  - link "Concepts" [ref=e98] hint="data-testid:stPageLink-NavLink"
+  - link "Dashboard" [ref=e99]
+  - heading "PPT Generator" [level=1, ref=e102]
+    - link "Link to heading" [ref=e109]
+  - button "Company" [ref=e103]
+  - button "Concept - Coming in Phase 2" [disabled, ref=e104]
+  - heading "Pick a company" [level=2, ref=e100]
+    - link "Link to heading" [ref=e107]
+  - button "Pick a different company" [ref=e105]
+  - heading "Deck outline" [level=2, ref=e101]
+    - link "Link to heading" [ref=e108]
+  - button "Generate PPT" [ref=e106]
+  - button "Download .pptx" [ref=e110]

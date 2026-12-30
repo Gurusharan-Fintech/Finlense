@@ -2,6 +2,18 @@
 
 Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
 
+## 2026-12-30 18:28 CST (+0800) — Phase 1 Dashboard v2 and Company PPT Generator
+- Prompt: The app is back up, start the next phase.
+- Added `core/market.py` with cached yfinance price history, company info, financials, and a combined company snapshot. Handles MultiIndex columns, missing fields, and invalid tickers without crashing.
+- Added `core/metrics.py` with eight at-a-glance cards (plain label, value, so-what hint), a plain rule-based company summary, valuation note, and three things to know.
+- Added `core/ai.py` as a provider-agnostic Gemini wrapper with cached company summaries and deck copy. Gemini returned a regional block from this machine, so the app falls back cleanly to rule-based text and captions that state this.
+- Rebuilt `pages/4_Professional_Dashboard.py` as Dashboard v2: header price/change/market cap cards, two-line company description, 1M/6M/1Y/5Y period selector with area or candlestick chart, eight so-what metric cards, three things to know, valuation note, Download company PPT handoff, and working Excel and PDF exports.
+- Built `core/ppt.py` and `pages/2_PPT_Generator.py`: 8-slide company deck (Title, What it does, Snapshot, Price performance, Financials, Valuation, Risks, Takeaway) in the FinLens visual theme, with deck outline preview, generation cache, and .pptx download. Concept decks are marked as Phase 2.
+- Added `python-pptx` and `requests` to `requirements.txt`. Updated README v2 to reflect Phase 1.
+- Files: `core/market.py`, `core/metrics.py`, `core/ai.py`, `core/ppt.py`, `pages/4_Professional_Dashboard.py`, `pages/2_PPT_Generator.py`, `requirements.txt`, `README.md`, `log.md`.
+- Why: turn the company door into a plain-English analysis tool with a downloadable deck.
+- How to see it: https://finlense12345676.streamlit.app/ -> pick a company on Home -> Professional Dashboard -> Download company PPT.
+
 ## 2026-12-30 17:11 CST (+0800) — Trigger clean Streamlit Cloud redeploy
 - Prompt: Fix the issue with Streamlit and reboot it.
 - Live app was stuck on Streamlit Cloud's "taking longer than normal" BOOTING screen with the health endpoint timing out after the Phase 0 push. Code and requirements on origin/main were verified correct, so this was a Cloud build/container issue.
