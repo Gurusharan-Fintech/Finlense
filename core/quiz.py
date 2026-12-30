@@ -6,7 +6,32 @@ import hashlib
 import random
 from typing import Any
 
-from core.terms import get_term, quiz_bank
+from core import terms as _terms
+
+get_term = _terms.get_term
+
+
+def _quiz_bank(category: str | None = None, difficulty: str | None = None) -> list[dict]:
+    """Flatten quiz questions from load_terms() without depending on newer helpers."""
+    out: list[dict] = []
+    for term in _terms.load_terms():
+        if category and term.get("category") != category:
+            continue
+        if difficulty and term.get("difficulty") != difficulty:
+            continue
+        row = _clean_question_bank(term)
+        out.extend(row)
+    return out
+
+
+def _clean_question_bank(term: dict) -> list[dict]:
+    rows: list[dict] = []
+    for item in term.get("quiz") or []:
+        clean = _clean(item, term)
+        if clean is not None:
+            clean["difficulty"] = _text(term.get("difficulty"))
+            rows.append(clean)
+    return rows
 
 REQUIRED_KEYS = (
     "term_id", "term", "category", "question", "options", "answer", "explanation"
@@ -102,9 +127,9 @@ def available_question_count(mode: str, scope: str = "") -> int:
         term = get_term(scope)
         return len(_term_questions(term)) if term else 0
     if mode == "category":
-        return len(quiz_bank(category=scope))
+        return len(_quiz_bank(category=scope))
     if mode == "mixed":
-        return len(quiz_bank())
+        return len(_quiz_bank())
     return 0
 
 
@@ -125,10 +150,10 @@ def start_quiz(mode: str, scope: str = "", limit: int = 5) -> list[dict]:
         return _term_questions(term)
 
     if mode == "category":
-        rows = quiz_bank(category=scope)
+        rows = _quiz_bank(category=scope)
         seed_text = f"category|{scope}|{salt}"
     elif mode == "mixed":
-        rows = quiz_bank()
+        rows = _quiz_bank()
         seed_text = f"mixed|{salt}"
     else:
         return []

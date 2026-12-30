@@ -2,6 +2,14 @@
 
 Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
 
+## 2026-12-30 19:50 CST (+0800) — Fix live Cloud ImportError in quiz engine
+- Prompt: Resolve the ImportError on the live Streamlit Cloud app.
+- `core/quiz.py` imported `quiz_bank` by name from `core.terms`. The live Cloud environment kept raising `ImportError: cannot import name 'quiz_bank' from 'core.terms'` despite `origin/main` containing the function.
+- Replaced the named import with a local `_quiz_bank()` helper built from the long-standing `core.terms.load_terms()` API. `core/terms.py:quiz_bank()` remains available for direct callers.
+- Files: `core/quiz.py`, `log.md`.
+- Why: remove the cross-module symbol dependency that broke the deployed app.
+- How to see it: https://finlense12345676.streamlit.app/ -> Concepts -> Quiz.
+
 ## 2026-12-30 19:46 CST (+0800) — Trigger clean Streamlit Cloud rebuild after Phase 2
 - Prompt: Fix the ImportError on the live Streamlit Cloud app.
 - Live app showed `ImportError: cannot import name 'quiz_bank' from 'core.terms'` even though `origin/main` had both `core/quiz.py` and `core/terms.py` with `quiz_bank`. This was a stale Cloud container holding an older `core/terms.py`.
