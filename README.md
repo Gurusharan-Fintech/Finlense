@@ -27,22 +27,19 @@ Each door also has short analogy videos in trending niches, so you can watch a c
 - **Video pipeline** (`core/video_script.py`, `core/video_render.py`, `scripts/generate_videos.py`): builds fact-grounded short-form scripts from Yahoo Finance or the terms library, generates neural voiceover with edge-tts, and renders 9:16 motion-graphics MP4s with Pillow and ffmpeg. Gemini is used for script copy when available, with a deterministic fallback.
 - **Niche refresh workflow** (`scripts/refresh_niches.py`, `data/niche_proposals.json`): on a 14-day cycle, proposes 2-3 new short-video niches for approval. Nothing goes live until `--approve` is run. YouTube unlisted video IDs can be added to `data/videos.json` later; local MP4s play immediately.
 
-## Planned for later phases
-
-None of the following is live yet:
-
-- Supabase accounts and saved progress (later).
-- Indian stocks (later).
-
 ## Build plan
 
-`BUILD_PLAN.md` in the repo root holds the full product direction, data schemas, and build rules. The phase order is:
+`BUILD_PLAN.md` holds the product direction. Version 3 (1 January 2027) reorganises the app around two doorways, Companies and Concepts, each with Scroll, Read and Deck. It also lists known bugs in the current version.
 
-1. **Phase 0 — Foundation (done):** design system, navigation, Home with two doors, data loaders, README.
-2. **Phase 1 — Companies (done):** dashboard v2, S&P 500 and all-US search, company PPT.
-3. **Phase 2 — Concepts (done):** 210-term dataset, term pages, interactive quizzes, concept PPT.
-4. **Phase 3 — Analogies (done):** video pipeline, 12 seed videos, video hub, niche refresh approval workflow.
-5. **Phase 4 — Polish:** home shelves, mobile layout, loading and error states, screenshots.
+Open `design/prototype/index.html` in a browser to click through the proposed design.
+
+Version 2 is built (foundation, companies, concepts, analogies). The version 3 phases have not started:
+
+0. **Repair and decide:** fix the known bugs, choose the platform and AI provider.
+1. **Prove the flagship:** 20 acted-out clips in a real feed, tested with 10 students.
+2. **Open both doors:** new home, door pages, target pages and decks.
+3. **Widen the feed:** more niches, a weekly meme routine, quizzes and sharing.
+4. **Launch:** licensing, accessibility and speed checks.
 
 ## Run locally
 
@@ -113,12 +110,6 @@ log.md                         Change log
 - **Stock lists (monthly):** run `python scripts/refresh_sp500.py` and `python scripts/refresh_us_tickers.py` to rebuild `data/sp500.csv` and `data/us_tickers.csv`.
 - **Niches (every 14 days):** run `python scripts/refresh_niches.py` to write 2-3 proposals to `data/niche_proposals.json`. Nothing goes live until you run `python scripts/refresh_niches.py --approve`, which updates `data/niches.json` and its `updated_at` date.
 - **Videos:** run `python scripts/generate_videos.py` to render MP4s into `static/videos/` and register them in `data/videos.json`. Upload to YouTube as unlisted and add the `youtube_id` when you want embeds instead of local playback. Streamlit Cloud does not render video on demand.
-
-## Roadmap
-
-- Completed: 210-term library, interactive quizzes, company and concept decks, 12 analogy videos and the video hub (Phases 0-3).
-- Supabase accounts, saved quiz progress, and niche approvals.
-- Indian stocks, with a ticker mapping layer kept ready.
 
 ## Disclaimer
 

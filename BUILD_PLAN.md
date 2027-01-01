@@ -1,327 +1,397 @@
-# FinLens AI — Build Plan v2
+# FinLens AI: Build Plan v3
 
-Date: 2026-12-30
+Date: 2027-01-01. Replaces v2 (2026-12-30), which stays in git history.
 Repo: https://github.com/Gurusharan-Fintech/Finlense
 Live: https://finlense12345676.streamlit.app/
+Design prototype: [design/prototype/index.html](design/prototype/index.html)
 
-## 1. The new objective
+## 1. The product
 
-FinLens AI is a Gen Z financial literacy app with two doors.
+FinLens helps young people understand companies and finance concepts by scrolling, reading or flicking through a pitch deck.
 
-1. Companies. Understand any US-listed company in plain English.
-2. Concepts. Understand any financial term or topic in plain English.
+Tagline: "Translates Wall Street into a walk down your street."
 
-For both doors the app explains things in formats people already watch. A short AI-generated video in a trending niche, a clean slide deck, and a plain-English page. Concepts also get a quiz to practise.
+There are two doorways. Each one offers the same three ways in.
 
-Tagline stays: "Translates Wall Street into a walk down your street."
-
-What changed from v1:
-- Storytelling and Analogies merge into one video-first page called Analogies. They are the same idea.
-- Concepts become a full track next to companies: terms library, term pages, quizzes, videos, PPTs.
-- Professional Dashboard stays companies-only and is rebuilt around understanding, not raw numbers.
-- Stock universe goes from 17 hardcoded tickers to the S&P 500 and then all US stocks.
-- PPT Generator covers companies and concepts.
-- The whole UI is rebuilt. No emoji headers, no purple gradients, no oversized buttons.
-
-## 2. What we need to incorporate
-
-| Area | Feature | What it does |
+| | Doorway 1: Companies | Doorway 2: Concepts |
 | --- | --- | --- |
-| Global | Design system | One visual language across every page |
-| Global | Home with two doors | Search a company or a concept |
-| Global | Navigation and search | Move between tracks without losing context |
-| Companies | Stock search | S&P 500, then all US stocks |
-| Companies | Dashboard v2 | Plain-English company analysis |
-| Companies | Analogy video | 30-45s video in a trending niche |
-| Companies | PPT | Investor-style deck |
-| Concepts | Terms library | Categories, subcategories, difficulty, search |
-| Concepts | Term page | Plain meaning, example, formula, common mistake |
-| Concepts | Quiz | Practice per term, per category, mixed |
-| Concepts | Analogy video | 30-45s video in a trending niche |
-| Concepts | PPT | Teaching deck |
-| Analogies | Video hub | Pick target and niche, watch |
-| Analogies | Niche refresh | New niches every 14 days from TikTok and Instagram trends |
-| Ops | log.md | Change log after every prompt |
-| Ops | README v2 | New story, setup, architecture |
-| Ops | Secrets | LLM, TTS, stock footage keys |
+| The question it answers | How does this business make money, and what could go wrong? | What does this term mean, and when would I use it? |
+| You arrive with | A name you know: Amazon, Tesla | A word you heard: beta, EBITDA |
+| **Scroll** | Meme videos about companies, in your niche | Meme videos about concepts, in your niche |
+| **Read** | Plain-English company page | Plain-English concept page, then a quiz |
+| **Deck** | Pitch deck for the company | Pitch deck for the idea |
+| Launch size | S&P 500 | The 210 terms already written |
+| Door colour | Lime | Blue |
 
-## 3. Page by page
+Scroll is the flagship. It is not a third doorway or a separate tool. It sits inside both doors, and the feed can also mix them.
 
-### 3.1 Home
+## 2. Critique of v2
 
-Objective: route a visitor to a company or a concept in five seconds, and show what is new.
+v2 was good at listing pages and files. It got a working site up fast. It was weak on the one thing that makes FinLens different: a feed people want to keep scrolling. These findings come from reading the main source files, opening the live app, measuring all 12 rendered videos and viewing frames from several of them.
 
-Contents:
-- Hero: headline, tagline, two search boxes. "Search a company" and "Search a concept".
-- This fortnight shelf: the current niche and 2-3 newest videos.
-- Term of the day.
-- Three-step "How FinLens works" strip.
+### 2.1 Plot holes in the plan
 
-How to build:
-- `app.py` becomes the Home page. `st.navigation` handles routing.
-- Search uses cached ticker and term indexes. Filters on symbol, name, term.
-- Custom HTML/CSS components for hero and cards, styled from `ui/theme.py`.
+| # | Plot hole | Evidence | Fix in v3 |
+| --- | --- | --- | --- |
+| 1 | **There is no doomscroll.** v2 never mentions a feed. | Analogies is a form: pick a niche, pick a target, then watch one video. | Section 5: a full-screen feed is the first thing built. |
+| 2 | **The videos are not memes.** | All 12 are a text card over moving shapes. No characters, footage, music or joke. | Section 6: the analogy must be acted out on screen. |
+| 3 | **A new niche cannot look like anything.** Each one needs new Python drawing code. | 8 niches are active, 4 have artwork. The other 4, and all 3 proposals, crash for companies and get a blank background for concepts. | Section 6.2: niches are asset packs, not code. |
+| 4 | **"Trending" is not connected to any trend.** | `refresh_niches.py` rotates a fixed list of formats typed into the file. Nothing schedules it. Its "why trending" text has no source. | Section 6.4: a weekly trend board with a link and date for every entry. |
+| 5 | **"Any niche" does not multiply.** | 710 targets x 8 niches = 5,680 videos. At $0.05 to $0.40 a second for 30 seconds, full AI video costs about $8,500 to $68,000 for one take each. | Section 6.2: make footage once per niche and reuse it. |
+| 6 | **Doorways are organised by tool.** | The menu is Analogies, PPT Generator, Concepts, Dashboard. "Companies" is not on it. | Section 4: the menu is Companies and Concepts. |
+| 7 | **The doors do not lead to the videos.** | The concept page has a disabled "coming later" video button, even for the 6 terms with a video. The company dashboard has no video link. | Every target page has Watch, Read and Deck. |
+| 8 | **Pokemon and Doraemon belong to someone.** v2 has no rights rule. | Disney and Universal sued Midjourney over AI output. Nintendo said it would take "necessary action" after AI spoofs. | Section 7.1. |
+| 9 | **The platform fights the product.** | Streamlit puts free apps to sleep after 12 hours without traffic. The live app was asleep when reviewed. It also reruns the page on each tap, and pages cannot be shared by link. | Section 8. |
+| 10 | **The AI is not in the app.** | All 12 scripts are marked `source: rule`. Gemini was unreachable from the build machine. | Section 8.3: test providers from where the job will run. |
+| 11 | **Videos go stale.** | Market cap, P/E and daily price move are baked into the picture. | Section 6.3: no daily numbers in a video. |
+| 12 | **No definition of success.** | Phase 3 was "done" at 12 videos. Nobody had to watch one. | Section 9: each phase ends with a test on real students. |
+| 13 | **No safety rules for a young audience.** | Only a footer disclaimer. | Section 7.2. |
+| 14 | **Decks are fact sheets, not pitches.** | Eight slides of figures with no story, rivals or opposing case. Phone users get a file they may not be able to open. | Section 5.3. |
 
-### 3.2 Analogies (video hub)
+### 2.2 Bugs found on the way
 
-Objective: explain any company or concept through a short AI video in a trending niche.
+| Bug | Where | Effect |
+| --- | --- | --- |
+| Captions run ahead of the voice | `core/video_render.py`, the audio rebuild and the per-segment padding | In all 12 videos the picture ends about 1.8 seconds before the sound. |
+| Batch run wipes the registry | `scripts/generate_videos.py` rewrites `data/videos.json` from scratch | `--limit 2` leaves 2 videos registered. Any YouTube ids are erased. |
+| Debt is shown 100 times too high | `core/ppt.py` and `core/concept_ppt.py`, "Debt to equity" row | Yahoo sends a percentage. The dashboard divides by 100. The deck does not, so one slide shows both values. |
+| Quarter labelled as a year | "Revenue growth" in `core/metrics.py` and `core/video_script.py` | Yahoo's figure is the latest quarter against the same quarter a year before. The app says "last year". |
+| DCF formula is wrong on screen | `_CONCEPT_SLOTS` in `core/video_script.py` | "Future cash divided by one plus WACC" drops the power of the year. It is only right for year one. |
+| Titles give the wrong length | `build_script` | "Apple in 24 seconds" runs for 30. |
+| Name is mangled | `_company_facts` | The Amazon video says "Amazoncom". |
+| Students see admin notes | `pages/1_Analogies.py` | The public page tells visitors to run a Python script to approve niches. |
+| Fonts only exist on Windows | `core/video_render.py` | Videos made on a Linux job would fall back to a basic font. |
+| One file exists twice | `core/ppt.py`, `core/concept_ppt.py` | 882 near-identical lines. Every deck fix must be made twice. |
+| No tests | Whole repo | None of the above was caught. |
 
-Contents:
-- Target picker: Company or Concept.
-- Niche picker: current niches from `data/niches.json` (Roblox brainrot, car edits, perfume ads, niche meme formats, and so on). Niches are proposed by the 14-day job and go live after your approval.
-- Video player in a vertical 9:16 frame.
-- "How the analogy maps" breakdown under the video. Each part of the analogy and what it stands for.
-- Refresh badge: "Niches updated X days ago, next refresh in Y days".
-- New-this-fortnight shelf.
+### 2.3 What to keep
 
-How to build:
-- Videos are pre-generated MP4s uploaded to YouTube as unlisted and embedded in the app. See section 5.
-- Video key: `{target_type}:{target_id}:{niche_id}:{version}`.
-- Metadata in `data/videos.json` holds the YouTube video id, title, niche, target, script and created date. The page reads it and does no live rendering.
-- `pages/1_Analogies.py` replaces `1_Storytelling.py` and `3_Analogies.py`.
+- `data/terms.json`: 210 terms and 630 quiz questions, with no broken links between terms.
+- The stock list, ticker search and plain-label metrics.
+- Facts first, script second. The AI may only use numbers it is given.
+- Your approval before any niche goes live.
+- Batch video production, never on demand.
 
-### 3.3 Concepts
+## 3. Who it is for
 
-Objective: make every complex financial term understandable and testable.
+Primary: students aged 16 to 24, on a phone, with no finance background.
 
-Contents:
-- Category grid: Investment Banking, Quant, Accounting, Corporate Finance, Markets and Trading, Economics, Personal Finance, Fintech.
-- Subcategory filters inside each. Example, IB: M&A, ECM, DCM, valuation.
-- Difficulty filter: Easy, Intermediate, Advanced.
-- Search across term and one-liner.
-- Term page: one-liner, plain explanation, real example with numbers, formula if any, common mistake, related terms, buttons for Watch analogy, Get PPT, Take quiz.
-- Quiz mode: per term (3 questions), per category (5 random terms), mixed (10 questions). Instant feedback with explanation, score, retry.
+Three moments to design for:
+1. **Bored.** Opens the feed, picks Cars, scrolls for five minutes.
+2. **Curious.** Hears "Tesla's P/E is crazy" and wants it explained now.
+3. **Pressed.** Has a class or interview tomorrow and needs a deck tonight.
 
-How to build:
-- `data/terms.json` schema: id, term, category, subcategory, difficulty, one_liner, explanation, example, formula, common_mistake, related, quiz, sources.
-- `core/terms.py` loads and filters.
-- `pages/3_Concepts.py` handles browse and term page. Quiz state in `st.session_state`.
-- Launch target: 200-300 terms across 6-8 categories. Expand after launch.
+Not for now: trading, portfolios, price alerts, Indian stocks, user uploads, comments.
 
-### 3.4 Professional Dashboard
+## 4. Structure
 
-Objective: understand a company in 60 seconds without opening a 10-K.
+Four places in the menu: **Home, Companies, Concepts, Saved.**
 
-Contents:
-- Header: company name, ticker, sector, price, daily change, market cap.
-- "What this company does" in two plain lines.
-- Price chart with 1M / 6M / 1Y / 5Y tabs. Clean area chart by default, candlestick optional.
-- "At a glance" cards. Every number has a plain label and a so-what line:
-  - P/E: "You pay $28 for every $1 of yearly profit."
-  - Revenue growth: "Sales grew 8% last year."
-  - Profit margin: "Keeps 25 cents of every $1 of sales."
-  - Debt: "Owes 1.2x its yearly profit."
-  - Dividend: "Pays 0.5% a year."
-  - 52-week position: "Sits 12% below its 1-year high."
-- Valuation card: cheap or expensive against its own history and sector.
-- "Three things to know": short summary. LLM if a key is available, rule-based fallback.
-- Buttons: Watch the analogy video, Download the deck.
+| Address | Screen |
+| --- | --- |
+| `/` | The two doors |
+| `/companies`, `/concepts` | Search and browse one door |
+| `/company/amzn`, `/concept/beta` | One target, with Watch, Read, Deck |
+| `/scroll?door=companies&niche=cars` | The feed |
+| `/saved` | Clips saved on this device |
 
-How to build:
-- `core/market.py`: yfinance fetch with `st.cache_data(ttl=900)`. Handles missing fields.
-- Metrics dictionary maps raw fields to plain labels and explanations.
-- Plotly charts styled from theme tokens.
-- `pages/4_Professional_Dashboard.py` rewritten.
-- US convention: green up, red down.
+Every screen has its own address. A shared link is how the app spreads, so a shared clip must open on that clip.
 
-### 3.5 PPT Generator
+What happens to the old pages:
 
-Objective: give a downloadable deck for a company or a concept.
+| v2 page | v3 |
+| --- | --- |
+| Analogies | The feed, plus the Watch tab |
+| PPT Generator | The Deck tab |
+| Professional Dashboard | The company Read tab |
+| Concepts | The Concepts door and its Read tab |
+| Quiz | Cards in the feed, and the end of each concept page |
+| Niche proposals | Moves to the private studio |
 
-Contents:
-- Mode toggle: Company or Concept.
-- Pick target.
-- Deck outline preview before download.
-- Download .pptx.
+## 5. Screens
 
-Company deck (8 slides): Title, What it does, Snapshot, Price performance, Financials, Valuation, Risks, Takeaway.
-Concept deck (6 slides): Title, Definition, How it works, Worked example, Formula and pitfalls, Quick check.
+### 5.1 Home
 
-How to build:
-- `core/ppt.py` with python-pptx. One theme file for colours, fonts, layout.
-- Charts rendered as PNG and placed on slides.
-- AI writes slide bullets from the same facts the dashboard uses.
-- `pages/2_PPT_Generator.py` rewritten.
+Two doors fill the screen, stacked on a phone and side by side on a laptop. Each has one line of text and two buttons: **Scroll videos** and **Find a company** (or **Find a concept**). There is nothing else on the page.
 
-## 4. Data and content
+### 5.2 The feed
 
-### 4.1 Stock universe
+- One video fills the screen. Swipe for the next. Each swipe lands on exactly one clip.
+- Top left: Companies and Concepts filters. Neither selected means both.
+- Top right: niche picker, with a picture for each niche.
+- Under the clip: **Read it**, **See deck**, **Save**, **Share**.
+- A quiz card follows every fifth clip, about something the viewer just watched.
+- Sound starts off because phones block autoplay with sound. Captions are always on. One tap turns sound on for the session.
+- The next clip loads early. Only the clip on screen plays.
+- Order: chosen niche first, then unseen clips, alternating doors when both are on. No recommendation engine until there are enough clips to need one.
+- When clips run out, say so and offer another niche. Never repeat silently.
 
-- `data/sp500.csv`: symbol, name, sector, sub-industry, HQ, date added. Built by `scripts/refresh_sp500.py` from Wikipedia. Refresh monthly.
-- `data/us_tickers.csv`: all US-listed symbols from NASDAQ Trader lists (nasdaqlisted.txt, otherlisted.txt). ETFs and test issues filtered out. Refresh monthly.
-- Ticker mapping: BRK.B becomes BRK-B for Yahoo.
-- Search: S&P 500 default, "All US stocks" toggle. Text filter on symbol and name.
-- Indian stocks: later. Keep the mapping layer ready.
+**Niche choices at launch:** Cars, Perfume, Pocket monsters (original characters) and Memes. A viewer can also type any niche they want. That counts as a vote and decides which pack is made next. It does not promise an instant video.
 
-### 4.2 Market data
+### 5.3 Target page
 
-- yfinance for quotes, history, info, financials. Free and unofficial.
-- Cache 15 minutes for quotes, 24 hours for company profile and financials.
-- Friendly error states for missing or delisted tickers.
-- If yfinance becomes unreliable, swap in a paid API (FMP, Finnhub, Polygon) behind the same `core/market.py` interface.
+**Watch.** The clip, what it means in two sentences, and a link to more in that niche.
 
-### 4.3 Terms dataset
+**Read.** About 200 words, at a reading level a 14-year-old can follow.
+- Company: what it does, how it earns, is it growing, what does it cost, what could go wrong. Then the price chart and eight key figures, each with a plain sentence and a date.
+- Concept: in plain English, an example with numbers, the formula, the common mistake, then a three-question quiz.
 
-- Categories: Investment Banking, Quant, Accounting, Corporate Finance, Markets and Trading, Economics, Personal Finance, Fintech.
-- Subcategories inside each. Difficulty: Easy, Intermediate, Advanced.
-- 200-300 terms at launch, 3-5 quiz questions each.
-- Sources noted per term where useful (Investopedia, CFI, textbooks).
-- Plain English first, jargon second.
+**Deck.** Swipe the slides on the page. Download as PowerPoint or PDF.
 
-### 4.4 Niches dataset
+| Slide | Company pitch | Concept pitch |
+| --- | --- | --- |
+| 1 | The company in one line | The idea in one line |
+| 2 | The problem it solves | The problem it solves |
+| 3 | What it sells | How it works |
+| 4 | How it earns | Picture of the analogy |
+| 5 | Who it competes with | Worked example |
+| 6 | The numbers, over four years | The formula, in words |
+| 7 | What the price expects | Where professionals use it |
+| 8 | The hopeful view | Where it helps |
+| 9 | The worried view | Where it fails |
+| 10 | Three things to watch | Quick check |
 
-- `data/niches.json`: id, name, description, why it is trending, visual style, hook patterns, caption rules, music cue, added_at, active.
-- Refresh every 14 days. See section 5.3.
+Company decks always give the hopeful and worried views equal space and never end with a recommendation.
 
-## 5. The analogy video engine
+### 5.4 Design rules
 
-### 5.1 Pipeline
+The prototype is the reference. Open it on a phone-sized window first.
 
-1. Script. LLM writes a 30-45s script in JSON: hook (first 2 seconds), 4-6 beats, punchline, CTA. Each beat has caption text (max 12 words), visual cue, on-screen text. Prompt takes target facts, niche, and format rules.
-2. Voice. TTS per beat. Start with Edge-TTS (free), upgrade to ElevenLabs if needed. Measure beat durations.
-3. Visuals. Per-niche template: stock clips (Pexels/Pixabay), AI images with slow zoom, meme template with caption. Vertical 1080x1920.
-4. Assembly. FFmpeg or MoviePy. Burn captions, sync beats to audio, add music bed. Output MP4 H.264, target under 10MB.
-5. Publish. Upload the MP4 to YouTube as unlisted, save the YouTube video id and metadata to `data/videos.json`. The page embeds it.
+1. **Each door owns a colour.** Lime is always Companies. Blue is always Concepts. Neither is used for decoration.
+2. **A hard shadow means "tap me".** Cards, notes and figures do not get one. In v2 almost everything had one, so nothing looked tappable.
+3. **Three surfaces.** Near-black behind video, white for reading, door colour for headers. The cream background goes.
+4. **Colour and character come from the niche art,** not from the interface around it.
+5. **One typeface:** Public Sans, bundled with the site. Body text is at least 16px.
+6. **One main decision per screen.** On a laptop, the meaning sits beside the video.
+7. Buttons are at least 44px tall. Everything works by keyboard. With reduced motion on, a clip shows its finished frame.
+8. No admin text, phase names or "coming soon" on public pages.
 
-### 5.2 Runtime constraint
+## 6. The video engine
 
-Streamlit Cloud cannot render video on demand reliably (CPU, timeouts, ffmpeg). Generate in batch with `scripts/generate_videos.py` on the local machine or CI, upload to YouTube as unlisted, then update `data/videos.json`. On-demand generation comes later behind a job queue.
+### 6.1 What makes a clip good
 
-### 5.3 Niche refresh every 14 days
+A clip passes only if all five are true.
+1. **The analogy does the explaining.** Mute it, hide the captions, and the picture still shows the idea. Two cars on one road, one bouncing 1.3 times as high, is beta.
+2. **The first two seconds are a reason to stay,** not a title.
+3. **One idea.** Not five metrics.
+4. **It is true.** Sizes and movement match the numbers.
+5. **A student laughs or sends it to someone.**
 
-- `data/niches.json` stores `updated_at` and `cadence_days: 14`.
-- A scheduled job every 14 days researches what is trending on TikTok and Instagram (trend reports, web search, manual list as fallback).
-- It proposes 2-3 new niches with hook patterns and visual templates. You approve.
-- After approval, batch-regenerate the featured shelf and update `updated_at`.
-- The Analogies page shows the current niche set and a countdown to the next refresh.
+Length: 15 to 30 seconds.
 
-### 5.4 Cost and control
+### 6.2 Niche packs
 
-- Template motion graphics + TTS + stock/AI images: low cost per video, predictable, easy to keep on-brand.
-- Full AI video generation (Veo, Kling, Runway): better looking, higher cost, slower. Optional upgrade for hero videos.
-- Recommendation: start template-based, then add AI video for top videos.
+This is what makes "any niche" affordable. A video has two halves that are made separately.
 
-## 6. Design direction (locked 2026-12-30)
+- **Lesson** (one per target): the idea, the numbers and the relationship to show, such as "bigger swing", "small part of a whole", "layers add up" or "pay a lot for a little".
+- **Niche pack** (one per niche): about 25 short clips of original footage, 8 reaction shots, 3 music beds, a voice, a caption style, and one scene for each relationship.
 
-Apple-like clarity with a playful neo-brutalist layer.
+The renderer matches the lesson's relationship to the pack's scene and adds numbers, voice and captions. About 10 relationships should cover the library. That figure is an estimate to test in Phase 1.
 
-- Apple base: calm layout, big confident type, generous whitespace, strong hierarchy, smooth transitions, one idea per screen, real content (video posters, charts) instead of decoration.
-- Neo-brutalist layer: thick ink borders (2-3px), hard offset shadows with no blur, chunky rounded cards, sticker-like chips and labels, bold accent blocks, visible grid.
-- Palette: off-white canvas, ink black, one or two bright accents (lime and electric blue). No purple gradients.
-- Type: large tight display headings, clean sans body, mono for numbers and tickers.
-- No emoji headers, no 500px buttons, no centered walls of text.
-- Every number gets a plain label and a so-what line.
-- Mobile-first for video pages, desktop-first for dashboard.
-- `ui/theme.py` holds colour, type, spacing, border and shadow tokens. `ui/components.py` holds hero, stat card, video card, term card, quiz card.
+| | Full AI video for everything | Niche packs |
+| --- | --- | --- |
+| Footage to generate | 5,680 videos x 30 s | 8 packs x 150 s |
+| One take at $0.05 to $0.40 a second | about $8,500 to $68,000 | about $60 to $480 |
+| Adding a niche | 710 new videos | One pack |
 
-## 7. Proposed repo structure
+Expect several takes for each usable clip, so budget three times the pack figure. Prices are list prices found in December 2026. Check them before buying.
+
+### 6.3 Production steps
+
+1. **Facts.** Load the target's facts with a source and date.
+2. **Script.** The AI writes three hooks and one script from those facts.
+3. **Checks.** Code rejects any number that is not in the facts, any buy or sell wording, and any caption over 8 words.
+4. **Review.** You approve, edit or reject in the studio.
+5. **Render.** FFmpeg joins scene, voice and captions. Word timings come from the voice, so captions cannot drift.
+6. **Publish.** Upload the file, then add its entry to the registry. Never rewrite the registry.
+
+Rules:
+- No market cap, share price, P/E or daily move in a concept or evergreen clip. If a company clip needs such a figure, it carries an "as of" date and expires after 90 days.
+- The registry keeps the script, sources, pack version, reviewer and expiry date.
+
+**Voice:** the current `edge-tts` package uses Microsoft Edge's read-aloud service without a commercial agreement. It is fine for a prototype. Choose a licensed voice before public launch.
+
+### 6.4 The Memes niche
+
+This is the "latest memes" feed. It moves weekly, not every 14 days.
+
+1. **Collect.** Once a week, spend 20 minutes on TikTok Creative Center, Instagram Reels trends and Know Your Meme. Log five formats with link, date and why they work. Start by hand: these sources do not offer a dependable free feed.
+2. **Choose.** Pick two whose joke already contains a finance relationship.
+3. **Remake.** Use the format with original pictures and words. Never repost the clip, its sound or a person's face.
+4. **Retire.** Meme clips leave the feed after 30 days. If the lesson is good, remake it in a lasting niche.
+
+Automate collection only when the manual routine has run for four weeks and proved useful.
+
+## 7. Rules we do not break
+
+### 7.1 Rights
+
+| Want | Do | Do not |
+| --- | --- | --- |
+| Pokemon, Doraemon | Original pocket monsters, or an original robot helper with gadgets | Their names, characters, look, logos or music |
+| Cars, perfume | Original, unbranded designs | Real badges, bottles or advert footage |
+| Viral clips | Remake the format. Link to the original | Download and repost |
+| Trending sounds | Music licensed for this app | Platform sounds outside that platform |
+| Companies | Name them in text, as the subject | Suggest they endorse FinLens |
+
+If a fan-favourite niche matters enough, ask for a licence. This table is a working rule, not legal advice.
+
+### 7.2 Young users
+
+- No accounts, names, emails or ads at launch. Saved clips and quiz results stay on the device.
+- Never say buy, sell, hold or "good investment". Never show a price target.
+- Every company clip and page includes something that could go wrong.
+- Label AI-made video as AI-made.
+- After 20 clips, show a stopping point with what was learned.
+- Each clip has a "this looks wrong" link.
+
+### 7.3 Data
+
+- **Company accounts:** SEC EDGAR. Official filings, at most 10 requests a second, and each request must identify the app with a contact address.
+- **Prices:** daily close from `yfinance` while this is a student project. Yahoo's data is described as personal use only, so replace it before ads, fees or wide release.
+- Every figure shows its period and date.
+
+## 8. Technology
+
+### 8.1 The decision
+
+**FinLens publishes content. It does not compute it live.** Terms, videos, decks and daily company figures can all be made ahead of time. So the public app can be a plain website with no server.
+
+| | Streamlit for the public app | Static website |
+| --- | --- | --- |
+| Full-screen swipe feed | Needs a custom component in a frame | Native browser feature |
+| First visit after a quiet night | Asleep, needs a button press | Opens normally |
+| Links to one clip | Extra work | Built in |
+| Reuse of current Python | All | All of `core/` except page code, run as batch jobs |
+| Cost at launch | Free | Free on Cloudflare Pages, within its limits |
+
+v3 recommends the static website and keeps Streamlit as your private studio for reviewing scripts and approving niches. This changes v2's locked decision 1, so it needs your yes. If you prefer to keep Streamlit for everything, sections 1 to 7 still hold, and the feed becomes a custom component inside it.
+
+### 8.2 How it fits together
 
 ```
-app.py                  Home
-pages/
-  1_Analogies.py
-  2_PPT_Generator.py
-  3_Concepts.py
-  4_Professional_Dashboard.py
-core/
-  market.py             yfinance fetch and cache
-  stocks.py             ticker search
-  terms.py              terms load, filter, quiz
-  niches.py             niches load
-  videos.py             video registry
-  ai.py                 LLM wrapper (Gemini, OpenAI, Groq)
-  scripts.py            analogy script prompts
-  ppt.py                deck builder
-  summary.py            plain-English company summary
-ui/
-  theme.py
-  components.py
-data/
-  sp500.csv
-  us_tickers.csv
-  terms.json
-  niches.json
-  videos.json
-static/
-  videos/
-scripts/
-  refresh_sp500.py
-  refresh_us_tickers.py
-  generate_videos.py
-  refresh_niches.py
-log.md
-README.md
-requirements.txt
-.streamlit/
-  config.toml
-  secrets.toml.example
+Batch jobs (Python, reusing core/)          Public site (HTML, CSS, JS)
+  facts      -> data/companies/*.json   ->   Read tab
+  decks      -> .pptx and .pdf          ->   Deck tab
+  videos     -> MP4 in object storage   ->   Feed and Watch tab
+  registry   -> data/videos.json        ->   Feed order
+Studio (Streamlit, private): review scripts, approve niches, see reports
 ```
 
-## 8. Build phases
+- **Site:** plain HTML, CSS and JavaScript, grown from the prototype. Add a framework only when the plain version hurts.
+- **Video storage:** Cloudflare R2. 10 GB is free and there is no charge for downloads, which is where a video app would otherwise pay. YouTube embeds are dropped: they bring their own controls, branding and suggestions into the feed.
+- **Scheduling:** GitHub Actions. Daily for figures. Decks rebuild when a new filing arrives.
+- **Git:** videos stop being committed. The 12 current files move to storage.
 
-Phase 0 — Foundation
-- New design system and navigation. Home with two doors.
-- Data loaders: S&P 500 and all US tickers, terms schema, niches schema.
-- log.md and README v2 skeleton.
-- Done when: the app looks new, search works, the old dashboard is still reachable.
+### 8.3 AI provider
 
-Phase 1 — Companies
-- Dashboard v2 with plain labels and so-what lines.
-- S&P 500 and all US search.
-- Company PPT.
-- Done when: pick any US stock, understand it, download a deck.
+Keep the wrapper in `core/ai.py`. Before Phase 1, run one real script request from the place the job will run. Gemini could not be reached from the development machine, and failures were silent. Choose a provider that is officially available there. A failed AI call must stop the job with a message. It must not publish fallback text as if nothing happened.
 
-Phase 2 — Concepts
-- Terms dataset v1 (200-300 terms).
-- Concepts browse, term page, quiz.
-- Concept PPT.
-- Done when: browse, learn, and test any term.
+### 8.4 File changes
 
-Phase 3 — Analogies
-- Script, TTS, visual templates, render pipeline.
-- 10-20 seed videos across 3-4 niches.
-- Analogies page with niche picker and refresh badge.
-- Niche refresh job every 14 days.
-- Done when: watch a company or concept explained through a trending niche.
+```
+site/                   public website, grown from design/prototype/
+studio/app.py           Streamlit review tool, from the old pages
+core/                   kept; ppt.py and concept_ppt.py merged
+  facts.py              facts with source and date
+  scenes.py             relationship to scene matching
+packs/<niche>/pack.json clip list, voice, caption style, credits
+scripts/                build_companies, build_decks, build_videos
+tests/                  one check per rule in section 6.3, one per bug in 2.2
+```
 
-Phase 4 — Polish
-- Home shelves, trending, mobile layout, loading and error states, README screenshots.
-- Done when: the demo is shippable.
+Delete once replaced: `pages/`, `ui/`, `data/terms_core.json`, `data/terms_ib_pe_quant.json` and `data/terms_other.json`. The last three are only source pieces of `terms.json`, and no code reads them. Keep `ui/` if the studio still uses it: all the old pages load their styling and menu from it.
 
-Every phase ends with: AppTest all pages, commit, push to main, append to log.md.
+## 9. Phases
 
-## 9. Working rules from now on
+Each phase ends with a test on people, not a file count. The targets are starting guesses. Adjust them after the first test.
 
-- Every code change: commit, push to main, update log.md in the same push.
-- log.md entry format: date, prompt in one line, what changed, files touched, why, how to see it.
-- Test all pages before pushing. Never leave main broken.
-- README updated when a feature lands.
-- Memory updated when the direction changes.
+**Phase 0: Repair and decide**
+- Fix the bugs in 2.2 that affect the live app: debt figure, growth label, admin text, disabled video buttons, registry wipe.
+- Decide section 8.1. Run the provider test in 8.3.
+- *Done when:* the fixes are live with tests, and both decisions are written in section 11.
 
-## 10. README v2 outline
+**Phase 1: Prove the flagship**
+- Build the Cars and Pocket monsters packs.
+- Make 20 clips: 10 companies, 10 concepts.
+- Put them in the real feed on a phone.
+- Show it to 10 students who have not seen FinLens.
+- *Done when:* at least 6 of 10 watch five clips without being asked, and at least 6 of 10 can explain one idea correctly afterwards.
+- *If not:* fix the clips and test again. Do not start Phase 2.
 
-- Title, tagline, one-paragraph pitch with two doors.
-- What you can do: Companies (dashboard, video, deck), Concepts (library, quiz, video, deck), Analogies (video hub, fortnightly niches).
-- Screenshots and GIFs.
-- How it works: architecture and repo map.
-- Run locally: pip install, streamlit run, secrets.
-- Content refresh: stock lists monthly, niches every 14 days, videos in batch.
-- Roadmap: Indian stocks, on-demand video, accounts and streaks.
-- Disclaimer: educational only, not investment advice. yfinance is unofficial.
+**Phase 2: Open both doors**
+- Home, door pages, target pages and search.
+- All 210 concept pages. Company pages for the S&P 500.
+- New decks, on the page and as downloads.
+- *Done when:* a new user goes from Home to an explanation of a company they chose in under 30 seconds, for 8 of 10 testers.
 
-## 11. Decisions (locked 2026-12-30)
+**Phase 3: Widen the feed**
+- Perfume and Memes packs. Weekly meme routine.
+- 100 clips, starting with the targets people search for most.
+- Quiz cards, saving, sharing and niche votes.
+- *Done when:* half of the testers come back within a week without a reminder.
 
-1. Stack: Streamlit with a fully custom UI. Supabase is optional and gets added only where convenient (quiz progress, accounts, niche approvals), through supabase-py and Streamlit secrets.
-2. LLM: Gemini is locked for video scripts and animation copy. Financial summaries and PPT copy start on Gemini too. Keep a provider-agnostic wrapper in `core/ai.py` so Grok can be swapped in per task if testing shows it is better. Research note: as of 29 Dec 2026, Gemini 4 Neon sits around 59.4 on Artificial Analysis v5.1.1, ahead of the leaked Grok 4.8 score of 56.8, and Gemini has a free API tier through Google AI Studio. Grok is stronger on real-time info and punchy hooks. Decision: Gemini default, Grok optional for summaries and PPTs after an A/B test.
-3. Video style: template motion graphics with TTS and AI images first. Full AI video generation later.
-4. Video storage: YouTube unlisted embeds. `data/videos.json` stores the YouTube video id and metadata.
-5. Niche refresh: the 14-day job proposes 2-3 new niches with templates and waits for your approval. You can add more before the batch runs.
-6. Terms: 200-300 terms at launch. High-finance job categories get the deepest coverage: Investment Banking, Private Equity, Quant. Then Accounting, Corporate Finance, Markets and Trading, Economics, Personal Finance, Fintech.
-7. Design: Apple-like clarity plus playful neo-brutalist styling. See section 6.
-8. Stock data: yfinance only for now.
-9. Working copy: repo cloned at `C:/Users/gurus/Documents/Finlens`, main tracks origin/main. BUILD_PLAN.md lives there too.
-10. Tagline stays: "Translates Wall Street into a walk down your street."
+**Phase 4: Launch**
+- Licensed voice and music. Replacement for Yahoo prices if the app goes beyond a student project.
+- Accessibility check, speed check on a mid-range phone, README screenshots.
+- *Done when:* every rule in section 7 has been checked and signed off.
 
-Still open:
-- Quiz progress: session-only first, or Supabase accounts and saved progress from day one?
-- Supabase: do you already have a project and keys, or should we create it when we need it?
+Later, only if people ask: accounts, Indian stocks, all US stocks, more languages, personalised order.
+
+## 10. What we measure
+
+Anonymous counts only.
+
+| Question | Measure | First target |
+| --- | --- | --- |
+| Is it fun? | Clips per visit | 8 |
+| Is the clip good? | Share of viewers who reach the end | 50% |
+| Does it teach? | Quiz answers right after watching, against not watching | 20 points higher |
+| Do both doors work? | Visits by door | Neither below 30% |
+| Does it spread? | Shares per 100 clips watched | 3 |
+
+Rework or remove the weakest fifth of clips each month.
+
+## 11. Decisions
+
+Kept from v2:
+- The tagline, and both doors.
+- Facts first, AI second. Human approval before publishing.
+- 210 terms, deepest in investment banking, private equity and quant. Add Personal Finance and Economics first, since beginners start there.
+
+Changed from v2:
+
+| v2 | v3 |
+| --- | --- |
+| Analogies, PPT and Dashboard are pages | They are Watch, Deck and Read inside each door |
+| Template graphics with text | Acted-out analogies from niche packs |
+| Niches refresh every 14 days | Lasting niches change by vote. Memes change weekly |
+| YouTube unlisted embeds | Own storage and player |
+| All US stocks | S&P 500 first |
+| Cream background, shadows everywhere | White, black and door colours. Shadow means tappable |
+
+Waiting for your decision:
+1. **Static website for the public app, with Streamlit as the private studio?** Recommended: yes.
+2. **Footage budget for Phase 1.** Two packs cost about $15 to $120 for one take, or $45 to $360 for three.
+3. **Supabase.** Recommended: leave it unused until accounts are needed.
+
+## 12. Working rules
+
+- Test before pushing. Never leave main broken.
+- Every change gets a `log.md` entry: date, request, what changed, files, why, how to see it.
+- Update the README when a feature lands, and this plan when a decision changes.
+- Nothing is called done because a file exists. Someone has to have used it.
+
+## 13. Sources
+
+Taken from search results on 1 January 2027. The pages themselves were not opened, so open each one before spending money or relying on a limit.
+
+- Streamlit sleep: https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app
+- AI video prices: https://invideo.io/blog/ai-video-model-pricing and https://apiframe.ai/blog/ai-video-api-pricing-2026
+- Cloudflare R2: https://developers.cloudflare.com/r2/pricing
+- Cloudflare Pages: https://developers.cloudflare.com/pages/platform/limits
+- Gemini regions: https://ai.google.dev/gemini-api/docs/available-regions
+- SEC access rules: https://www.sec.gov/os/accessing-edgar-data
+- Yahoo data terms, as described by the project: https://github.com/ranaroussi/yfinance
+- Disney and Universal v. Midjourney: https://www.yahoo.com/news/disney-universal-sue-midjourney-alleging-173439890.html
+- Nintendo on AI spoofs: https://www.nme.com/news/nintendo-vows-necessary-action-over-ai-mario-spoofs-sora-2-openai-3897495

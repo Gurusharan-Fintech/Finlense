@@ -2,6 +2,16 @@
 
 Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
 
+## 2027-01-01 CST (+0800) — Build Plan v3 and frontend prototype
+- Prompt: Critique the build plan, find plot holes, design a better frontend, specify both doorways, and write a new plan. Follow the design-taste-frontend skill.
+- Rewrote `BUILD_PLAN.md` as v3: two doorways with Scroll, Read and Deck in each, a critique of v2, 11 known bugs, reusable niche packs, rights and safety rules, and phases that end with student tests.
+- Added a clickable design prototype with five sample clips drawn in code. It is not connected to the live app.
+- Updated the build plan section in `README.md` and removed its outdated roadmap lists. No app code changed.
+- Fixed seven review findings: the feed keeps your place, company clips show a risk and a date, paused clips show the finished picture, bad links and damaged saved data are handled, and the plan states exactly what was checked.
+- Files: `BUILD_PLAN.md`, `design/prototype/index.html`, `design/prototype/font.css`, `design/prototype/OFL.txt`, `README.md`, `log.md`.
+- Why: v2 had no scrolling feed, its videos were text cards, and the menu was organised by tool instead of by doorway.
+- How to see it: open `design/prototype/index.html` in a browser.
+
 ## 2026-12-30 21:09 CST (+0800) — Phase 3 Analogies video hub, 12 seed videos, niche refresh
 - Prompt: Start building phase 3 with agents, follow the design skill, log with proper date and timestamp.
 - Added `core/video_script.py`: builds 30-45s short-video scripts grounded in real Yahoo Finance company facts or the terms library and shaped by the niche's hook patterns. Tries Gemini for copy, falls back to a deterministic rule-based generator when the API is unavailable.
