@@ -21,6 +21,7 @@ from core.terms import (
     load_terms,
     search_terms,
 )
+from core.videos import load_videos
 from ui.components import (
     render_chip,
     render_empty_state,
@@ -311,15 +312,26 @@ def _render_term_detail(term: dict) -> None:
         st.markdown(_text(term["common_mistake"]))
 
     render_section_header("What comes next")
+    video = next(
+        (v for v in load_videos() if v.get("target_type") == "concept" and v.get("target_id") == term.get("id")),
+        None,
+    )
     quiz_cols = st.columns(3)
+    if video:
+        with quiz_cols[2]:
+            if st.button("Watch analogy video", key="term_watch_video"):
+                st.session_state["analogy_pending"] = {
+                    "target_type": "Concept",
+                    "target_id": video["target_id"],
+                    "niche_id": video.get("niche_id", ""),
+                }
+                st.switch_page("pages/1_Analogies.py")
     with quiz_cols[0]:
-        st.button("Watch analogy video (coming later)", disabled=True, key="soon_video")
-    with quiz_cols[1]:
         if st.button("Get PPT", key="term_get_ppt"):
             st.session_state["selected_term_id"] = str(term.get("id", ""))
             st.session_state["ppt_mode"] = "Concept"
             st.switch_page("pages/2_PPT_Generator.py")
-    with quiz_cols[2]:
+    with quiz_cols[1]:
         if st.button("Take quiz for this term", key="term_take_quiz"):
             st.session_state["quiz_pending_term_id"] = str(term.get("id", ""))
             st.session_state["selected_term_id"] = ""

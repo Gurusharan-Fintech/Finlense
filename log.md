@@ -2,6 +2,18 @@
 
 Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
 
+## 2027-01-01 CST (+0800) — Phase 0: five bug fixes and first tests
+- Prompt: Fix the five bugs.
+- Debt to equity in company decks now matches the dashboard (0.80x, not 79.5x), on both the Financials and Risks slides. The AI writer no longer receives the raw figure.
+- Revenue growth is described as the latest quarter against the same quarter a year earlier, on the dashboard, in summaries, in new video scripts and in the text under existing company videos.
+- Removed the niche approval section from the public Analogies page. Approvals still run through `scripts/refresh_niches.py`.
+- Concept pages show a working "Watch analogy video" button when a video exists, and no button when it does not.
+- `scripts/generate_videos.py` now adds to the video registry instead of replacing it, keeps YouTube ids, and stops if the registry file is damaged.
+- Known gap: the AAPL, MSFT and AMZN videos still show the old growth wording in the picture and voice until they are rendered again.
+- Files: `core/ppt.py`, `core/concept_ppt.py`, `core/metrics.py`, `core/video_script.py`, `data/videos.json`, `pages/1_Analogies.py`, `pages/2_PPT_Generator.py`, `pages/3_Concepts.py`, `scripts/generate_videos.py`, `tests/test_phase0.py`, `BUILD_PLAN.md`, `README.md`, `log.md`.
+- Why: these errors were visible to students or could lose data.
+- How to see it: Concepts -> Beta -> Watch analogy video. Run `python -m unittest discover tests`.
+
 ## 2027-01-01 CST (+0800) — Build Plan v3 and frontend prototype
 - Prompt: Critique the build plan, find plot holes, design a better frontend, specify both doorways, and write a new plan. Follow the design-taste-frontend skill.
 - Rewrote `BUILD_PLAN.md` as v3: two doorways with Scroll, Read and Deck in each, a critique of v2, 11 known bugs, reusable niche packs, rights and safety rules, and phases that end with student tests.

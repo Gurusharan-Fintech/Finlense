@@ -60,6 +60,7 @@ def _facts_json(ticker: str, snapshot: dict, metrics: list[dict]) -> str:
             for m in metrics
             if isinstance(m, dict)
         ],
+        # Revenue growth and debt are left out: the metrics above carry them with the right period and unit.
         "reported": {
             key: info.get(key)
             for key in (
@@ -68,10 +69,8 @@ def _facts_json(ticker: str, snapshot: dict, metrics: list[dict]) -> str:
                 "priceToBook",
                 "pegRatio",
                 "totalRevenue",
-                "revenueGrowth",
                 "profitMargins",
                 "netIncomeToCommon",
-                "debtToEquity",
                 "dividendYield",
                 "beta",
             )

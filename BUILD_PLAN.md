@@ -50,6 +50,8 @@ v2 was good at listing pages and files. It got a working site up fast. It was we
 
 ### 2.2 Bugs found on the way
 
+Fixed on 2027-01-01, with tests in `tests/test_phase0.py`: registry wipe, debt figure, growth label, admin notes, and the disabled video buttons from 2.1 row 7. The AAPL, MSFT and AMZN videos still show the old growth wording until they are rendered again. The rest of this table is open.
+
 | Bug | Where | Effect |
 | --- | --- | --- |
 | Captions run ahead of the voice | `core/video_render.py`, the audio rebuild and the per-segment padding | In all 12 videos the picture ends about 1.8 seconds before the sound. |
@@ -62,7 +64,7 @@ v2 was good at listing pages and files. It got a working site up fast. It was we
 | Students see admin notes | `pages/1_Analogies.py` | The public page tells visitors to run a Python script to approve niches. |
 | Fonts only exist on Windows | `core/video_render.py` | Videos made on a Linux job would fall back to a basic font. |
 | One file exists twice | `core/ppt.py`, `core/concept_ppt.py` | 882 near-identical lines. Every deck fix must be made twice. |
-| No tests | Whole repo | None of the above was caught. |
+| No tests | Whole repo when v2 was reviewed | None of the above was caught. |
 
 ### 2.3 What to keep
 

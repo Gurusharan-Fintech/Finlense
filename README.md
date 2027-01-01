@@ -59,6 +59,12 @@ copy .env.example .env
 
 Set optional keys in `.env` for local runs. On Streamlit Cloud, put the same keys in **Settings -> Secrets** (`.streamlit/secrets.toml`). Both `.env` and `.streamlit/secrets.toml` are gitignored, so secrets stay out of the repo. Only `.env.example` and `.streamlit/secrets.toml.example` are tracked.
 
+## Test
+
+```bash
+python -m unittest discover tests
+```
+
 ## Repo map
 
 ```
@@ -99,6 +105,8 @@ scripts/
   refresh_us_tickers.py        Rebuild US ticker list
   generate_videos.py           Batch render analogy videos
   refresh_niches.py            Propose or approve niches every 14 days
+tests/
+  test_phase0.py               Checks for the Phase 0 fixes
 log.md                         Change log
 .streamlit/
   config.toml                  Streamlit theme and server settings

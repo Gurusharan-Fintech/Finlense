@@ -149,7 +149,7 @@ def build_at_a_glance(info: dict, history: pd.DataFrame) -> list[dict]:
         cards.append(_card(
             "Revenue growth",
             format_pct(pct),
-            f"Sales {verb} {abs(pct):.1f}% compared with last year.",
+            f"Sales {verb} {abs(pct):.1f}% in the latest quarter, compared with the same quarter a year earlier.",
             "good" if pct > 0 else ("bad" if pct < 0 else "neutral"),
         ))
 
@@ -279,7 +279,10 @@ def plain_company_summary(info: dict, history: pd.DataFrame, metrics: list[dict]
     margin = _to_float(info.get("profitMargins"))
     fundamentals = []
     if growth is not None:
-        fundamentals.append(f"sales {'grew' if growth >= 0 else 'fell'} {abs(growth * 100.0):.0f}%")
+        fundamentals.append(
+            f"sales in the latest quarter {'grew' if growth >= 0 else 'fell'} "
+            f"{abs(growth * 100.0):.0f}% on a year earlier"
+        )
     if margin is not None:
         if margin > 0:
             fundamentals.append(f"it keeps {margin * 100.0:.0f} cents of every $1 of sales")
@@ -287,7 +290,7 @@ def plain_company_summary(info: dict, history: pd.DataFrame, metrics: list[dict]
             fundamentals.append("it spends more than it earns on each $1 of sales")
     if fundamentals:
         joined = " and ".join(fundamentals)
-        finance_sentence = f"In the latest reported year, {joined}."
+        finance_sentence = f"{joined[0].upper()}{joined[1:]}."
     else:
         pe_card = _card_by_label(metrics, "P/E ratio")
         if pe_card.get("value") and pe_card.get("value") != "N/A":

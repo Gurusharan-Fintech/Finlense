@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import html
-import json
 import re
 from pathlib import Path
 
@@ -28,7 +27,6 @@ from ui.theme import inject_theme
 inject_theme()
 
 _ROOT = Path(__file__).resolve().parent.parent
-_PROPOSALS_PATH = _ROOT / "data" / "niche_proposals.json"
 
 
 def _esc(value) -> str:
@@ -51,17 +49,6 @@ def _local_video_path(local_file):
     if not path.is_absolute():
         path = _ROOT / path
     return path if path.is_file() else None
-
-
-def _load_proposals() -> dict:
-    try:
-        with _PROPOSALS_PATH.open("r", encoding="utf-8") as fh:
-            payload = json.load(fh)
-        if isinstance(payload, dict):
-            return payload
-    except (OSError, UnicodeError, ValueError, TypeError):
-        pass
-    return {}
 
 
 def _find_video(videos: list[dict], target_type: str, target_id: str, niche_id: str):
@@ -351,51 +338,6 @@ def _render_video_shelf(videos: list[dict], niche_id: str, niche_name: str) -> N
                     _select_target(target_type, str(item.get("target_id") or ""), niche_id)
 
 
-def _render_refresh_proposals() -> None:
-    render_section_header(
-        "Niche refresh and proposals",
-        "New formats are queued every 14 days and go live only after approval.",
-    )
-    payload = _load_proposals()
-    pending = [
-        dict(item)
-        for item in (payload.get("proposals") or [])
-        if isinstance(item, dict)
-    ]
-    if payload.get("status") != "pending":
-        pending = []
-
-    if not pending:
-        render_empty_state(
-            "No proposals awaiting approval",
-            "The next 14-day job will write candidate niches here for review.",
-            phase="Approvals",
-        )
-        return
-
-    st.markdown(
-        '<div class="fl-note" style="margin-bottom:0.9rem;">'
-        + render_chip("Awaiting approval", "blue")
-        + '<span style="margin-left:0.5rem;">Pending proposals are not active. '
-        'Run <span class="fl-note-mono">python scripts/refresh_niches.py --approve</span> '
-        "to promote them into the active niche set.</span>"
-        "</div>",
-        unsafe_allow_html=True,
-    )
-    for proposal in pending:
-        st.markdown(
-            '<div class="fl-card fl-card-shadow" style="margin-bottom:0.8rem;">'
-            + render_chip("Awaiting approval", "blue")
-            + render_chip(str(proposal.get("name", "")), "paper")
-            + f'<h3 class="fl-card-title" style="margin-top:0.55rem;">{_esc(proposal.get("name", ""))}</h3>'
-            + f'<p class="fl-card-body">{_esc(proposal.get("description", ""))}</p>'
-            + f'<p class="fl-quiet"><strong>Why propose it:</strong> {_esc(proposal.get("reason", ""))}</p>'
-            + f'<p class="fl-quiet">{_esc(proposal.get("why_trending", ""))}</p>'
-            + "</div>",
-            unsafe_allow_html=True,
-        )
-
-
 def main() -> None:
     render_nav()
     render_hero(
@@ -473,7 +415,6 @@ def main() -> None:
                         _select_target(target_type, target_id, niche_id)
 
     _render_video_shelf(videos, selected_niche_id, niche_name)
-    _render_refresh_proposals()
     render_footer()
 
 

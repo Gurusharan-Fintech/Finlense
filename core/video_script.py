@@ -294,7 +294,7 @@ def _company_facts(target_id: str) -> dict:
         + change_line
     )
     fp_growth = _fp(
-        f"Year-over-year revenue was {growth_signed}." if growth is not None else "Revenue growth was not reported."
+        f"Revenue in the latest quarter was {growth_signed} on the same quarter a year earlier." if growth is not None else "Revenue growth was not reported."
     ) + (
         " Revenue is top-line sales before costs, so growth by itself does not show how much profit survives."
         if growth is not None else " Check the latest filing before drawing conclusions."
@@ -443,21 +443,21 @@ def _beats_for_niche(n_id: str, facts: dict, target_type: str) -> list[dict]:
             "roblox-brainrot": [
                 (f"{facts['ticker']} base: {facts['biz_caption']}", facts["fp_biz"]),
                 (f"Scoreboard: {facts['mcap']} market cap", facts["fp_mcap"]),
-                (f"Sales {facts['growth_clean']} last year", facts["fp_growth"]),
+                (f"Sales {facts['growth_clean']} in the latest quarter", facts["fp_growth"]),
                 (f"Every sales dollar keeps {facts['cents']}", facts["fp_margin"]),
                 (f"Price tag: {facts['pe_price_short']}", facts["fp_pe"]),
             ],
             "car-edits": [
                 (f"Under the hood: {facts['biz_caption']}", facts["fp_biz"]),
                 (f"Dashboard reads {facts['mcap']} market cap", facts["fp_mcap"]),
-                (f"Revenue {facts['growth_clean']} a year", facts["fp_growth"]),
+                (f"Revenue {facts['growth_clean']} in the latest quarter", facts["fp_growth"]),
                 (f"Margin holds {facts['cents']} of every dollar", facts["fp_margin"]),
                 (f"Ticket price: {facts['pe_short']}", facts["fp_pe"]),
             ],
             "perfume-ads": [
                 (f"Signature scent: {facts['biz_caption']}", facts["fp_biz"]),
                 (f"A {facts['mcap_adj']} bottle on the shelf", facts["fp_mcap"]),
-                (f"Sales {facts['growth_clean']} year on year", facts["fp_growth"]),
+                (f"Sales {facts['growth_clean']} in the latest quarter", facts["fp_growth"]),
                 (f"{facts['cents']} of every dollar, retained", facts["fp_margin"]),
                 (f"Priced at {facts['pe_short']}", facts["fp_pe"]),
             ],

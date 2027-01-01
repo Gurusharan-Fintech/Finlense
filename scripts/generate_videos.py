@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,7 +21,6 @@ if str(ROOT) not in sys.path:
 from core.video_render import render_video, video_duration
 from core.video_script import build_script
 
-CREATED_AT = "2026-12-30"
 SEEDS = [
     ("company", "AAPL", "roblox-brainrot"),
     ("company", "MSFT", "car-edits"),
@@ -37,6 +38,22 @@ SEEDS = [
 MAX_TOTAL_BYTES = 40 * 1024 * 1024
 
 
+def load_registry(path: Path) -> list[dict]:
+    """Return registered videos. A damaged file raises, so it is never overwritten."""
+    if not path.exists():
+        return []
+    return json.loads(path.read_text(encoding="utf-8"))["videos"]
+
+
+def merge_entries(existing: list[dict], new: list[dict]) -> list[dict]:
+    """Add or update videos by id. Keeps every other video and any YouTube id."""
+    merged = {item["id"]: item for item in existing}
+    for item in new:
+        old = merged.get(item["id"], {})
+        merged[item["id"]] = {**item, "youtube_id": item["youtube_id"] or old.get("youtube_id", "")}
+    return list(merged.values())
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate FinLens AI analogy videos")
     parser.add_argument("--limit", type=int, default=0, help="Generate only the first N seed videos")
@@ -47,6 +64,8 @@ def main() -> int:
     video_dir.mkdir(parents=True, exist_ok=True)
     registry_path = ROOT / "data" / "videos.json"
 
+    existing = load_registry(registry_path)
+    today = date.today().isoformat()
     entries: list[dict] = []
     failures: list[str] = []
     total_bytes = 0
@@ -72,7 +91,7 @@ def main() -> int:
                 "local_file": rel_path,
                 "title": script["title"],
                 "script": script,
-                "created_at": CREATED_AT,
+                "created_at": today,
                 "duration": duration,
             })
             print(f"OK  {video_id:38s} {duration:5.2f}s  {size / 1024 / 1024:5.2f} MB  "
@@ -84,14 +103,16 @@ def main() -> int:
             failures.append(f"{video_id}: {exc}")
             print(f"FAIL {video_id}: {exc}")
 
-    payload = {
-        "version": 2,
-        "updated_at": CREATED_AT,
-        "videos": entries,
-    }
-    with registry_path.open("w", encoding="utf-8") as fh:
-        json.dump(payload, fh, indent=2, ensure_ascii=True)
-        fh.write("\n")
+    if entries:
+        payload = {"version": 2, "updated_at": today, "videos": merge_entries(existing, entries)}
+        tmp_path = registry_path.with_suffix(".tmp")
+        with tmp_path.open("w", encoding="utf-8") as fh:
+            json.dump(payload, fh, indent=2, ensure_ascii=True)
+            fh.write("\n")
+        os.replace(tmp_path, registry_path)
+        for item in payload["videos"]:
+            if item["youtube_id"] and any(item["id"] == new["id"] for new in entries):
+                print(f"NOTE {item['id']}: the app still plays the old YouTube upload. Upload the new file and update its id.")
 
     print(f"Generated {len(entries)}/{len(seeds)} videos, total {total_bytes / 1024 / 1024:.2f} MB")
     if failures:

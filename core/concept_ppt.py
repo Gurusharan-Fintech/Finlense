@@ -129,6 +129,12 @@ def _info(info: dict, key: str) -> Any:
     return info.get(key)
 
 
+def _debt_ratio(info: dict) -> float | None:
+    """Yahoo reports debtToEquity in percent (79.5 means 0.795x)."""
+    num = _num(_info(info, "debtToEquity"))
+    return None if num is None else num / 100.0
+
+
 def _metric_map(metrics: list[dict]) -> dict[str, dict]:
     out: dict[str, dict] = {}
     for item in metrics or []:
@@ -478,12 +484,13 @@ def _slide_financials(prs, ticker, snapshot, metrics, copy):
             item.get("hint", ""), accent=BLUE if idx % 2 else LIME, value_size=20,
         )
 
+    de = _debt_ratio(info)
     raw_rows = [
         ("Revenue", _fmt_big(_info(info, "totalRevenue"))),
         ("Net income", _fmt_big(_info(info, "netIncomeToCommon"))),
         ("Operating margin", _fmt_pct(_info(info, "operatingMargins"))),
         ("Free cash flow", _fmt_big(_info(info, "freeCashflow"))),
-        ("Debt to equity", _fmt_mult(_info(info, "debtToEquity"))),
+        ("Debt to equity", "N/A" if de is None else f"{de:.2f}x"),
     ]
     _rect(slide, MARGIN, 3.82, 5.45, 2.80, PAPER, line=INK, line_pt=2, rounded=True)
     _rect(slide, MARGIN, 3.82, 5.45, 0.15, INK, line=None, line_pt=0)
@@ -554,13 +561,13 @@ def _slide_risks(prs, ticker, snapshot, metrics, copy):
     slide = _base_slide(prs, 7, ticker, "Risks")
     info = snapshot.get("info") if isinstance(snapshot.get("info"), dict) else {}
     beta = _num(_info(info, "beta"))
-    de = _num(_info(info, "debtToEquity"))
+    de = _debt_ratio(info)
     margin = _num(_info(info, "profitMargins"))
     fallback = []
     if beta is not None:
         fallback.append(f"Beta is {beta:.2f}. Above 1 means the share price tends to move more than the wider market.")
     if de is not None:
-        fallback.append(f"Debt to equity is {de:.2f}. Higher debt means more fixed obligations if sales slow down.")
+        fallback.append(f"Debt to equity is {de:.2f}x. Higher debt means more fixed obligations if sales slow down.")
     if margin is not None:
         fallback.append(f"Profit margin is {margin * 100:.1f}%. Thin margins leave less room when costs rise.")
     while len(fallback) < 3:
