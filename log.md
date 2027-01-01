@@ -4,7 +4,7 @@ Newest first. Every change gets one entry: date and time, prompt, what changed, 
 
 ## 2027-01-01 CST (+0800) — Website button in the README
 - Prompt: open the new website from the GitHub README, like the Streamlit button.
-- Added an "Open FinLens" button next to the Streamlit one. It works once GitHub Pages is switched on for the repository.
+- Added an "Open FinLens" button and removed the two Streamlit badges, as asked. The Streamlit app itself is unchanged. The button works once GitHub Pages is switched on for the repository.
 - Files: `README.md`, `log.md`.
 - Why: one click from GitHub to the site.
 - How to see it: open the repository page on GitHub and click the blue Website button.

@@ -10,9 +10,7 @@ FinLens AI is a financial literacy app built around two doors:
 Each door also has short analogy videos in trending niches, so you can watch a company or a financial concept explained through a meme, car edit, perfume ad, or other format.
 
 ![Python](https://img.shields.io/badge/python-3.11-blue)
-![Streamlit](https://img.shields.io/badge/streamlit-app-success)
 [![FinLens Website](https://img.shields.io/badge/Website-Open%20FinLens-2b4eff)](https://gurusharan-fintech.github.io/Finlense/)
-[![Streamlit App](https://img.shields.io/badge/Streamlit-Live%20Demo-brightgreen?logo=streamlit)](https://finlense12345676.streamlit.app/)
 
 ## What works now (Phases 0-3)
 
