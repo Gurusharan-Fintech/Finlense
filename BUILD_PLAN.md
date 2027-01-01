@@ -250,7 +250,9 @@ If a fan-favourite niche matters enough, ask for a licence. This table is a work
 ### 7.3 Data
 
 - **Company accounts:** SEC EDGAR. Official filings, at most 10 requests a second, and each request must identify the app with a contact address.
-- **Prices:** daily close from `yfinance` while this is a student project. Yahoo's data is described as personal use only, so replace it before ads, fees or wide release.
+- **Prices:** TradingView's free chart on the website, about 15 minutes behind. No free plan we checked clearly allows showing prices ourselves, so the site has no P/E or market value. Twelve Data ($149 a month) allows public display when that is worth paying for.
+- **Yahoo:** removed from the website on 2027-01-01 because its terms do not allow this use. The Streamlit app still uses it and needs the same change.
+- **AI video:** the Gemini API has no free tier for video. Google Flow gives 50 free credits a day (one 10-second 720p clip), made by hand. Use it for one reusable clip per niche.
 - Every figure shows its period and date.
 
 ## 8. Technology

@@ -45,9 +45,8 @@ const CONCEPT_CLIPS = {
   "acct-free-cash-flow": ["panels", "$300M came in. Guess what stayed.", { one:["\u201cWe made $300M in cash!\u201d","Everyone claps."], bar:"Cash from running the business", two:"Then the bills arrive", split:[180,120,"$180M is really free","$120M for factories"], end:"Free cash flow is the blue part." }],
 };
 function companyClip(id, c) {
-  const pe = Math.round(c.pe), canDots = pe >= 5 && pe <= 480, canKeep = c.margin >= .01 && c.margin <= 1;
-  const cents = Math.round(c.margin * 100);
-  if (canDots && (!canKeep || pe > 60 || id.charCodeAt(0) % 2)) return ["dots", `$${pe.toLocaleString("en-US")} for every $1 of profit.`, { top:"Pay this many dollars", bottom:"to get $1 a year", n:pe }, `Buyers pay about $${pe} in share price for each $1 ${c.name} earned in a year.`];
-  if (canKeep) return ["keep", `Feed it $1. It keeps ${cents} cent${cents === 1 ? "" : "s"}.`, { top:"Feed it $1 of sales.", left:`${cents} cent${cents === 1 ? " stays" : "s stay"} inside.`, share:c.margin }, `Out of every $1 of sales, ${c.name} keeps about ${cents} cent${cents === 1 ? "" : "s"} as profit. The rest covers costs and tax.`];
-  return null;
+  if (!(c.margin >= .01 && c.margin <= .9)) return null;
+  const cents = Math.round(c.margin * 100), n = Math.round(1 / c.margin), coin = `${cents} cent${cents === 1 ? "" : "s"}`;
+  if (n >= 5 && id.charCodeAt(0) % 2) return ["dots", `Sell $${n}. Keep $1.`, { top:"Sell this many dollars", bottom:"to keep $1 of profit", n }, `${c.name} has to sell about $${n} to keep $1 as profit. The rest covers costs and tax.`];
+  return ["keep", `Feed it $1. It keeps ${coin}.`, { top:"Feed it $1 of sales.", left:`${coin} ${cents === 1 ? "stays" : "stay"} inside.`, share:c.margin }, `Out of every $1 of sales, ${c.name} keeps about ${coin} as profit. The rest covers costs and tax.`];
 }

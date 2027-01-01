@@ -9,7 +9,7 @@ from core.config import DATA_DIR
 
 F = TypeVar("F", bound=Callable)
 
-SP500_FIELDS = ("symbol", "name", "sector", "sub_industry", "hq", "date_added")
+SP500_FIELDS = ("symbol", "name", "sector", "sub_industry", "hq", "date_added", "cik")
 US_FIELDS = ("symbol", "name", "exchange")
 
 

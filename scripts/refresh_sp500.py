@@ -10,7 +10,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "sp500.csv"
-FIELDS = ["symbol", "name", "sector", "sub_industry", "hq", "date_added"]
+FIELDS = ["symbol", "name", "sector", "sub_industry", "hq", "date_added", "cik"]
 
 WIKI_URL = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
 FALLBACK_CSV = (
@@ -72,6 +72,7 @@ def _from_wikipedia() -> list[dict]:
         "GICS Sub-Industry": "sub_industry",
         "Headquarters Location": "hq",
         "Date added": "date_added",
+        "CIK": "cik",
     }
     table = table.rename(columns=rename)
     rows = []

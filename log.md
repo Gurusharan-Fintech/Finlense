@@ -2,6 +2,25 @@
 
 Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
 
+## 2027-01-01 CST (+0800) — New home page and navigation
+- Prompt: a better hero with scroll animation and a high-end look, plus ten named navigation pieces.
+- New opening: one dollar drawn as 100 coins. Scrolling sorts them with real figures for Walmart, Apple, any company the visitor picks, then the 50/30/20 rule. Below it: the two doors, a sideways row of clips, yearly results, slides and a quiz.
+- Added: a top bar that grows into search and shrinks while scrolling, a menu that drops over the page, a push-down filter drawer, pull-to-refresh, badges, a round action button, segmented controls, breadcrumbs and combo boxes.
+- Removed the hard shadows. Visitors who ask their device for less motion get still states.
+- Files: `site/index.html`, `site/style.css`, `site/app.js`, `site/story.js`, `tests/test_site.py`, `log.md`, `README.md`.
+- Why: the old opening was two flat blocks that did not show what FinLens does.
+- How to see it: open the home page and scroll.
+
+## 2027-01-01 CST (+0800) — Company dashboard and licence-safe data
+- Prompt: find free, up-to-date company data and add a professional dashboard to Companies.
+- Added a Dashboard tab to every company page: stock chart, key numbers, up to five years and five quarters of results, what it owns and owes, investor relations, website and official filings.
+- Website figures now come from SEC filings, descriptions from Wikipedia, websites from Wikidata and the chart from TradingView. All Yahoo data is gone from the website, including P/E, market value and stored prices. Fiserv is now included, so all 503 listings are there.
+- Company clips and PowerPoints use the same SEC figures. The daily update now reads the SEC.
+- Known gaps: some companies do not report every figure in a standard form, and those show "Not reported". Exxon, Honeywell Aerospace and Vylor are newly registered and have no annual report there yet. The Streamlit app still uses Yahoo.
+- Files: `scripts/refresh_fundamentals.py`, `scripts/refresh_profiles.py`, `scripts/build_site.py`, `scripts/refresh_sp500.py`, `core/ppt.py`, `core/stocks.py`, `data/fundamentals.json`, `data/profiles.json`, `data/sp500.csv`, `site/`, `tests/test_site.py`, `.github/workflows/site.yml`, docs. Removed `scripts/refresh_companies.py` and `data/companies.json`.
+- Why: Yahoo's terms do not allow a public site to republish its data.
+- How to see it: open any company on the website and choose Dashboard.
+
 ## 2027-01-01 CST (+0800) — Website button in the README
 - Prompt: open the new website from the GitHub README, like the Streamlit button.
 - Added an "Open FinLens" button and removed the two Streamlit badges, as asked. The Streamlit app itself is unchanged. The button works once GitHub Pages is switched on for the repository.

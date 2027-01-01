@@ -14,6 +14,8 @@ from io import BytesIO
 from typing import Any
 
 from pptx import Presentation
+from pptx.chart.data import CategoryChartData
+from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_TICK_LABEL_POSITION
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
@@ -253,7 +255,7 @@ def _card(slide, x, y, w, h, label, value, hint="", accent=LIME, value_size=22):
         _text(slide, x + 0.16, y + 1.10, w - 0.32, h - 1.20, _clip(hint, 135), 10.5, False, MUTED)
 
 
-def _base_slide(prs, number, ticker, title, accent=LIME):
+def _base_slide(prs, number, ticker, title, accent=LIME, source="Market data from Yahoo Finance."):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     slide.background.fill.solid()
     slide.background.fill.fore_color.rgb = CANVAS
@@ -265,7 +267,7 @@ def _base_slide(prs, number, ticker, title, accent=LIME):
     _rect(slide, 0, SLIDE_H - 0.38, SLIDE_W, 0.38, INK, line=None, line_pt=0)
     _text(
         slide, MARGIN, SLIDE_H - 0.32, 9.2, 0.26,
-        "Educational only. Not investment advice. Market data from Yahoo Finance.",
+        f"Educational only. Not investment advice. {source}",
         9, False, CANVAS,
     )
     _text(slide, SLIDE_W - 2.3, SLIDE_H - 0.32, 1.65, 0.26, f"{ticker} / FinLens", 9, True, CANVAS, PP_ALIGN.RIGHT, MONO)
@@ -644,6 +646,75 @@ def build_company_deck(
     _slide_valuation(prs, ticker, snapshot, metrics, copy)
     _slide_risks(prs, ticker, snapshot, metrics, copy)
     _slide_takeaway(prs, ticker, snapshot, metrics, copy)
+
+    out = BytesIO()
+    prs.save(out)
+    out.seek(0)
+    return out
+
+
+# -------------------- company deck from SEC filings (website) --------------------
+def _bar_chart(slide, y, h, labels, sales, profit):
+    """Editable PowerPoint chart, in billions of dollars."""
+    data = CategoryChartData(number_format='0.0')
+    data.categories = labels
+    data.add_series("Sales, $ billion", [None if v is None else v / 1e9 for v in sales])
+    data.add_series("Profit, $ billion", [None if v is None else v / 1e9 for v in profit])
+    chart = slide.shapes.add_chart(
+        XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(MARGIN), Inches(y), Inches(CONTENT_W), Inches(h), data
+    ).chart
+    chart.has_legend = True
+    chart.legend.position = XL_LEGEND_POSITION.BOTTOM
+    chart.legend.include_in_layout = False
+    chart.value_axis.has_major_gridlines = False
+    chart.value_axis.visible = False
+    chart.category_axis.tick_label_position = XL_TICK_LABEL_POSITION.LOW
+    plot = chart.plots[0]
+    plot.has_data_labels = True
+    plot.data_labels.font.size = Pt(12)
+    for series, colour in zip(plot.series, (BLUE, INK)):
+        series.invert_if_negative = False  # otherwise a loss is drawn white
+        series.format.fill.solid()
+        series.format.fill.fore_color.rgb = colour
+
+
+def build_filing_deck(ticker: str, page: dict) -> BytesIO:
+    """Company deck for the website, built only from SEC filings and Wikipedia."""
+    source = "Figures from SEC filings."
+    prs = Presentation()
+    prs.slide_width = Inches(SLIDE_W)
+    prs.slide_height = Inches(SLIDE_H)
+    _slide_title(prs, ticker, page["name"], {**page, "summary": page["about"]}, {})
+
+    slide = _base_slide(prs, 2, ticker, "What it does", source=source)
+    _text(slide, MARGIN, 1.8, CONTENT_W, 2.2, page["about"], 24, False, INK)
+    _text(slide, MARGIN, 4.6, CONTENT_W, 0.9, f"Industry: {page['industry']}. Head office: {page['hq']}.", 16, True, INK)
+    if page["source"]:
+        _text(slide, MARGIN, 6.1, CONTENT_W, 0.5, f"Description: Wikipedia, CC BY-SA 4.0. {page['source']}", 11, False, MUTED)
+
+    slide = _base_slide(prs, 3, ticker, "Key numbers", accent=BLUE, source=source)
+    width = (CONTENT_W - 0.44) / 3
+    for index, card in enumerate(page["cards"][:6]):
+        row, col = divmod(index, 3)
+        _card(slide, MARGIN + col * (width + 0.22), 1.75 + row * 2.4, width, 2.18, card["label"], card["value"], card["hint"])
+
+    number = 4
+    for title, rows, key in (("Sales and profit by year", page["annual"], "annual"), ("Recent quarters", page["quarters"][-5:], "quarters")):
+        if rows:
+            slide = _base_slide(prs, number, ticker, title, source=source)
+            _bar_chart(slide, 1.6, 4.9, [row["end"][:7] for row in rows], [r["revenue"] for r in rows], [r["net_income"] for r in rows])
+            _text(slide, MARGIN, 6.6, CONTENT_W, 0.3, "Labels show the month each period ended.", 11, False, MUTED)
+            number += 1
+
+    slide = _base_slide(prs, number, ticker, "What could go wrong", accent=BLUE, source=source)
+    _rect(slide, MARGIN, 1.8, CONTENT_W, 2.0, PAPER, rounded=True)
+    _text(slide, MARGIN + 0.3, 2.1, CONTENT_W - 0.6, 1.5, page["risk"], 24, True, INK)
+    _text(slide, MARGIN, 4.3, CONTENT_W, 1.2, "This is one fact to check, not a prediction. The company lists its own risks in its annual report.", 16, False, INK)
+
+    slide = _base_slide(prs, number + 1, ticker, "Check it yourself", source=source)
+    names = {"10-K": "Annual report", "10-Q": "Quarterly report", "8-K": "Latest company news"}
+    links = [f"{names[form]}, filed {item['filed']}: {item['url']}" for form, item in page["filings"].items()]
+    _bullet_list(slide, MARGIN, 1.8, CONTENT_W, 4.4, links + ([f"Company: {page['website']}"] if page["website"] else []), size=14, gap=0.2)
 
     out = BytesIO()
     prs.save(out)

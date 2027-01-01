@@ -5,189 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FinLens: money, explained in clips</title>
 <meta name="description" content="Scroll short clips that explain S&amp;P 500 companies and money words in plain English.">
+<meta name="theme-color" content="#c7ff3d">
 <link rel="stylesheet" href="font.css">
-<style>
-:root { --ink:#111; --paper:#fff; --soft:#f1f2ee; --muted:#55574f; --lime:#c7ff3d; --blue:#2b4eff; --bar:3.75rem; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--paper); color:var(--ink); font:400 1.0625rem/1.5 "Public Sans",system-ui,sans-serif; }
-h1,h2,h3,p { margin:0; } h1,h2,h3 { font-weight:800; line-height:1.08; text-wrap:balance; }
-a { color:inherit; } button,input { font:inherit; color:inherit; }
-:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
-.blue :focus-visible, .stage:focus-visible { outline-color:#fff; }
-h1:focus { outline:none; }
-/* A hard shadow always means "you can tap this". Nothing else gets one. */
-.btn { display:inline-flex; align-items:center; justify-content:center; min-height:3rem; padding:.55rem 1.15rem; border:2px solid var(--ink); border-radius:.7rem; background:var(--paper); color:var(--ink); font-weight:700; text-decoration:none; box-shadow:4px 4px 0 var(--ink); cursor:pointer; }
-.btn:active { transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink); }
-.btn.main { background:var(--ink); color:#fff; box-shadow:4px 4px 0 rgb(0 0 0 / .28); }
-.btn[aria-pressed=true], .btn[aria-current=true] { background:var(--ink); color:#fff; }
-.row { display:flex; flex-wrap:wrap; gap:.8rem; }
-.lime { background:var(--lime); } .blue { background:var(--blue); color:#fff; }
-nav { position:fixed; z-index:5; inset:auto 0 0; height:calc(var(--bar) + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom); display:flex; background:var(--paper); border-top:2px solid var(--ink); }
-nav a { flex:1; display:grid; place-items:center; text-decoration:none; font-weight:600; font-size:1rem; }
-nav a.logo { display:none; }
-nav a[aria-current] { background:var(--ink); color:#fff; }
-main { min-height:100dvh; padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom)); }
-.wrap { max-width:70rem; margin:auto; padding:1.5rem 1.15rem 3rem; }
-.muted { color:var(--muted); }
-/* Home: the two doors are the page */
-.doors { display:grid; height:calc(100dvh - var(--bar)); min-height:36rem; grid-template-rows:auto 1fr 1fr; }
-.brand { padding:.85rem 1.15rem; font-weight:800; font-size:1.25rem; }
-.door { display:flex; flex-direction:column; justify-content:flex-end; gap:.85rem; padding:1.25rem 1.15rem; position:relative; overflow:hidden; }
-.door h1,.door h2 { font-size:clamp(2.4rem,11vw,5.2rem); }
-.door p { max-width:25ch; font-size:1.15rem; }
-.door .peek { position:absolute; right:1rem; top:0; height:48%; width:auto; }
-
-/* Door page */
-.top { padding:1.5rem 1.15rem; } .top > div { max-width:67.7rem; margin:auto; display:grid; gap:1rem; }
-.top h1 { font-size:clamp(2.2rem,8vw,4rem); }
-input[type=search] { width:100%; max-width:34rem; min-height:3.1rem; padding:.5rem 1rem; border:2px solid var(--ink); border-radius:.7rem; background:#fff; color:var(--ink); }
-.list { list-style:none; margin:0; padding:0; }
-.list li { padding:1.25rem 0; border-bottom:2px solid var(--soft); display:grid; gap:.7rem; }
-.list h2 { font-size:1.5rem; }
-/* Target page */
-.tabs { margin:1.1rem 0 1.5rem; }
-.spot { display:grid; gap:1.5rem; }
-.spot > * { min-width:0; }
-.spot .stage { border-radius:1rem; max-width:24rem; }
-.read { display:grid; gap:1.5rem; max-width:42rem; } .read h2 { font-size:1.35rem; margin-bottom:.35rem; }
-.slides { display:flex; gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; padding:.2rem 0 1rem; }
-.slide { flex:0 0 min(88%,40rem); min-height:20rem; scroll-snap-align:start; border:2px solid var(--ink); border-radius:1rem; padding:clamp(1rem,4vw,2.2rem); display:flex; flex-direction:column; justify-content:space-between; gap:.5rem; }
-.slide h2 { font-size:clamp(1.15rem,3.6vw,1.9rem); } .slide p { font-size:clamp(1rem,2.4vw,1.25rem); max-width:44ch; }
-.opts { display:grid; gap:.7rem; } .opts .btn { justify-content:flex-start; text-align:left; box-shadow:none; }
-/* Feed */
-.feed-bar { position:fixed; z-index:4; inset:0 0 auto; display:flex; gap:.5rem; justify-content:space-between; padding:.6rem .8rem; pointer-events:none; }
-.feed-bar > * { pointer-events:auto; } .feed-bar .row { flex-wrap:nowrap; } .feed-bar .btn { white-space:nowrap; min-height:2.75rem; padding:.3rem .8rem; box-shadow:none; font-size:1rem; }
-.feed { height:calc(100dvh - var(--bar) - env(safe-area-inset-bottom)); overflow-y:auto; scroll-snap-type:y mandatory; overscroll-behavior:contain; background:#111; color:#fff; }
-.card { height:100%; scroll-snap-align:start; scroll-snap-stop:always; position:relative; display:grid; grid-template-rows:minmax(0,1fr) auto; }
-.card .stage { height:100%; border-radius:0; }
-.card .info { padding:.9rem 1rem 1rem; display:grid; gap:.6rem; } .card .info h2 { font-size:1.3rem; }
-.card .info .btn { min-height:2.75rem; padding:.3rem .9rem; font-size:1rem; box-shadow:none; }
-.card .more { display:none; }
-.quiz { align-content:center; grid-template-rows:auto; padding:4.5rem 1.15rem 1.5rem; gap:1.1rem; overflow:auto; }
-.btn.right { background:var(--lime)!important; color:var(--ink)!important; } .btn.wrong { text-decoration:line-through; }
-.stage { display:block; width:100%; padding:0; border:0; overflow:hidden; cursor:pointer; background:#111; }
-.stage svg { display:block; width:100%; height:100%; overflow:visible; }
-.stage text, .peek text { font:800 30px "Public Sans",system-ui,sans-serif; }
-.stage .s { font-size:20px; font-weight:600; }
-dialog { border:2px solid var(--ink); border-radius:1rem; padding:1.25rem; width:min(92vw,30rem); color:var(--ink); }
-dialog::backdrop { background:rgb(0 0 0 / .6); }
-.niches { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin:1rem 0; }
-.niches .btn { flex-direction:column; gap:.4rem; padding:.6rem; } .niches svg { width:100%; height:5rem; border-radius:.4rem; }
-@media (max-width:350px), (max-height:640px) { .door .peek { display:none; } }
-@media (max-width:350px) { .feed-bar { padding:.5rem .4rem; gap:.3rem; } .feed-bar .btn { padding:.3rem .5rem; } nav a { font-size:.95rem; } }
-/* Motion: the still state is the finished frame, so reduced motion and pause both show it */
-.hopA,.hopB,.grow,.coin { animation-duration:5s; animation-iteration-count:infinite; animation-timing-function:ease-in-out; }
-.hopA { animation-name:hopA; } .hopB { animation-name:hopB; }
-@keyframes hopA { 0%,100% { transform:translateY(0) } 25% { transform:translateY(-40px) } 65% { transform:translateY(40px) } }
-@keyframes hopB { 0%,100% { transform:translateY(0) } 25% { transform:translateY(-52px) } 65% { transform:translateY(52px) } }
-.grow { transform-box:fill-box; transform-origin:bottom; animation-name:grow; animation-delay:var(--d,0s); animation-fill-mode:backwards; }
-@keyframes grow { 0% { transform:scaleY(0) } 18%,100% { transform:scaleY(1) } }
-.coin { animation-name:coin; }
-@keyframes coin { 0% { transform:translate(-120px,-60px) } 30%,100% { transform:none } }
-.card:not(.on) .stage * { animation-play-state:paused!important; }
-.paused * { animation:none!important; }
-@media (prefers-reduced-motion:reduce) { * { animation:none!important; scroll-behavior:auto!important; } }
-@media (min-width:811px) {
-  nav { inset:0 0 auto; height:var(--bar); padding:0 1.5rem; justify-content:flex-end; gap:.5rem; border:0; border-bottom:2px solid var(--ink); }
-  nav a { flex:0 0 auto; padding:0 1rem; }
-  main { padding:var(--bar) 0 0; }
-  .doors { grid-template:1fr / 1fr 1fr; } .doors .brand { display:none; } nav a.logo { display:grid; margin-right:auto; font-weight:800; font-size:1.25rem; }
-  .door { padding:2.5rem; } .door p { font-size:1.35rem; } .door .peek { height:58%; right:2.5rem; }
-  .spot .stage { height:min(78dvh,42rem); width:auto; aspect-ratio:9/16; max-width:none; }
-  .spot { grid-template-columns:auto minmax(16rem,32rem); gap:2.5rem; align-items:start; }
-  .feed { height:calc(100dvh - var(--bar)); } .feed-bar { top:var(--bar); }
-  .card { grid-template:1fr / minmax(0,5fr) minmax(20rem,4fr); align-items:center; }
-  .card .stage { width:auto; aspect-ratio:9/16; max-height:calc(100dvh - var(--bar) - 2rem); justify-self:end; border-radius:1rem; margin:1rem; }
-  .card .info { padding:2rem; max-width:30rem; gap:1.1rem; } .card .info h2 { font-size:2rem; } .card .more { display:block; }
-  .quiz { display:grid; grid-template:auto / minmax(0,36rem); justify-content:center; }
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav aria-label="Main"></nav>
+<header class="bar">
+  <div class="bar-row"><a class="logo" href="#/">FinLens</a><span class="here" aria-hidden="true"></span><button data-search aria-expanded="false" aria-controls="find">Search</button><button data-menu aria-haspopup="dialog">Menu</button></div>
+  <div class="find" id="find"><div></div></div>
+</header>
+<nav class="dock" aria-label="Main"></nav>
+<div class="pull" aria-hidden="true">1¢</div>
+<div class="toast" role="status"></div>
 <main id="app"></main>
+<div class="fab"><ul id="fab-list"></ul><button data-fab aria-label="Quick actions" aria-expanded="false" aria-controls="fab-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></div>
+<dialog id="menu" aria-label="Menu"></dialog>
 <dialog id="pick" aria-labelledby="pick-h"><h2 id="pick-h">Pick your niche</h2><div class="niches"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
 <script src="clips.js"></script>
-<script>
-const DOOR = { companies:{ name:"Companies", tone:"lime", line:"See how a business makes its money." },
-               concepts:{ name:"Concepts", tone:"blue", line:"Get money words without the textbook." } };
-const day = iso => new Date(iso + "T12:00").toLocaleDateString("en-GB", { day:"numeric", month:"long", year:"numeric" });
-let ITEMS = [], FEED = [];
-const byId = new Map();
-function makeItems(companies, concepts) {
-  const withClip = (x, clip) => { if (clip) { [x.scene, x.hook, x.facts] = clip; x.niche = SCENE_NICHE[x.scene]; } return x; };
-  const terms = Object.entries(concepts).map(([id, t]) => withClip({ id, door:"concepts", name:t.term, tag:t.category, hook:t.one_liner, mean:t.one_liner, quiz:t.quiz, related:t.related || [], sources:t.sources || [],
-    read:[["In plain English", t.explanation], ["An example", t.example], ["The formula", t.formula], ["The common mistake", t.common_mistake]].filter(r => r[1]) }, Object.hasOwn(CONCEPT_CLIPS, id) && CONCEPT_CLIPS[id]));
-  const firms = Object.entries(companies).map(([id, c]) => { const clip = companyClip(id, c);
-    return withClip({ id, door:"companies", name:c.name, tag:[id, c.sector].filter(Boolean).join(", "), hook:c.about, mean:clip ? clip[3] : c.about, risk:c.risk, as_of:c.as_of, related:[], sources:["Yahoo Finance"],
-      read:[["What it does", c.about], ...c.cards.map(k => [`${k.label}: ${k.value}`, k.hint]), ["What does it cost?", c.valuation], ["What could go wrong?", c.risk]].filter(r => r[1]) }, clip); });
-  // One concept, then one company, for as long as both last
-  const seen = new Set(), clips = [terms, firms].map(l => l.filter(x => x.scene && !seen.has(x.read[0][1]) && seen.add(x.read[0][1]))), mixed = []; // two share classes, one clip
-  for (let i = 0; i < Math.max(...clips.map(l => l.length)); i++) clips.forEach(l => l[i] && mixed.push(l[i]));
-  FEED = mixed;
-  ITEMS = [...new Set([...mixed, ...terms, ...firms])];
-  ITEMS.forEach(x => byId.set(x.id, x));
-}
-
-const ART = {
- cars:`<rect width="160" height="80" fill="#26303a"/><g transform="translate(78 54)">${car("#ff5a36")}</g>`,
- perfume:`<rect width="160" height="80" fill="#f4b6a6"/><rect x="58" y="26" width="44" height="46" rx="6" fill="#fff"/><rect x="58" y="46" width="44" height="26" rx="6" fill="#d9683c"/><rect x="71" y="10" width="18" height="14" fill="#111"/>`,
- monsters:`<rect width="160" height="80" fill="#2f8f6b"/><path d="M48 76q0-52 32-52t32 52z" fill="#ffd447"/><path d="M56 34l-8-22 20 14zM104 34l8-22-20 14z" fill="#ffd447"/><circle cx="70" cy="46" r="4"/><circle cx="90" cy="46" r="4"/>`,
- memes:`<rect width="160" height="80" fill="#fff"/><path d="M80 0v80" stroke="#111" stroke-width="3"/><circle cx="40" cy="38" r="20" fill="#ffd9b8"/><path d="M30 44q10 10 20 0" fill="none" stroke="#111" stroke-width="3"/><circle cx="120" cy="38" r="20" fill="#ffd9b8"/><path d="M110 50q10-10 20 0" fill="none" stroke="#111" stroke-width="3"/>` };
-const $ = s => document.querySelector(s), app = $("#app"), find = id => byId.get(id);
-let saved = []; try { saved = JSON.parse(localStorage.getItem("finlens-saved")) || []; } catch {}
-if (!Array.isArray(saved)) saved = [];
-const place = {}; // feed address -> clip last on screen
-let io;
-const draw = x => `<svg viewBox="0 0 360 640" aria-hidden="true">${SCENES[x.scene](x.facts)}</svg>`;
-const stage = (x, now) => `<button class="stage" data-stage="${x.id}" aria-label="Pause or play: ${esc(x.hook)}">${now ? draw(x) : ""}</button>`;
-const saveBtn = x => `<button class="btn" data-save="${x.id}" aria-pressed="${saved.includes(x.id)}">${saved.includes(x.id) ? "Saved" : "Save"}</button>`;
-const note = x => x.risk ? `<p>Risk: ${esc(x.risk)} As of ${day(x.as_of)}.</p>` : "";
-const quiz = (x, i) => { const q = x.quiz[i]; return `<h2>${esc(q.question)}</h2><div class="opts" data-quiz="${x.id}" data-n="${i}">${q.options.map((o, n) => `<button class="btn" data-ans="${n}">${esc(o)}</button>`).join("")}</div><p role="status"></p>`; };
-const SHOW = 30;
-const rows = list => (list.slice(0, SHOW).map(x => `<li><h2>${esc(x.name)}</h2><p class="muted">${esc(x.tag)}</p><p>${esc(x.hook)}</p><div class="row">${x.scene ? `<a class="btn" href="#/t/${x.id}/watch">Watch</a>` : ""}<a class="btn" href="#/t/${x.id}/read">Read</a><a class="btn" href="#/t/${x.id}/deck">Deck</a></div></li>`).join("") || `<li><p>Nothing here yet.</p></li>`) + (list.length > SHOW ? `<li><p>Showing ${SHOW} of ${list.length}. Search to find the rest.</p></li>` : "");
-
-const VIEW = {
- home:() => `<div class="doors"><div class="brand">FinLens</div>${Object.entries(DOOR).map(([k,d],i) => `<section class="door ${d.tone}"><svg class="peek" viewBox="${i ? "54 10 52 64" : "42 10 76 66"}" aria-hidden="true">${ART[i ? "perfume" : "monsters"].replace(/<rect width="160"[^>]*>/,"")}</svg><h${i+1}>${d.name}</h${i+1}><p>${d.line}</p><div class="row"><a class="btn main" href="#/scroll/${k}/all">Scroll videos</a><a class="btn" href="#/${k}">Find ${i ? "a concept" : "a company"}</a></div></section>`).join("")}</div>`,
- door:k => `<header class="top ${DOOR[k].tone}"><div><h1 tabindex="-1">${DOOR[k].name}</h1><label for="q">Find ${k === "companies" ? "an S&amp;P 500 company by name or ticker" : "a concept"}</label><input id="q" type="search" autocomplete="off"><div class="row"><a class="btn main" href="#/scroll/${k}/all">Scroll videos</a></div></div></header><div class="wrap"><ul class="list" id="list">${rows(ITEMS.filter(x => x.door === k))}</ul></div>`,
- target:(x,tab) => { const tabs = x.scene ? ["watch","read","deck"] : ["read","deck"]; if (!tabs.includes(tab)) tab = tabs[0];
-   return `<header class="top ${DOOR[x.door].tone}"><div><a href="#/${x.door}">Back to ${DOOR[x.door].name}</a><h1 tabindex="-1">${esc(x.name)}</h1><p>${esc(x.scene ? x.hook : x.tag)}</p></div></header><div class="wrap"><div class="row tabs">${tabs.map(t => `<a class="btn" ${t === tab ? 'aria-current="true"' : ""} href="#/t/${x.id}/${t}">${t[0].toUpperCase()+t.slice(1)}</a>`).join("")}</div>${
-   tab === "read" ? `<div class="read">${x.read.map(([h,p]) => `<section><h2>${esc(h)}</h2><p>${esc(p)}</p></section>`).join("")}${x.quiz ? `<section class="read">${quiz(x, 0)}</section>` : ""}${x.related.some(find) ? `<section><h2>Related</h2><div class="row">${x.related.filter(find).map(id => `<a class="btn" href="#/t/${id}/read">${esc(find(id).name)}</a>`).join("")}</div></section>` : ""}<div class="row">${saveBtn(x)}</div><p class="muted">${x.as_of ? `Figures as of ${day(x.as_of)}. ` : ""}Sources: ${esc(x.sources.join(", "))}. For learning, not investment advice.</p></div>`
- : tab === "deck" ? `<div class="slides" tabindex="0" role="region" aria-label="Deck slides, scroll sideways">${[[x.name, x.scene ? x.hook : x.mean], ...x.read].map(([h,p],i) => `<section class="slide ${i ? "" : DOOR[x.door].tone}"><h2>${esc(h)}</h2><p>${esc(p)}</p></section>`).join("")}</div><div class="row"><a class="btn main" href="decks/${x.id}.pptx" download>Download PowerPoint</a></div><p class="muted" style="margin-top:1rem">The PowerPoint is laid out as a full pitch deck.${x.as_of ? ` Figures as of ${day(x.as_of)}.` : ""} For learning, not investment advice.</p>`
- : `<div class="spot">${stage(x, true)}<div class="read"><section><h2>What it means</h2><p>${esc(x.mean)}</p></section>${note(x)}<div class="row">${saveBtn(x)}<a class="btn" href="#/scroll/${x.door}/${x.niche}">More ${NICHE[x.niche].toLowerCase()}</a></div><p class="muted">For learning, not investment advice.</p></div></div>`}</div>`; },
- scroll:(d,n) => { const list = FEED.filter(x => (d === "all" || x.door === d) && (n === "all" || x.niche === n));
-   const cards = list.flatMap(x => [`<article class="card">${stage(x)}<div class="info"><h2>${esc(x.name)}: ${esc(x.hook)}</h2><p class="more">${esc(x.mean)}</p>${note(x)}<div class="row"><a class="btn" href="#/t/${x.id}/read">Read it</a><a class="btn" href="#/t/${x.id}/deck">See deck</a>${saveBtn(x)}</div></div></article>`, ...(x.quiz ? [`<article class="card quiz">${quiz(x, 0)}</article>`] : [])]);
-   if (!cards.length) cards.push(`<article class="card quiz"><h2>No ${NICHE[n].toLowerCase()} clips for ${DOOR[d].name.toLowerCase()} yet</h2><div class="row"><a class="btn" href="#/scroll/${d}/all">Show every niche</a></div></article>`);
-   return `<div class="feed-bar"><div class="row" style="gap:.4rem">${Object.entries(DOOR).map(([k,v]) => `<a class="btn" ${d === k ? 'aria-current="true"' : ""} href="#/scroll/${d === k ? "all" : k}/${n}">${v.name}</a>`).join("")}</div><button class="btn" data-pick>${n === "all" ? "Niche" : NICHE[n]}</button></div><h1 tabindex="-1" style="position:absolute;clip-path:inset(50%)">Video feed</h1><div class="feed" tabindex="0" role="region" aria-label="Video feed">${cards.join("")}</div>`; },
- saved:() => `<div class="wrap"><h1 tabindex="-1" style="font-size:2.6rem">Saved</h1><ul class="list">${rows(ITEMS.filter(x => saved.includes(x.id)))}</ul></div>` };
-
-function route(first) {
-  const [a = "", b, c] = location.hash.replace(/^#\//,"").split("/");
-  const has = Object.hasOwn, door = has(DOOR, b) ? b : "all", niche = has(NICHE, c) ? c : "all";
-  app.innerHTML = has(DOOR, a) ? VIEW.door(a) : a === "t" && find(b) ? VIEW.target(find(b), c) : a === "scroll" ? VIEW.scroll(door, niche) : a === "saved" ? VIEW.saved() : VIEW.home();
-  const here = a === "t" && find(b) ? find(b).door : a === "scroll" ? door : a;
-  $("nav").innerHTML = `<a class="logo" href="#/">FinLens</a>` + [["","Home"],["companies","Companies"],["concepts","Concepts"],["saved","Saved"]].map(([k,t]) => `<a href="#/${k}" ${k === here ? 'aria-current="page"' : ""}>${t}</a>`).join("");
-  if (first !== true) { scrollTo(0,0); $("h1[tabindex]")?.focus({ preventScroll:true }); }
-  io?.disconnect();
-  const feed = $(".feed"), at = location.hash;
-  if (feed) { feed.scrollTop = (place[at] || 0) * feed.clientHeight; 
-    // Draw only the clip on screen and its neighbours; hundreds of drawn scenes would slow a phone
-    const show = el => { const near = [el.previousElementSibling, el, el.nextElementSibling]; feed.querySelectorAll(".stage svg").forEach(v => near.includes(v.closest(".card")) || v.remove()); near.forEach(c => { const b = c?.querySelector(".stage:empty"); if (b) b.innerHTML = draw(find(b.dataset.stage)); }); };
-    show(feed.children[place[at] || 0]);
-    io = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle("on", e.isIntersecting); if (e.isIntersecting) { place[at] = [...feed.children].indexOf(e.target); show(e.target); } }), { root:feed, threshold:.6 }); feed.querySelectorAll(".card").forEach(el => io.observe(el)); }
-  const q = $("#q"); if (q) q.oninput = () => { const s = q.value.trim().toLowerCase(); const hits = ITEMS.filter(x => x.door === a && `${x.name} ${x.id} ${x.tag} ${x.hook}`.toLowerCase().includes(s)); const rank = x => x.id.toLowerCase() === s ? 0 : x.name.toLowerCase().startsWith(s) ? 1 : x.name.toLowerCase().includes(s) ? 2 : 3; $("#list").innerHTML = rows(s ? hits.sort((m, n) => rank(m) - rank(n)) : hits); };
-}
-document.addEventListener("click", e => {
-  const t = e.target.closest("button"); if (!t) return;
-  if ("stage" in t.dataset) t.classList.toggle("paused");
-  else if (t.dataset.save) { const id = t.dataset.save, on = !saved.includes(id); saved = on ? [...saved, id] : saved.filter(x => x !== id); try { localStorage.setItem("finlens-saved", JSON.stringify(saved)); } catch {} t.setAttribute("aria-pressed", on); t.textContent = on ? "Saved" : "Save"; }
-  else if ("pick" in t.dataset) { const d = location.hash.split("/")[2] || "all"; $(".niches").innerHTML = Object.entries(NICHE).map(([k,v]) => `<button class="btn" data-niche="${k}" data-door="${d}"><svg viewBox="0 0 160 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[k]}</svg>${v}</button>`).join("") + `<button class="btn" style="grid-column:1/-1" data-niche="all" data-door="${d}">Every niche</button>`; $("#pick").showModal(); }
-  else if (t.dataset.niche) { $("#pick").close(); location.hash = `#/scroll/${t.dataset.door}/${t.dataset.niche}`; }
-  else if (t.dataset.ans) { const box = t.parentElement, q = find(box.dataset.quiz).quiz[box.dataset.n], ok = +t.dataset.ans === q.answer; box.querySelectorAll("[data-ans]").forEach((b,i) => { b.disabled = true; if (i === q.answer) b.classList.add("right"); }); if (!ok) t.classList.add("wrong"); box.nextElementSibling.textContent = (ok ? "Right. " : "Not quite. ") + q.explanation; }
-});
-const load = name => fetch(`data/${name}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-Promise.all([load("companies"), load("concepts")]).then(data => { makeItems(...data); addEventListener("hashchange", route); route(true); })
-  .catch(err => { console.error(err); app.innerHTML = `<div class="wrap"><h1>FinLens did not load</h1><p>Check your connection, then reload the page.</p></div>`; });
-</script>
+<script src="story.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

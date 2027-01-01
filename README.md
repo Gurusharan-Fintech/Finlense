@@ -63,12 +63,26 @@ Set optional keys in `.env` for local runs. On Streamlit Cloud, put the same key
 The new public site is plain HTML with no server. It covers the S&P 500 and all 210 concepts.
 
 ```bash
-python scripts/refresh_companies.py   # fetch company facts from Yahoo Finance (about 2 minutes)
+python scripts/refresh_fundamentals.py   # company figures from SEC filings (about 10 minutes)
+python scripts/refresh_profiles.py       # descriptions, websites and investor links (about 5 minutes, run now and then)
 python scripts/build_site.py          # build _site/ with every PowerPoint (--no-decks is faster)
 python -m http.server -d _site        # open http://localhost:8000
 ```
 
 `.github/workflows/site.yml` tests, builds and publishes it to GitHub Pages on every push to `main`, and refreshes the figures after each US trading day. It needs one setting: repository Settings, Pages, Source: GitHub Actions.
+
+Each company page has a **Dashboard** tab: stock chart, key numbers, yearly and quarterly results, what it owns and owes, and links to investor relations and official filings.
+
+| Shown on the website | Source | Terms |
+|---|---|---|
+| Sales, profit, cash, debt | SEC filings | Free to reuse, credit the SEC |
+| Stock chart, about 15 minutes behind | TradingView widget | Free with its branding. Ask TradingView before adding ads or payments |
+| Descriptions | Wikipedia | CC BY-SA 4.0, credit and link required |
+| Company websites | Wikidata | CC0 |
+
+The website shows no Yahoo data. The Streamlit app still does.
+
+`site/index.html` is the page shell, `style.css` the design, `app.js` the pages and navigation, and `story.js` the coins on the home page.
 
 Clips are drawn in the browser by five reusable scenes in `site/clips.js`. They have no sound yet.
 
@@ -108,7 +122,8 @@ data/
   sp500.csv                    S&P 500 constituents
   us_tickers.csv               All US-listed tickers
   terms.json                   Seed terms and quiz question data
-  companies.json               S&P 500 facts for the website
+  fundamentals.json            Company figures from SEC filings, for the website
+  profiles.json                Descriptions, websites and investor links, for the website
   niches.json                  Active niches and refresh cadence
   niche_proposals.json         Pending niche proposals awaiting approval
   videos.json                  Video registry (local MP4 and YouTube IDs)
@@ -117,7 +132,8 @@ static/
 scripts/
   refresh_sp500.py             Rebuild S&P 500 list
   refresh_us_tickers.py        Rebuild US ticker list
-  refresh_companies.py         Fetch S&P 500 facts for the website
+  refresh_fundamentals.py      Fetch company figures from the SEC
+  refresh_profiles.py          Fetch descriptions, websites and investor links
   build_site.py                Build the website into _site/
   generate_videos.py           Batch render analogy videos
   refresh_niches.py            Propose or approve niches every 14 days
