@@ -2,6 +2,21 @@
 
 Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
 
+## 2027-01-01 CST (+0800) — Quicker home page, glass cards and concepts by job
+- Prompt: faster scroll animation that finishes within three scrolls, a simpler opening with the doors earlier, glass cards that stay neo-brutalist, a card dashboard, and concepts sorted by profession and by use.
+- Opening: says what FinLens does and shows both doors on the first screen. Each scroll step plays a full, timed move, so two clicks of a mouse wheel finish it. The company picker moved further down the page.
+- One card style everywhere: frosted white, ink outline, hard shadow, and a lift when the pointer is over it. Companies, concepts, saved items and the dashboard all use it.
+- Companies: cards in a grid, biggest sales first, with what each keeps from $1, a small sales chart and a Save button. Sector links above.
+- Dashboard: cards for price, where $1 goes, the risk, key numbers with five-year bars, results and official sources.
+- Concepts: 14 job areas, and a second sort by use: Must know, Everyday words, On the job, Deep cuts, Warning signs, Wild names and Has a formula. A concept can belong to several jobs.
+- Filters: one panel with live counts. Concepts filter by job, kind of word, difficulty, clip and saved. Companies filter by sector, yearly sales, cents kept from $1, sales growth, recent report, clip and saved. Both can be reordered, and active filters show as removable buttons.
+- Smoother: coins are redrawn only while they move, sample clips play only while pointed at, and sections off screen wait to be drawn.
+- SEC test: a manual run on GitHub updated 503 of 503 companies with no failures, so the daily update can stay on GitHub.
+- The website is now the only public app. Streamlit is no longer used for hosting. The old Streamlit files are still in the repo because they hold PDF and Excel exports the website does not have.
+- Files: `data/concept_groups.json`, `scripts/build_site.py`, `site/app.js`, `site/story.js`, `site/style.css`, `tests/test_site.py`, `README.md`, `BUILD_PLAN.md`, `log.md`.
+- Why: the old opening tied every movement to scroll distance and took about 28 wheel clicks, and it did not say what the app was.
+- How to see it: open the home page and scroll twice, then open Companies and Concepts.
+
 ## 2027-01-01 CST (+0800) — Coins no longer cover the home page text
 - Prompt: push to main (found while checking the live site).
 - The coins now start below the text, and headings shrink in short windows.

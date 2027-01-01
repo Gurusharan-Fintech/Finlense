@@ -56,7 +56,9 @@ On Windows, copy `.env.example` to `.env` instead of using `cp`:
 copy .env.example .env
 ```
 
-Set optional keys in `.env` for local runs. On Streamlit Cloud, put the same keys in **Settings -> Secrets** (`.streamlit/secrets.toml`). Both `.env` and `.streamlit/secrets.toml` are gitignored, so secrets stay out of the repo. Only `.env.example` and `.streamlit/secrets.toml.example` are tracked.
+This starts the old Streamlit pages on your own computer. The public app is the [website](https://gurusharan-fintech.github.io/Finlense/).
+
+Set optional keys in `.env` for local runs, or in `.streamlit/secrets.toml`. Both `.env` and `.streamlit/secrets.toml` are gitignored, so secrets stay out of the repo. Only `.env.example` and `.streamlit/secrets.toml.example` are tracked.
 
 ## Website
 
@@ -80,7 +82,9 @@ Each company page has a **Dashboard** tab: stock chart, key numbers, yearly and 
 | Descriptions | Wikipedia | CC BY-SA 4.0, credit and link required |
 | Company websites | Wikidata | CC0 |
 
-The website shows no Yahoo data. The Streamlit app still does.
+The website shows no Yahoo data. The old Streamlit pages still do, so they are for local use only.
+
+`data/concept_groups.json` sorts the concepts by job and by use. Edit it to move a word; a test checks that no concept is left out.
 
 `site/index.html` is the page shell, `style.css` the design, `app.js` the pages and navigation, and `story.js` the coins on the home page.
 

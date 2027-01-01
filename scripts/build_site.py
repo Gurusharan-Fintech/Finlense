@@ -132,7 +132,7 @@ def load_companies() -> dict[str, dict]:
             "about": profile.get("about") or f"{row['name']} is a {row['sub_industry']} company based in {row['hq']}.",
             "source": profile.get("source", ""), "website": profile.get("website", ""), "investors": profile.get("investors", ""),
             "chart": f"{exchange}:{row['symbol']}", "as_of": record["balance"]["end"], "missing_period": record["missing_period"],
-            "cards": cards(record, k), "risk": risk_line(k), "margin": k["margin"], "sales": k["sales"] or 0,
+            "cards": cards(record, k), "risk": risk_line(k), "margin": k["margin"], "growth": k["growth"], "sales": k["sales"] or 0,
             "annual": record["annual"], "quarters": record["quarters"][-5:], "balance": record["balance"], "filings": record["filings"],
         }
     return dict(sorted(pages.items(), key=lambda item: -item[1]["sales"]))
@@ -153,6 +153,7 @@ def build(out: Path, decks: bool = True) -> tuple[int, int]:
     (out / "data").mkdir(exist_ok=True)
     write_json(out / "data" / "companies.json", companies)
     write_json(out / "data" / "concepts.json", {t["id"]: {k: t.get(k) for k in TERM_FIELDS} for t in terms})
+    shutil.copy(ROOT / "data" / "concept_groups.json", out / "data")
     if decks:
         (out / "decks").mkdir(exist_ok=True)
         with ProcessPoolExecutor(4) as pool:

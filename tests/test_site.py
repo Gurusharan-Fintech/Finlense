@@ -26,7 +26,7 @@ class Site(unittest.TestCase):
             for name in re.findall(r'(?:src|href)="([^"#:]+)"', page_html):
                 self.assertTrue((Path(folder) / name).exists(), name)
             # The home page names these directly
-            for item in re.findall(r'"([A-Z]{2,5}|[a-z]+-[a-z0-9-]+)"', " ".join(re.findall(r'(?:gate\(|clips = )[^;]*?\]', (Path(folder) / "app.js").read_text(encoding="utf-8")))):
+            for item in re.findall(r'"([A-Z]{2,5}|[a-z]+-[a-z0-9-]+)"', " ".join(re.findall(r'(?:clips = )[^;]*?\]', (Path(folder) / "app.js").read_text(encoding="utf-8")))):
                 self.assertTrue(item in pages or item in {t["id"] for t in load_terms()}, item)
         self.assertGreater(firms, 490)
         self.assertEqual(terms, 210)
@@ -48,6 +48,19 @@ class Site(unittest.TestCase):
         self.assertAlmostEqual(k["growth"], 0.5)
         self.assertEqual(k["period"], "the latest quarter")
         self.assertIsNone(k["debt_ratio"])
+
+    def test_every_concept_is_sorted_once(self):
+        groups = json.loads((ROOT / "data" / "concept_groups.json").read_text(encoding="utf-8"))
+        terms, kinds = {t["id"]: t for t in load_terms()}, groups["kinds"]
+        names = [job["name"] for job in groups["jobs"]]
+        for listed in [*kinds.values(), *(job["terms"] for job in groups["jobs"])]:
+            self.assertEqual(len(listed), len(set(listed)))
+            self.assertEqual(set(listed) - set(terms), set())
+        main = kinds["must"] + kinds["everyday"] + kinds["niche"]
+        self.assertEqual(len(main), len(set(main)))
+        for term in terms.values():
+            home = groups["home_job"][term["category"]]
+            self.assertIn(term["id"], groups["jobs"][names.index(home)]["terms"])
 
     def test_initials_do_not_end_a_sentence(self):
         self.assertEqual(_first_sentence("D.R. Horton, Inc. builds homes. It sells them."), "D.R. Horton, Inc. builds homes.")

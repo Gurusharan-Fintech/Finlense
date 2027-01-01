@@ -1,0 +1,93 @@
+{
+ "_note": "How the website sorts concepts. A concept can sit in several jobs. must, everyday and niche never overlap; anything in none of them shows as On the job. Both are editorial choices.",
+ "home_job": {
+  "Investment Banking": "Investment banking",
+  "Private Equity": "Private equity",
+  "Quant": "Quant finance",
+  "Accounting": "Accounting",
+  "Corporate Finance": "Corporate finance",
+  "Markets & Trading": "Trading",
+  "Economics": "Economics",
+  "Personal Finance": "Financial planning",
+  "Fintech": "Fintech"
+ },
+ "jobs": [
+  {
+   "name": "Finance basics",
+   "line": "Everything to know before you start finance.",
+   "terms": ["pf-compound-interest", "pf-index-fund", "pf-liquidity", "pf-savings-rate", "pf-50-30-20-rule", "pf-emergency-fund", "pf-asset-allocation", "econ-inflation", "econ-interest-rates", "econ-gdp", "econ-recession", "econ-opportunity-cost", "econ-unemployment-rate", "mkt-market-order", "mkt-limit-order", "mkt-trading-volume", "mkt-liquidity", "mkt-volatility", "mkt-bid-ask-spread", "acct-gross-margin", "acct-eps", "acct-free-cash-flow", "cf-price-to-earnings", "cf-sunk-cost", "ib-ipo", "ib-credit-rating", "fin-fractional-shares", "fin-digital-wallet"]
+  },
+  {
+   "name": "Investment banking",
+   "line": "Helping companies raise money, merge and sell.",
+   "terms": ["ib-ipo", "ib-book-building", "ib-underwriting", "ib-follow-on-offering", "ib-private-placement", "ib-greenshoe", "ib-spac", "ib-pitch-book", "ib-tender-offer", "ib-due-diligence", "ib-merger-agreement", "ib-hostile-takeover", "ib-poison-pill", "ib-synergy", "ib-debt-syndication", "ib-senior-secured-debt", "ib-high-yield-bond", "ib-covenant", "ib-credit-rating", "ib-bridge-loan", "ib-accretive-acquisition", "ib-dcf", "ib-terminal-value", "ib-comparable-companies", "ib-precedent-transactions", "ib-wacc", "ib-fairness-opinion", "ib-sell-side-advisory", "ib-buy-side-advisory", "ib-engagement-letter", "cf-enterprise-value", "cf-ev-ebitda", "cf-sensitivity-analysis", "cf-sum-of-the-parts", "cf-capital-structure", "acct-ebitda", "acct-goodwill", "pe-leveraged-buyout", "pe-sources-and-uses"]
+  },
+  {
+   "name": "Private equity",
+   "line": "Buying companies, improving them and selling them on.",
+   "terms": ["pe-leveraged-buyout", "pe-management-buyout", "pe-lbo-model", "pe-sources-and-uses", "pe-debt-paydown", "pe-rollover-equity", "pe-add-on-acquisition", "pe-carve-out", "pe-exit-strategy", "pe-capital-call", "pe-carried-interest", "pe-preferred-return", "pe-limited-partner", "pe-general-partner", "pe-commitment", "pe-waterfall", "pe-catch-up", "pe-clawback", "pe-management-fee", "pe-vintage-year", "pe-irr", "pe-moic", "pe-net-irr", "pe-dpi", "pe-tvpi", "pe-public-market-equivalent", "pe-growth-equity", "pe-minority-investment", "pe-growth-recapitalization", "pe-secondary-transaction", "acct-ebitda", "cf-enterprise-value", "cf-ev-ebitda", "cf-irr", "cf-financial-leverage", "ib-due-diligence", "ib-senior-secured-debt", "ib-covenant", "ib-high-yield-bond", "acct-free-cash-flow", "acct-working-capital"]
+  },
+  {
+   "name": "Quant finance",
+   "line": "Using maths and code to find and test trades.",
+   "terms": ["quant-alpha", "quant-beta", "quant-factor-model", "quant-fama-french", "quant-momentum", "quant-information-coefficient", "quant-z-score", "quant-sharpe-ratio", "quant-var", "quant-expected-shortfall", "quant-volatility", "quant-correlation", "quant-drawdown", "quant-sortino-ratio", "quant-backtesting", "quant-lookahead-bias", "quant-survivorship-bias", "quant-overfitting", "quant-walk-forward", "quant-slippage", "quant-mean-reversion", "quant-pairs-trading", "quant-statistical-arbitrage", "quant-trend-following", "quant-risk-parity", "quant-portfolio-optimization", "quant-monte-carlo", "quant-geometric-brownian-motion", "quant-stochastic-calculus", "quant-bootstrapping", "mkt-slippage", "mkt-delta", "mkt-gamma", "mkt-theta", "mkt-vega", "mkt-order-book", "mkt-market-maker"]
+  },
+  {
+   "name": "Accounting",
+   "line": "Recording what a business earns, owns and owes.",
+   "terms": ["acct-revenue-recognition", "acct-accrual-accounting", "acct-accrued-expenses", "acct-deferred-revenue", "acct-depreciation", "acct-amortization", "acct-ebitda", "acct-gross-margin", "acct-eps", "acct-impairment", "acct-accounts-receivable", "acct-accounts-payable", "acct-inventory", "acct-goodwill", "acct-working-capital", "acct-shareholders-equity", "acct-prepaid-expenses", "acct-current-ratio", "acct-cash-flow-statement", "acct-free-cash-flow", "acct-operating-cash-flow", "acct-capital-expenditures", "acct-cash-conversion-cycle", "acct-maintenance-capex", "acct-indirect-method", "cf-tax-shield"]
+  },
+  {
+   "name": "Corporate finance",
+   "line": "Deciding how a company spends and raises money.",
+   "terms": ["cf-enterprise-value", "cf-dcf", "cf-terminal-value", "cf-comparable-companies", "cf-precedent-transactions", "cf-ev-ebitda", "cf-price-to-earnings", "cf-sum-of-the-parts", "cf-sensitivity-analysis", "cf-npv", "cf-irr", "cf-payback-period", "cf-discounted-payback", "cf-profitability-index", "cf-hurdle-rate", "cf-incremental-cash-flow", "cf-sunk-cost", "cf-real-options", "cf-capital-structure", "cf-wacc", "cf-modigliani-miller", "cf-cost-of-equity", "cf-cost-of-debt", "cf-tax-shield", "cf-financial-leverage", "acct-capital-expenditures", "acct-maintenance-capex", "acct-working-capital", "acct-cash-conversion-cycle", "acct-free-cash-flow", "ib-credit-rating"]
+  },
+  {
+   "name": "Trading",
+   "line": "Buying and selling in live markets.",
+   "terms": ["mkt-market-order", "mkt-limit-order", "mkt-stop-order", "mkt-stop-limit-order", "mkt-good-till-cancelled", "mkt-day-order", "mkt-trailing-stop", "mkt-bid-ask-spread", "mkt-market-maker", "mkt-order-book", "mkt-liquidity", "mkt-slippage", "mkt-trading-volume", "mkt-margin-call", "mkt-margin-account", "mkt-short-squeeze", "mkt-short-interest", "mkt-short-borrow-fee", "mkt-short-selling", "mkt-volatility", "mkt-delta", "mkt-gamma", "mkt-theta", "mkt-vega", "mkt-beta", "quant-volatility", "quant-momentum", "quant-mean-reversion", "quant-trend-following", "quant-pairs-trading", "quant-drawdown", "quant-slippage"]
+  },
+  {
+   "name": "Equity research",
+   "line": "Working out what a share is worth, and why.",
+   "terms": ["acct-revenue-recognition", "acct-deferred-revenue", "acct-ebitda", "acct-gross-margin", "acct-eps", "acct-free-cash-flow", "acct-operating-cash-flow", "acct-cash-flow-statement", "acct-working-capital", "acct-goodwill", "acct-impairment", "cf-enterprise-value", "cf-dcf", "cf-terminal-value", "cf-comparable-companies", "cf-ev-ebitda", "cf-price-to-earnings", "cf-sum-of-the-parts", "cf-sensitivity-analysis", "cf-wacc", "cf-cost-of-equity", "mkt-beta", "mkt-short-interest"]
+  },
+  {
+   "name": "Asset management",
+   "line": "Investing other people's money.",
+   "terms": ["pf-index-fund", "pf-expense-ratio", "pf-asset-allocation", "quant-alpha", "quant-beta", "quant-sharpe-ratio", "quant-sortino-ratio", "quant-volatility", "quant-correlation", "quant-drawdown", "quant-factor-model", "quant-fama-french", "quant-risk-parity", "quant-portfolio-optimization", "quant-momentum", "fin-robo-advisor", "mkt-liquidity"]
+  },
+  {
+   "name": "Risk management",
+   "line": "Spotting what could go wrong, and how badly.",
+   "terms": ["quant-var", "quant-expected-shortfall", "quant-volatility", "quant-correlation", "quant-drawdown", "quant-monte-carlo", "quant-overfitting", "mkt-volatility", "mkt-beta", "mkt-liquidity", "mkt-margin-call", "mkt-delta", "mkt-gamma", "mkt-vega", "ib-credit-rating", "ib-covenant", "cf-financial-leverage", "cf-sensitivity-analysis", "fin-kyc-aml"]
+  },
+  {
+   "name": "Banking and lending",
+   "line": "Deciding who can borrow, and at what price.",
+   "terms": ["econ-interest-rates", "econ-federal-funds-rate", "ib-credit-rating", "ib-covenant", "ib-senior-secured-debt", "ib-debt-syndication", "ib-bridge-loan", "ib-high-yield-bond", "pf-debt-to-income-ratio", "pf-certificate-of-deposit", "pf-high-yield-savings-account", "acct-current-ratio", "cf-cost-of-debt", "cf-financial-leverage", "fin-kyc-aml", "fin-ach-transfer", "fin-payment-rails", "fin-buy-now-pay-later"]
+  },
+  {
+   "name": "Financial planning",
+   "line": "Helping people budget, save and invest.",
+   "terms": ["pf-compound-interest", "pf-expense-ratio", "pf-index-fund", "pf-asset-allocation", "pf-tax-advantaged-account", "pf-savings-rate", "pf-high-yield-savings-account", "pf-certificate-of-deposit", "pf-sinking-fund", "pf-liquidity", "pf-emergency-fund", "pf-50-30-20-rule", "pf-zero-based-budgeting", "pf-debt-snowball", "pf-debt-to-income-ratio", "econ-inflation", "econ-real-vs-nominal", "fin-robo-advisor", "fin-micro-investing"]
+  },
+  {
+   "name": "Economics",
+   "line": "How prices, jobs and interest rates move together.",
+   "terms": ["econ-inflation", "econ-cpi", "econ-real-vs-nominal", "econ-opportunity-cost", "econ-price-elasticity", "econ-federal-funds-rate", "econ-quantitative-easing", "econ-interest-rates", "econ-money-supply", "econ-open-market-operations", "econ-recession", "econ-gdp", "econ-unemployment-rate", "econ-fiscal-policy", "econ-stagflation"]
+  },
+  {
+   "name": "Fintech",
+   "line": "Building the apps and systems that move money.",
+   "terms": ["fin-ach-transfer", "fin-payment-rails", "fin-real-time-payments", "fin-digital-wallet", "fin-stablecoin", "fin-buy-now-pay-later", "fin-open-banking", "fin-kyc-aml", "fin-account-aggregation", "fin-embedded-finance", "fin-robo-advisor", "fin-tokenization", "fin-fractional-shares", "fin-micro-investing", "fin-decentralized-finance"]
+  }
+ ],
+ "kinds": {
+  "must": ["ib-ipo", "ib-due-diligence", "ib-synergy", "ib-dcf", "ib-comparable-companies", "ib-precedent-transactions", "ib-wacc", "ib-underwriting", "pe-leveraged-buyout", "pe-irr", "pe-moic", "pe-exit-strategy", "pe-limited-partner", "pe-general-partner", "pe-carried-interest", "quant-alpha", "quant-beta", "quant-volatility", "quant-correlation", "quant-sharpe-ratio", "quant-backtesting", "quant-overfitting", "quant-drawdown", "quant-var", "acct-accrual-accounting", "acct-revenue-recognition", "acct-depreciation", "acct-ebitda", "acct-working-capital", "acct-shareholders-equity", "acct-cash-flow-statement", "acct-free-cash-flow", "acct-eps", "cf-enterprise-value", "cf-dcf", "cf-npv", "cf-wacc", "cf-capital-structure", "cf-ev-ebitda", "mkt-liquidity", "mkt-limit-order", "mkt-market-order", "mkt-bid-ask-spread", "mkt-volatility", "mkt-beta", "mkt-short-selling", "econ-gdp", "econ-inflation", "econ-interest-rates", "econ-opportunity-cost", "pf-compound-interest", "pf-asset-allocation", "pf-index-fund", "pf-liquidity", "fin-payment-rails", "fin-kyc-aml"],
+  "everyday": ["acct-gross-margin", "acct-inventory", "cf-price-to-earnings", "cf-sunk-cost", "cf-payback-period", "ib-credit-rating", "mkt-trading-volume", "econ-cpi", "econ-recession", "econ-unemployment-rate", "econ-real-vs-nominal", "econ-fiscal-policy", "econ-federal-funds-rate", "pf-expense-ratio", "pf-savings-rate", "pf-high-yield-savings-account", "pf-certificate-of-deposit", "pf-emergency-fund", "pf-50-30-20-rule", "pf-zero-based-budgeting", "pf-sinking-fund", "pf-tax-advantaged-account", "pf-debt-snowball", "pf-debt-to-income-ratio", "fin-ach-transfer", "fin-real-time-payments", "fin-digital-wallet", "fin-buy-now-pay-later", "fin-fractional-shares", "fin-micro-investing", "fin-robo-advisor"],
+  "niche": ["ib-greenshoe", "ib-poison-pill", "ib-spac", "ib-tender-offer", "ib-debt-syndication", "ib-fairness-opinion", "ib-bridge-loan", "pe-catch-up", "pe-clawback", "pe-public-market-equivalent", "pe-tvpi", "pe-dpi", "pe-rollover-equity", "pe-growth-recapitalization", "pe-preferred-return", "quant-fama-french", "quant-information-coefficient", "quant-expected-shortfall", "quant-walk-forward", "quant-statistical-arbitrage", "quant-risk-parity", "quant-geometric-brownian-motion", "quant-stochastic-calculus", "quant-sortino-ratio", "quant-bootstrapping", "acct-indirect-method", "acct-cash-conversion-cycle", "acct-impairment", "acct-maintenance-capex", "cf-real-options", "cf-modigliani-miller", "cf-sum-of-the-parts", "cf-profitability-index", "cf-discounted-payback", "mkt-gamma", "mkt-vega", "mkt-theta", "mkt-short-borrow-fee", "mkt-good-till-cancelled", "econ-quantitative-easing", "econ-open-market-operations", "econ-stagflation", "econ-price-elasticity", "fin-tokenization", "fin-decentralized-finance"],
+  "warning": ["mkt-margin-call", "mkt-short-squeeze", "mkt-slippage", "ib-covenant", "ib-high-yield-bond", "acct-impairment", "cf-financial-leverage", "econ-recession", "econ-stagflation", "econ-inflation", "pf-debt-to-income-ratio", "quant-drawdown", "quant-overfitting", "quant-lookahead-bias", "quant-survivorship-bias", "quant-var", "quant-expected-shortfall", "fin-buy-now-pay-later", "cf-sunk-cost"],
+  "wild": ["ib-poison-pill", "ib-greenshoe", "ib-hostile-takeover", "ib-bridge-loan", "pe-waterfall", "pe-clawback", "pe-catch-up", "pe-carried-interest", "pe-dpi", "pe-vintage-year", "mkt-short-squeeze", "mkt-gamma", "mkt-theta", "quant-monte-carlo", "quant-bootstrapping", "quant-geometric-brownian-motion", "econ-stagflation", "econ-quantitative-easing", "pf-debt-snowball", "pf-sinking-fund", "fin-stablecoin", "cf-tax-shield"]
+ }
+}
