@@ -2,6 +2,13 @@
 
 Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
 
+## 2027-01-01 CST (+0800) — Website button in the README
+- Prompt: open the new website from the GitHub README, like the Streamlit button.
+- Added an "Open FinLens" button next to the Streamlit one. It works once GitHub Pages is switched on for the repository.
+- Files: `README.md`, `log.md`.
+- Why: one click from GitHub to the site.
+- How to see it: open the repository page on GitHub and click the blue Website button.
+
 ## 2027-01-01 CST (+0800) — Public website
 - Prompt: Normal website.
 - Turned the prototype into a real site (`site/`) with 502 S&P 500 companies and all 210 concepts. Each has a Read page and a PowerPoint download. Companies with usable figures and 9 concepts also have a clip.

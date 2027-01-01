@@ -11,6 +11,7 @@ Each door also has short analogy videos in trending niches, so you can watch a c
 
 ![Python](https://img.shields.io/badge/python-3.11-blue)
 ![Streamlit](https://img.shields.io/badge/streamlit-app-success)
+[![FinLens Website](https://img.shields.io/badge/Website-Open%20FinLens-2b4eff)](https://gurusharan-fintech.github.io/Finlense/)
 [![Streamlit App](https://img.shields.io/badge/Streamlit-Live%20Demo-brightgreen?logo=streamlit)](https://finlense12345676.streamlit.app/)
 
 ## What works now (Phases 0-3)
