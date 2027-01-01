@@ -2,6 +2,14 @@
 
 Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
 
+## 2027-01-01 CST (+0800) — Coins no longer cover the home page text
+- Prompt: push to main (found while checking the live site).
+- The coins now start below the text, and headings shrink in short windows.
+- The bottom menu now fits on very small phones, where "Saved" was cut off.
+- Files: `site/story.js`, `site/style.css`, `log.md`.
+- Why: in small, short windows the coins were drawn on top of the opening text.
+- How to see it: open the home page in a window about 640 by 670.
+
 ## 2027-01-01 CST (+0800) — New home page and navigation
 - Prompt: a better hero with scroll animation and a high-end look, plus ten named navigation pieces.
 - New opening: one dollar drawn as 100 coins. Scrolling sorts them with real figures for Walmart, Apple, any company the visitor picks, then the 50/30/20 rule. Below it: the two doors, a sideways row of clips, yearly results, slides and a quiz.

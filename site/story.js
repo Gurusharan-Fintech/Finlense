@@ -37,10 +37,10 @@ function arrange(groups, box) {
 /* steps: [{ groups, blue }]. Returns { set(step, groups), stop() }. */
 function startStory(root, steps, still) {
   const canvas = root.querySelector("canvas"), g = canvas.getContext("2d"), panels = [...root.querySelectorAll(".step")];
-  const faces = {}; let W, H, plans, old = null, oldAt = 0, frame = 0, seen = true, mouse = null;
-  const box = () => W >= 811 ? { x:W * .5, y:H * .14, w:W * .46, h:H * .74 } : { x:20, y:H * .53, w:W - 40, h:Math.max(120, H * .47 - 150) };
+  const faces = {}; let W, H, top, plans, old = null, oldAt = 0, frame = 0, seen = true, mouse = null;
+  const box = () => W >= 811 ? { x:W * .5, y:H * .14, w:W * .46, h:H * .74 } : { x:20, y:top, w:W - 40, h:Math.max(90, H - 150 - top) };
   const plan = () => { plans = steps.map(s => arrange(s.groups, box())); };
-  const size = () => { const r = canvas.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; canvas.width = W * d; canvas.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); plan(); ask(); };
+  const size = () => { const r = canvas.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; top = Math.max(H * .53, ...panels.map(p => p.offsetTop + p.offsetHeight + 12)); canvas.width = W * d; canvas.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); plan(); ask(); };
   const spot = () => { const r = root.getBoundingClientRect(), at = clamp(-r.top / (r.height - innerHeight)) * (steps.length - 1), k = Math.min(steps.length - 2, Math.floor(at)), t = ease(clamp((at - k - .15) / .6)); return [k, still ? Math.round(t) : t]; };
   function paint(now) {
     frame = 0;
@@ -71,7 +71,7 @@ function startStory(root, steps, still) {
   const focus = e => { const i = panels.findIndex(p => p.contains(e.target)), [k, t] = spot(); if (i >= 0 && Math.round(k + t) !== i) scrollTo(0, root.offsetTop + (root.offsetHeight - innerHeight) * i / (steps.length - 1)); };
   const watch = new IntersectionObserver(([e]) => { seen = e.isIntersecting; ask(); }), fit = new ResizeObserver(size);
   const faced = () => { for (const t in COIN) faces[t] = coinFace(COIN[t]); };
-  faced(); size(); document.fonts?.ready.then(() => { faced(); ask(); });
+  faced(); size(); document.fonts?.ready.then(() => { faced(); size(); });
   watch.observe(root); fit.observe(canvas); addEventListener("scroll", ask, { passive:true }); root.addEventListener("pointermove", move); root.addEventListener("pointerleave", () => mouse = null); root.addEventListener("focusin", focus);
   return {
     set(step, groups) { old = still ? null : { step, plan:plans[step] }; oldAt = performance.now(); steps[step].groups = groups; plan(); ask(); },
