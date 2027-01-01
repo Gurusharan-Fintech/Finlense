@@ -8,7 +8,6 @@ from unittest.mock import patch
 
 import pandas as pd
 from pptx import Presentation
-from streamlit.testing.v1 import AppTest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -23,10 +22,6 @@ def load_script(name):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
-
-
-def page_text(at):
-    return " ".join(str(el.value) for el in at.markdown)
 
 
 class Decks(unittest.TestCase):
@@ -65,33 +60,6 @@ class Registry(unittest.TestCase):
         self.assertEqual([v["id"] for v in result], ["a", "b", "c"])
         self.assertEqual((result[0]["title"], result[0]["youtube_id"]), ("new", "yt1"))
         self.assertEqual(result[1], old[1])
-
-
-class Pages(unittest.TestCase):
-    def open_page(self, page, **state):
-        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=40)
-        for key, value in state.items():
-            at.session_state[key] = value
-        at.run()
-        at.switch_page(f"pages/{page}").run()
-        self.assertFalse(at.exception)
-        return at
-
-    def test_no_admin_text_on_analogies(self):
-        text = page_text(self.open_page("1_Analogies.py"))
-        self.assertIn("Video shelf", text)
-        for word in ("refresh_niches", "Awaiting approval", "proposals"):
-            self.assertNotIn(word, text)
-
-    def test_watch_button_only_when_a_video_exists(self):
-        def labels(at):
-            return [b.label for b in at.button]
-
-        with_video = labels(self.open_page("3_Concepts.py", selected_term_id="mkt-beta"))
-        without = labels(self.open_page("3_Concepts.py", selected_term_id="ib-book-building"))
-        self.assertIn("Watch analogy video", with_video)
-        self.assertNotIn("Watch analogy video", without)
-        self.assertFalse([x for x in with_video + without if "coming later" in x])
 
 
 if __name__ == "__main__":

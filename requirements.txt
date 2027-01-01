@@ -1,10 +1,6 @@
-streamlit
 yfinance
 pandas
 numpy
-plotly
-reportlab
-openpyxl
 python-dotenv
 python-pptx
 requests

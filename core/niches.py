@@ -4,24 +4,14 @@ from __future__ import annotations
 
 import json
 from datetime import date, datetime
-from typing import Callable, TypeVar
+from functools import cache
 
 from core.config import DATA_DIR
 
-F = TypeVar("F", bound=Callable)
 DEFAULT_CADENCE = 14
 
 
-def _cache_data(func: F) -> F:
-    try:
-        import streamlit as st
-
-        return st.cache_data(show_spinner=False)(func)
-    except Exception:
-        return func
-
-
-@_cache_data
+@cache
 def _load_niches_payload_cached() -> dict:
     path = DATA_DIR / "niches.json"
     try:

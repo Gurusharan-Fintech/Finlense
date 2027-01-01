@@ -3,23 +3,12 @@
 from __future__ import annotations
 
 import json
-from typing import Callable, TypeVar
+from functools import cache
 
 from core.config import DATA_DIR
 
-F = TypeVar("F", bound=Callable)
 
-
-def _cache_data(func: F) -> F:
-    try:
-        import streamlit as st
-
-        return st.cache_data(show_spinner=False)(func)
-    except Exception:
-        return func
-
-
-@_cache_data
+@cache
 def _load_videos_uncached() -> list[dict]:
     path = DATA_DIR / "videos.json"
     try:

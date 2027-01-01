@@ -40,19 +40,8 @@ load_dotenv()
 
 
 def get_secret(name: str, default: str = "") -> str:
-    """Return a secret from os.environ or streamlit.secrets, without logging it."""
-    value = os.environ.get(name)
-    if value:
-        return value
-    try:
-        import streamlit as st
-
-        value = st.secrets.get(name)
-        if value:
-            return str(value)
-    except Exception:
-        pass
-    return default
+    """Return a secret from the environment or .env, without logging it."""
+    return os.environ.get(name) or default
 
 
 def get_gemini_api_key() -> str:

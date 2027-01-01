@@ -2,6 +2,15 @@
 
 Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
 
+## 2027-01-01 CST (+0800) — Streamlit removed
+- Prompt: no more Streamlit, delete the old pages and push.
+- Deleted `app.py`, `pages/`, `ui/`, `.streamlit/` and `.devcontainer/`. This also removes the old PDF and Excel exports. Git history still has them.
+- Kept the code in `core/` that the website and the video scripts use, and took Streamlit out of it. Results are now kept in memory for one run with Python's own `functools.cache`.
+- Dropped streamlit, plotly, reportlab and openpyxl from `requirements.txt`, and the two tests that opened the old pages.
+- Files: the folders above, `core/`, `requirements.txt`, `tests/test_phase0.py`, `README.md`, `BUILD_PLAN.md`, `log.md`.
+- Why: the website on GitHub Pages is the only app, and the SEC update works from GitHub.
+- How to see it: the website looks and works the same.
+
 ## 2027-01-01 CST (+0800) — Quicker home page, glass cards and concepts by job
 - Prompt: faster scroll animation that finishes within three scrolls, a simpler opening with the doors earlier, glass cards that stay neo-brutalist, a card dashboard, and concepts sorted by profession and by use.
 - Opening: says what FinLens does and shows both doors on the first screen. Each scroll step plays a full, timed move, so two clicks of a mouse wheel finish it. The company picker moved further down the page.

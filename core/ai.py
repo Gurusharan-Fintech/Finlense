@@ -10,7 +10,6 @@ import json
 import re
 
 import requests
-import streamlit as st
 
 from core.config import get_gemini_api_key
 
@@ -82,7 +81,6 @@ def _clean_summary(text: str) -> str:
     return clean
 
 
-@st.cache_data(ttl=86400)
 def company_ai_summary(ticker: str, facts_json: str) -> str:
     """Ask Gemini for 3 plain sentences about a company; "" on any failure."""
     prompt = (
@@ -129,7 +127,6 @@ def _parse_deck_copy(text: str) -> dict:
     return result
 
 
-@st.cache_data(ttl=86400)
 def deck_company_copy(ticker: str, facts_json: str) -> dict:
     """Ask Gemini for strict JSON slide copy; {} on any failure."""
     prompt = (

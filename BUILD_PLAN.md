@@ -252,7 +252,7 @@ If a fan-favourite niche matters enough, ask for a licence. This table is a work
 
 - **Company accounts:** SEC EDGAR. Official filings, at most 10 requests a second, and each request must identify the app with a contact address.
 - **Prices:** TradingView's free chart on the website, about 15 minutes behind. No free plan we checked clearly allows showing prices ourselves, so the site has no P/E or market value. Twelve Data ($149 a month) allows public display when that is worth paying for.
-- **Yahoo:** removed from the website on 2027-01-01 because its terms do not allow this use. The old Streamlit pages still use it. They are no longer hosted, so do not publish them as they are.
+- **Yahoo:** removed from the website on 2027-01-01 because its terms do not allow this use. Only the video scripts still read it, so move them to the SEC figures before publishing new company videos.
 - **AI video:** the Gemini API has no free tier for video. Google Flow gives 50 free credits a day (one 10-second 720p clip), made by hand. Use it for one reusable clip per niche.
 - Every figure shows its period and date.
 
@@ -270,7 +270,7 @@ If a fan-favourite niche matters enough, ask for a licence. This table is a work
 | Reuse of current Python | All | All of `core/` except page code, run as batch jobs |
 | Cost at launch | Free | Free on Cloudflare Pages, within its limits |
 
-v3 recommends the static website and keeps Streamlit as your private studio for reviewing scripts and approving niches. This changes v2's locked decision 1, so it needs your yes. If you prefer to keep Streamlit for everything, sections 1 to 7 still hold, and the feed becomes a custom component inside it.
+Decided on 2027-01-01: the static website only. Streamlit was removed from the project the same day, along with the old PDF and Excel exports. Git history still has them.
 
 ### 8.2 How it fits together
 
@@ -280,7 +280,7 @@ Batch jobs (Python, reusing core/)          Public site (HTML, CSS, JS)
   decks      -> .pptx and .pdf          ->   Deck tab
   videos     -> MP4 in object storage   ->   Feed and Watch tab
   registry   -> data/videos.json        ->   Feed order
-Studio (Streamlit, private): review scripts, approve niches, see reports
+Your computer: review scripts and approve niches with the files in scripts/
 ```
 
 - **Site:** plain HTML, CSS and JavaScript, grown from the prototype. Add a framework only when the plain version hurts.
@@ -296,7 +296,6 @@ Keep the wrapper in `core/ai.py`. Before Phase 1, run one real script request fr
 
 ```
 site/                   public website, grown from the prototype
-studio/app.py           Streamlit review tool, from the old pages
 core/                   kept; ppt.py and concept_ppt.py merged
   facts.py              facts with source and date
   scenes.py             relationship to scene matching
@@ -305,7 +304,7 @@ scripts/                build_companies, build_decks, build_videos
 tests/                  one check per rule in section 6.3, one per bug in 2.2
 ```
 
-Delete once replaced: `pages/`, `ui/`, `data/terms_core.json`, `data/terms_ib_pe_quant.json` and `data/terms_other.json`. The last three are only source pieces of `terms.json`, and no code reads them. Keep `ui/` if the studio still uses it: all the old pages load their styling and menu from it.
+Delete once replaced: `data/terms_core.json`, `data/terms_ib_pe_quant.json` and `data/terms_other.json`. They are only source pieces of `terms.json`, and no code reads them. The old `pages/` and `ui/` were deleted on 2027-01-01.
 
 ## 9. Phases
 
@@ -375,7 +374,7 @@ Changed from v2:
 | All US stocks | S&P 500 first |
 | Cream background, shadows everywhere | White, black and door colours. Shadow means tappable |
 
-Decided on 2027-01-01: **the public app is a static website.** It starts on GitHub Pages because the code is already on GitHub and no new account is needed. Move to Cloudflare Pages and R2 when video files arrive. The Streamlit app stays public and unchanged until the website replaces it.
+Decided on 2027-01-01: **the public app is a static website.** It starts on GitHub Pages because the code is already on GitHub and no new account is needed. Move to Cloudflare Pages and R2 when video files arrive. The Streamlit app is no longer part of the project.
 
 Waiting for your decision:
 1. **Footage budget for Phase 1.** Two packs cost about $15 to $120 for one take, or $45 to $360 for three.

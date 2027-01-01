@@ -1,4 +1,4 @@
-"""Cached Yahoo Finance loaders and plain formatters for FinLens AI.
+"""Yahoo Finance loaders, kept in memory for one run, and plain formatters for the video scripts.
 
 yfinance is unofficial and often returns missing fields, MultiIndex columns,
 or None. Every loader here degrades to an empty container rather than raising.
@@ -8,9 +8,9 @@ from __future__ import annotations
 
 import math
 from datetime import date, datetime
+from functools import cache
 
 import pandas as pd
-import streamlit as st
 import yfinance as yf
 
 _PRICE_COLUMNS = ["Date", "Open", "High", "Low", "Close", "Volume"]
@@ -154,7 +154,7 @@ def _normalize_financial_frame(frame) -> pd.DataFrame:
         return pd.DataFrame()
 
 
-@st.cache_data(ttl=900)
+@cache
 def load_price_history(ticker: str, period: str = "1y") -> pd.DataFrame:
     """Download daily OHLCV history, normalized to Date/Open/High/Low/Close/Volume."""
     symbol = _clean_ticker(ticker)
@@ -195,7 +195,7 @@ def load_price_history(ticker: str, period: str = "1y") -> pd.DataFrame:
         return _empty_price_frame()
 
 
-@st.cache_data(ttl=86400)
+@cache
 def load_company_info(ticker: str) -> dict:
     """Return Yahoo Finance company info as a plain dict, or {} on failure."""
     symbol = _clean_ticker(ticker)
@@ -210,7 +210,7 @@ def load_company_info(ticker: str) -> dict:
         return {}
 
 
-@st.cache_data(ttl=86400)
+@cache
 def load_financials(ticker: str) -> dict:
     """Return annual income, balance sheet, and cashflow with string labels."""
     symbol = _clean_ticker(ticker)
@@ -229,7 +229,7 @@ def load_financials(ticker: str) -> dict:
     return result
 
 
-@st.cache_data(ttl=900)
+@cache
 def company_snapshot(ticker: str) -> dict:
     """Combine profile, 1y prices, and annual financials into one safe dict."""
     symbol = _clean_ticker(ticker)

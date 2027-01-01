@@ -5,11 +5,9 @@ from __future__ import annotations
 import hashlib
 import json
 from datetime import date
-from typing import Callable, TypeVar
+from functools import cache
 
 from core.config import DATA_DIR
-
-F = TypeVar("F", bound=Callable)
 
 CATEGORIES: list[str] = [
     "Investment Banking",
@@ -38,16 +36,7 @@ SUBCATEGORIES: dict[str, list[str]] = {
 }
 
 
-def _cache_data(func: F) -> F:
-    try:
-        import streamlit as st
-
-        return st.cache_data(show_spinner=False)(func)
-    except Exception:
-        return func
-
-
-@_cache_data
+@cache
 def _load_terms_cached() -> list[dict]:
     path = DATA_DIR / "terms.json"
     try:

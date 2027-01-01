@@ -80,16 +80,6 @@ def _term_questions(term: dict) -> list[dict]:
     return out
 
 
-def _session_seed() -> str:
-    """Return a stable per-session salt when running inside Streamlit."""
-    try:
-        import streamlit as st
-
-        return _text(st.session_state.get("quiz_seed"), "base")
-    except Exception:
-        return "base"
-
-
 def _sample_across_terms(rows: list[dict], limit: int, seed_text: str) -> list[dict]:
     """Shuffle per term, then take one question per term in rotating order."""
     if limit <= 0 or not rows:
@@ -141,7 +131,7 @@ def start_quiz(mode: str, scope: str = "", limit: int = 5) -> list[dict]:
     except (TypeError, ValueError):
         limit = 5
     limit = max(1, limit)
-    salt = _session_seed()
+    salt = "base"
 
     if mode == "term":
         term = get_term(scope)

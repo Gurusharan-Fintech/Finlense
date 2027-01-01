@@ -3,24 +3,12 @@
 from __future__ import annotations
 
 import csv
-from typing import Callable, TypeVar
+from functools import cache
 
 from core.config import DATA_DIR
 
-F = TypeVar("F", bound=Callable)
-
 SP500_FIELDS = ("symbol", "name", "sector", "sub_industry", "hq", "date_added", "cik")
 US_FIELDS = ("symbol", "name", "exchange")
-
-
-def _cache_data(func: F) -> F:
-    """Apply st.cache_data when Streamlit is available without requiring a runtime."""
-    try:
-        import streamlit as st
-
-        return st.cache_data(show_spinner=False)(func)
-    except Exception:
-        return func
 
 
 def _read_csv(path, fields: tuple[str, ...]) -> list[dict]:
@@ -39,12 +27,12 @@ def _read_csv(path, fields: tuple[str, ...]) -> list[dict]:
         return []
 
 
-@_cache_data
+@cache
 def _load_sp500_cached() -> list[dict]:
     return _read_csv(DATA_DIR / "sp500.csv", SP500_FIELDS)
 
 
-@_cache_data
+@cache
 def _load_us_cached() -> list[dict]:
     return _read_csv(DATA_DIR / "us_tickers.csv", US_FIELDS)
 
