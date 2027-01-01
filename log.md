@@ -2,6 +2,17 @@
 
 Newest first. Every change gets one entry: date and time, prompt, what changed, files, why, how to see it.
 
+## 2027-01-01 CST (+0800) — Public website
+- Prompt: Normal website.
+- Turned the prototype into a real site (`site/`) with 502 S&P 500 companies and all 210 concepts. Each has a Read page and a PowerPoint download. Companies with usable figures and 9 concepts also have a clip.
+- Clips come from five reusable scenes filled with real numbers. They have no sound yet.
+- Added scripts to fetch company facts and build the site, tests, and a GitHub Pages workflow.
+- Fixed in shared code: descriptions cut short at initials such as "D.R. Horton", and deck text cut in the middle of a word.
+- Known gaps: Fiserv (FISV) is missing because Yahoo returned no profile. Companies only have clips in the Cars and Pocket monsters niches.
+- Files: `site/`, `scripts/refresh_companies.py`, `scripts/build_site.py`, `data/companies.json`, `tests/test_site.py`, `.github/workflows/site.yml`, `core/metrics.py`, `core/ppt.py`, `core/concept_ppt.py`, `.gitignore`, `BUILD_PLAN.md`, `README.md`, `log.md`.
+- Why: a swipe feed needs a site that never sleeps and gives every page its own link.
+- How to see it: run the three commands under "Website" in the README.
+
 ## 2027-01-01 CST (+0800) — Phase 0: five bug fixes and first tests
 - Prompt: Fix the five bugs.
 - Debt to equity in company decks now matches the dashboard (0.80x, not 79.5x), on both the Financials and Risks slides. The AI writer no longer receives the raw figure.

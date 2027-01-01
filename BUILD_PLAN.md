@@ -3,7 +3,7 @@
 Date: 2027-01-01. Replaces v2 (2026-12-30), which stays in git history.
 Repo: https://github.com/Gurusharan-Fintech/Finlense
 Live: https://finlense12345676.streamlit.app/
-Design prototype: [design/prototype/index.html](design/prototype/index.html)
+Website: source in [site/](site/), grown from the design prototype. Build it with `python scripts/build_site.py`.
 
 ## 1. The product
 
@@ -157,7 +157,7 @@ Company decks always give the hopeful and worried views equal space and never en
 
 ### 5.4 Design rules
 
-The prototype is the reference. Open it on a phone-sized window first.
+The website in `site/` is the reference. Open it on a phone-sized window first.
 
 1. **Each door owns a colour.** Lime is always Companies. Blue is always Concepts. Neither is used for decoration.
 2. **A hard shadow means "tap me".** Cards, notes and figures do not get one. In v2 almost everything had one, so nothing looked tappable.
@@ -292,7 +292,7 @@ Keep the wrapper in `core/ai.py`. Before Phase 1, run one real script request fr
 ### 8.4 File changes
 
 ```
-site/                   public website, grown from design/prototype/
+site/                   public website, grown from the prototype
 studio/app.py           Streamlit review tool, from the old pages
 core/                   kept; ppt.py and concept_ppt.py merged
   facts.py              facts with source and date
@@ -372,10 +372,11 @@ Changed from v2:
 | All US stocks | S&P 500 first |
 | Cream background, shadows everywhere | White, black and door colours. Shadow means tappable |
 
+Decided on 2027-01-01: **the public app is a static website.** It starts on GitHub Pages because the code is already on GitHub and no new account is needed. Move to Cloudflare Pages and R2 when video files arrive. The Streamlit app stays public and unchanged until the website replaces it.
+
 Waiting for your decision:
-1. **Static website for the public app, with Streamlit as the private studio?** Recommended: yes.
-2. **Footage budget for Phase 1.** Two packs cost about $15 to $120 for one take, or $45 to $360 for three.
-3. **Supabase.** Recommended: leave it unused until accounts are needed.
+1. **Footage budget for Phase 1.** Two packs cost about $15 to $120 for one take, or $45 to $360 for three.
+2. **Supabase.** Recommended: leave it unused until accounts are needed.
 
 ## 12. Working rules
 

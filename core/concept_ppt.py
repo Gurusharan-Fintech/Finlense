@@ -72,7 +72,7 @@ def _clip(text: str, limit: int = 190) -> str:
     text = " ".join(_str(text).split())
     if len(text) <= limit:
         return text
-    return text[: max(0, limit - 1)].rstrip() + "."
+    return text[: max(0, limit - 1)].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
 def _num(value: Any) -> float | None:

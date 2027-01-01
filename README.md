@@ -31,7 +31,7 @@ Each door also has short analogy videos in trending niches, so you can watch a c
 
 `BUILD_PLAN.md` holds the product direction. Version 3 (1 January 2027) reorganises the app around two doorways, Companies and Concepts, each with Scroll, Read and Deck. It also lists known bugs in the current version.
 
-Open `design/prototype/index.html` in a browser to click through the proposed design.
+The public website built from that plan is in `site/`. See "Website" below.
 
 Version 2 is built (foundation, companies, concepts, analogies). The version 3 phases have not started:
 
@@ -58,6 +58,20 @@ copy .env.example .env
 ```
 
 Set optional keys in `.env` for local runs. On Streamlit Cloud, put the same keys in **Settings -> Secrets** (`.streamlit/secrets.toml`). Both `.env` and `.streamlit/secrets.toml` are gitignored, so secrets stay out of the repo. Only `.env.example` and `.streamlit/secrets.toml.example` are tracked.
+
+## Website
+
+The new public site is plain HTML with no server. It covers the S&P 500 and all 210 concepts.
+
+```bash
+python scripts/refresh_companies.py   # fetch company facts from Yahoo Finance (about 2 minutes)
+python scripts/build_site.py          # build _site/ with every PowerPoint (--no-decks is faster)
+python -m http.server -d _site        # open http://localhost:8000
+```
+
+`.github/workflows/site.yml` tests, builds and publishes it to GitHub Pages on every push to `main`, and refreshes the figures after each US trading day. It needs one setting: repository Settings, Pages, Source: GitHub Actions.
+
+Clips are drawn in the browser by five reusable scenes in `site/clips.js`. They have no sound yet.
 
 ## Test
 
@@ -95,6 +109,7 @@ data/
   sp500.csv                    S&P 500 constituents
   us_tickers.csv               All US-listed tickers
   terms.json                   Seed terms and quiz question data
+  companies.json               S&P 500 facts for the website
   niches.json                  Active niches and refresh cadence
   niche_proposals.json         Pending niche proposals awaiting approval
   videos.json                  Video registry (local MP4 and YouTube IDs)
@@ -103,10 +118,15 @@ static/
 scripts/
   refresh_sp500.py             Rebuild S&P 500 list
   refresh_us_tickers.py        Rebuild US ticker list
+  refresh_companies.py         Fetch S&P 500 facts for the website
+  build_site.py                Build the website into _site/
   generate_videos.py           Batch render analogy videos
   refresh_niches.py            Propose or approve niches every 14 days
 tests/
   test_phase0.py               Checks for the Phase 0 fixes
+  test_site.py                 Checks for the website build
+site/                          Public website source
+.github/workflows/site.yml     Publishes the website
 log.md                         Change log
 .streamlit/
   config.toml                  Streamlit theme and server settings

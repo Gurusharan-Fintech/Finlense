@@ -69,7 +69,8 @@ def _first_sentence(text: str, max_chars: int = 220) -> str:
         if dot < 0:
             break
         last_word = clean[max(0, dot - 8) : dot].strip().lower().rsplit(" ", 1)[-1]
-        if last_word in _ABBREVIATIONS or (len(last_word) == 1 and last_word.isalpha()):
+        # Initials such as "D.R." or "N.V." do not end a sentence
+        if last_word in _ABBREVIATIONS or all(len(part) == 1 and part.isalpha() for part in last_word.split(".")):
             search_from = dot + 2
             continue
         end = dot + 1
